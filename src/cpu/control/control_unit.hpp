@@ -6,6 +6,9 @@
 #include "../ula/ula.hpp"
 #include <cstdint>
 
+class MMU;
+struct PCB;
+
 /**
 Layout de bits adotado
    [15:12] opcode   | [11:8] regDest | [7:4] regF1 | [3:0] regF2
@@ -54,6 +57,16 @@ class ControlUnit {
 private:
   bool haltStatus; ///< Flag de parada: true quando um HALT foi processado
 
+  // Modo paginado: com MMU, PC e endereços das instruções são lógicos do
+  // processo. Sem MMU (padrão), vale o modo físico do baseline (+OS_RESERVED_MEM).
+  MMU *mmu = nullptr;
+  PCB *processo = nullptr;
+  uint32_t ciclosPasso = 0;
+
+  uint16_t lerDado(uint16_t endereco);
+  void escreverDado(uint16_t endereco, uint16_t valor);
+  uint16_t destinoSalto(uint16_t endereco) const;
+
   /**
    * @brief Despacha uma operação puramente computacional (ADD/SUB/AND/OR)
    * para a ULA, lendo os operandos do RegisterBank e gravando o resultado
@@ -70,6 +83,12 @@ public:
 
   /** Retorna true se a UC processou um HALT (job atual finalizado). */
   bool isHalted() const;
+
+  /** Liga o modo paginado para `processo`; com nullptr volta ao modo físico. */
+  void usarMemoriaVirtual(MMU *mmu, PCB *processo);
+
+  /** Ciclos de memória do último step() no modo paginado (RAM + faltas de página). */
+  uint32_t ciclosUltimoPasso() const;
 
   /**
    * @brief Etapa de BUSCA (Fetch).

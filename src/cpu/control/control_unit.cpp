@@ -1,5 +1,6 @@
 #include "control_unit.hpp"
 #include "../../memory.hpp"
+#include "../../memory/mmu.hpp"
 #include <stdexcept>
 #include <string>
 
@@ -12,14 +13,39 @@ void ControlUnit::reset() { haltStatus = false; }
 
 bool ControlUnit::isHalted() const { return haltStatus; }
 
+void ControlUnit::usarMemoriaVirtual(MMU *novaMmu, PCB *novoProcesso) {
+  mmu = novaMmu;
+  processo = novaMmu ? novoProcesso : nullptr;
+}
+
+uint32_t ControlUnit::ciclosUltimoPasso() const { return ciclosPasso; }
+
+// ----------------------------------------------------------------------------
+// Acesso à memória: físico (baseline) ou via MMU (processo paginado)
+// ----------------------------------------------------------------------------
+uint16_t ControlUnit::lerDado(uint16_t endereco) {
+  if (mmu) return mmu->ler(*processo, endereco, ciclosPasso);
+  return LerMemoria(endereco + OS_RESERVED_MEM);
+}
+
+void ControlUnit::escreverDado(uint16_t endereco, uint16_t valor) {
+  if (mmu)
+    mmu->escrever(*processo, endereco, valor, ciclosPasso);
+  else
+    EscreverMemoria(endereco + OS_RESERVED_MEM, valor);
+}
+
+uint16_t ControlUnit::destinoSalto(uint16_t endereco) const {
+  return mmu ? endereco : static_cast<uint16_t>(endereco + OS_RESERVED_MEM);
+}
+
 // ----------------------------------------------------------------------------
 // Etapa 1: BUSCA (Fetch)
 // ----------------------------------------------------------------------------
 uint16_t ControlUnit::fetch(RegisterBank &regBank) {
-  // Lê a instrução de 16 bits apontada pelo PC, através da Interface de
-  // Memória (nunca acessando o vetor RAM diretamente).
   uint16_t pc = regBank.getPC();
-  uint16_t IR = LerMemoria(pc);
+  // No modo físico o PC já é o endereço real; no paginado ele é lógico
+  uint16_t IR = mmu ? mmu->ler(*processo, pc, ciclosPasso) : LerMemoria(pc);
 
   regBank.setIR(IR);
   regBank.incrementPC(); // Avança o PC para a próxima palavra
@@ -75,15 +101,11 @@ void ControlUnit::execute(const InstrucaoDecodificada &instr,
 
   // --- Transferência de Memória (Paradigma Load/Store) ---
   case OP_LOAD:
-    // RAM -> Registrador. Endereço do job é relativo; soma-se a base
-    // reservada ao SO para obter o endereço físico real.
-    regBank.write(instr.regDest, LerMemoria(instr.endereco + OS_RESERVED_MEM));
+    regBank.write(instr.regDest, lerDado(instr.endereco));
     break;
 
   case OP_STORE:
-    // Registrador -> RAM.
-    EscreverMemoria(instr.endereco + OS_RESERVED_MEM,
-                    regBank.read(instr.regDest));
+    escreverDado(instr.endereco, regBank.read(instr.regDest));
     break;
 
   // --- Aritmética e Lógica (delegadas integralmente à ULA) ---
@@ -103,14 +125,14 @@ void ControlUnit::execute(const InstrucaoDecodificada &instr,
     // de uma subtração: se (regDest - regF1) == 0, os valores são iguais.
     ula.execute(SUB, regBank.read(instr.regDest), regBank.read(instr.regF1));
     if (ula.result == 0) {
-      regBank.setPC(instr.endereco + OS_RESERVED_MEM);
+      regBank.setPC(destinoSalto(instr.endereco));
     }
     break;
 
   case OP_JUMP:
     // Salto incondicional: a UC altera o PC diretamente (não é
     // responsabilidade da ULA, conforme diretrizes do projeto).
-    regBank.setPC(instr.enderecoJump + OS_RESERVED_MEM);
+    regBank.setPC(destinoSalto(instr.enderecoJump));
     break;
 
   // --- Sistema ---
@@ -131,6 +153,7 @@ void ControlUnit::execute(const InstrucaoDecodificada &instr,
 // Ciclo Completo de Instrução (Fetch -> Decode -> Execute)
 // ----------------------------------------------------------------------------
 void ControlUnit::step(RegisterBank &regBank, ULA &ula) {
+  ciclosPasso = 0;
   if (haltStatus)
     return;
 

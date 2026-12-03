@@ -16,6 +16,7 @@ ULA_DIR     := $(CPU_DIR)/ula
 CONTROL_DIR := $(CPU_DIR)/control
 LOADER_DIR  := loader
 PROCESS_DIR := $(SRC_DIR)/process
+MEMORY_DIR  := $(SRC_DIR)/memory
 TESTS_DIR   := src/cpu/test
 BUILD_DIR   := build
 
@@ -27,6 +28,8 @@ COMMON_SRCS := \
     $(SRC_DIR)/so.cpp \
     $(SRC_DIR)/memory.cpp \
     $(PROCESS_DIR)/pcb.cpp \
+    $(MEMORY_DIR)/mmu.cpp \
+    $(MEMORY_DIR)/substituicao.cpp \
     $(CONTROL_DIR)/control_unit.cpp \
     $(CPU_DIR)/cpu.cpp \
     $(REG_DIR)/register_bank.cpp \
@@ -51,8 +54,14 @@ TEST_CONTROL_BIN := $(BUILD_DIR)/test_control_unit
 TEST_MEM_BIN     := $(BUILD_DIR)/test_memoria
 TEST_CPU_MEM_BIN := $(BUILD_DIR)/test_cpu_memoria
 TEST_PCB_BIN     := $(BUILD_DIR)/test_pcb
+TEST_MMU_BIN     := $(BUILD_DIR)/test_mmu
 
-.PHONY: all run test test_ula test_registers test_cpu test_control_unit test_memoria test_cpu_memoria test_pcb clean help
+# A ControlUnit acessa a memória paginada pela MMU
+MMU_OBJS := $(BUILD_DIR)/$(MEMORY_DIR)/mmu.o \
+            $(BUILD_DIR)/$(MEMORY_DIR)/substituicao.o \
+            $(BUILD_DIR)/$(PROCESS_DIR)/pcb.o
+
+.PHONY: all run test test_ula test_registers test_cpu test_control_unit test_memoria test_cpu_memoria test_pcb test_mmu clean help
 
 # Target padrão
 all: $(TARGET)
@@ -99,7 +108,8 @@ $(TEST_CONTROL_BIN): $(BUILD_DIR)/$(TESTS_DIR)/test_control_unit.o \
                       $(BUILD_DIR)/$(CONTROL_DIR)/control_unit.o \
                       $(BUILD_DIR)/$(SRC_DIR)/memory.o \
                       $(BUILD_DIR)/$(REG_DIR)/register_bank.o \
-                      $(BUILD_DIR)/$(ULA_DIR)/ula.o
+                      $(BUILD_DIR)/$(ULA_DIR)/ula.o \
+                      $(MMU_OBJS)
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
@@ -113,7 +123,8 @@ $(TEST_CPU_MEM_BIN): $(BUILD_DIR)/tests/teste_cpu_memoria.o \
                       $(BUILD_DIR)/$(CONTROL_DIR)/control_unit.o \
                       $(BUILD_DIR)/$(REG_DIR)/register_bank.o \
                       $(BUILD_DIR)/$(REG_DIR)/register_table.o \
-                      $(BUILD_DIR)/$(ULA_DIR)/ula.o
+                      $(BUILD_DIR)/$(ULA_DIR)/ula.o \
+                      $(MMU_OBJS)
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
@@ -124,6 +135,11 @@ $(TEST_PCB_BIN): $(BUILD_DIR)/tests/teste_pcb.o \
                   $(BUILD_DIR)/$(LOADER_DIR)/clock_core.o \
                   $(BUILD_DIR)/$(LOADER_DIR)/metrics.o \
                   $(BUILD_DIR)/$(REG_DIR)/register_bank.o
+	@mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $^ -o $@
+
+# Passo 2: MMU, paginação sob demanda e substituição FIFO/LRU
+$(TEST_MMU_BIN): $(BUILD_DIR)/tests/teste_mmu.o $(COMMON_OBJS)
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
@@ -162,8 +178,13 @@ test_pcb: $(TEST_PCB_BIN)
 	@echo "--- Executando Testes do PCB (Passo 1) ---"
 	@./$(TEST_PCB_BIN)
 
+test_mmu: $(TEST_MMU_BIN)
+	@echo ""
+	@echo "--- Executando Testes da MMU (Passo 2) ---"
+	@./$(TEST_MMU_BIN)
+
 # Executa todos os testes
-test: test_registers test_ula test_control_unit test_cpu test_memoria test_cpu_memoria test_pcb
+test: test_registers test_ula test_control_unit test_cpu test_memoria test_cpu_memoria test_pcb test_mmu
 	@echo ""
 	@echo "=========================================="
 	@echo "  TODOS OS TESTES PASSARAM COM SUCESSO!   "
@@ -192,5 +213,6 @@ help:
 	@echo "  make test_memoria   - Executa os testes unitários de Memória"
 	@echo "  make test_cpu_memoria - Executa os testes de integração CPU + Memória"
 	@echo "  make test_pcb       - Executa os testes do PCB, diretivas e paginacao (Passo 1)"
+	@echo "  make test_mmu       - Executa os testes da MMU e de FIFO/LRU (Passo 2)"
 	@echo "  make clean          - Remove os binários e diretório de build"
 	@echo "  make help           - Exibe esta mensagem de ajuda"

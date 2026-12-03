@@ -19,7 +19,7 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 | DP-02 | Espaço de endereçamento lógico por processo | 12 bits (4096 palavras) | Maior campo de endereço do ISA (`JUMP`, bits [11:0]). |
 | DP-03 | Divisão do endereço lógico | 8 bits de página + 4 bits de deslocamento | Página de 16 palavras: granularidade pequena o bastante para os jobs ocuparem várias páginas. |
 | DP-04 | Memória física de usuário | Nº de frames configurável (padrão 32 frames × 16 palavras = 512 palavras) | Memória pequena força substituição de páginas e torna FIFO × LRU comparáveis. |
-| DP-05 | Custos em ciclos | Acesso à RAM = 1 · Falta de página (disco) = 50 · Troca de contexto = 5 | RAM e disco herdados do baseline; custo de troca torna o overhead da preempção mensurável. |
+| DP-05 | Custos em ciclos | Acesso à RAM = 1 · Falta de página (disco) = 50 · Gravação de página modificada no disco = 50 · Troca de contexto = 5 | RAM e disco herdados do baseline; custo de troca torna o overhead da preempção mensurável. |
 | DP-06 | Nº de núcleos | Configurável (experimentos com 1, 2, 4 e 8) | O PDF delega a quantidade à equipe. |
 | DP-07 | Modelo de execução multicore | Simulação discreta em passo único (*lockstep*) dos n núcleos, sem threads do SO hospedeiro | Garante determinismo (RNF-01). |
 | DP-08 | Instante de chegada | Todos os processos chegam em t = 0 | Lote fechado (RF-02). |
@@ -42,7 +42,7 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 | ID | Requisito | Origem (PDF) | Critério de aceitação | Status |
 |----|-----------|--------------|-----------------------|--------|
 | RF-06 | O sistema deve possuir n núcleos de processamento, com n definido por parâmetro (`--cores n`). | §2 Multicore | `--cores 4` produz métricas para os núcleos 0 a 3 no log. | ⬜ |
-| RF-07 | Todos os núcleos devem compartilhar uma única memória principal. | §2 Multicore | Existe uma única instância da tabela de frames; o log mostra processos de núcleos diferentes ocupando frames da mesma memória. | ⬜ |
+| RF-07 | Todos os núcleos devem compartilhar uma única memória principal. | §2 Multicore | Existe uma única instância da tabela de frames; o log mostra processos de núcleos diferentes ocupando frames da mesma memória. | 🟨 |
 | RF-08 | Cada núcleo deve manter contadores próprios de ciclos ocupados, ciclos ociosos e instruções executadas. | §2 (eficiência por núcleo) | O log de resumo apresenta os 3 contadores por núcleo. | ⬜ |
 | RF-09 | Um mesmo processo não deve executar em mais de um núcleo no mesmo ciclo. | Consistência | Teste com n > nº de processos: nenhum PID aparece em dois núcleos no mesmo instante do log de eventos. | ⬜ |
 
@@ -50,15 +50,15 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 
 | ID | Requisito | Origem (PDF) | Critério de aceitação | Status |
 |----|-----------|--------------|-----------------------|--------|
-| RF-10 | A memória deve ser acessada por palavras de 16 bits. | §2 Memória | Inspeção: tipo `uint16_t` em todas as interfaces de leitura/escrita. | ⬜ |
-| RF-11 | O endereço lógico deve ser dividido em número de página (bits [11:4]) e deslocamento (bits [3:0]). | §2 Memória | Teste unitário: o endereço lógico `0x0A7` resulta em página `0x0A` e deslocamento `0x7`. | 🟨 |
-| RF-12 | Todo acesso da CPU à memória (busca, LOAD, STORE) deve passar pela MMU, que traduz o endereço lógico do processo em endereço físico (`frame × 16 + deslocamento`). | §2 Memória | Teste: página 2 mapeada no frame 5 → endereço lógico `0x023` é traduzido para o físico `0x053`. | ⬜ |
-| RF-13 | O acesso a uma página não presente deve gerar falta de página, carregar a página da imagem do processo em disco e cobrar 50 ciclos. | §2 Memória | O primeiro acesso a uma página incrementa o contador de faltas em 1 e o relógio do núcleo em ≥ 50. | ⬜ |
-| RF-14 | Ao expulsar uma página modificada, o sistema deve gravá-la de volta na imagem do processo (write-back). | Corretude | Teste com memória mínima (ex.: 2 frames): o valor escrito por STORE persiste após a página ser expulsa e recarregada. | ⬜ |
-| RF-15 | O sistema deve implementar a política de substituição FIFO (vítima = página carregada há mais tempo). | §2 Memória | Teste com sequência conhecida (ex.: 1,2,3,4,1,2,5 com 3 frames) reproduz o nº de faltas calculado manualmente. | ⬜ |
-| RF-16 | O sistema deve implementar a política de substituição LRU (vítima = página usada há mais tempo). | §2 Memória | Mesma sequência de RF-15 reproduz o nº de faltas calculado manualmente para LRU. | ⬜ |
-| RF-17 | A política de substituição e o nº de frames devem ser selecionáveis por parâmetro (`--mem fifo\|lru`, `--frames N`). | §2 Memória / experimentos | Executar com `--mem lru --frames 8` registra esses valores no cabeçalho do log. | ⬜ |
-| RF-18 | Ao expulsar uma página, a tabela de páginas do processo dono deve ser invalidada. | Corretude | Após a substituição, o próximo acesso do processo dono àquela página gera nova falta. | ⬜ |
+| RF-10 | A memória deve ser acessada por palavras de 16 bits. | §2 Memória | Inspeção: tipo `uint16_t` em todas as interfaces de leitura/escrita. | ✅ |
+| RF-11 | O endereço lógico deve ser dividido em número de página (bits [11:4]) e deslocamento (bits [3:0]). | §2 Memória | Teste unitário: o endereço lógico `0x0A7` resulta em página `0x0A` e deslocamento `0x7`. | ✅ |
+| RF-12 | Todo acesso da CPU à memória (busca, LOAD, STORE) deve passar pela MMU, que traduz o endereço lógico do processo em endereço físico (`frame × 16 + deslocamento`). | §2 Memória | Teste: página `0x0A` carregada no frame 0 → endereço lógico `0x0A7` vira o físico `0x200 + 0×16 + 7`; página 1 no frame 1 → `0x023` vira `0x200 + 1×16 + 3` | 🟨 |
+| RF-13 | O acesso a uma página não presente deve gerar falta de página, carregar a página da imagem do processo em disco e cobrar 50 ciclos. | §2 Memória | O primeiro acesso a uma página incrementa o contador de faltas em 1 e o relógio do núcleo em ≥ 50. | ✅ |
+| RF-14 | Ao expulsar uma página modificada, o sistema deve gravá-la de volta na imagem do processo (write-back). | Corretude | Teste com 1 frame: o valor escrito por STORE persiste na imagem após a página ser expulsa e é lido de volta ao recarregá-la | ✅ |
+| RF-15 | O sistema deve implementar a política de substituição FIFO (vítima = página carregada há mais tempo). | §2 Memória | Sequência do Silberschatz (7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1) com 3 frames → 15 faltas; sequência de Belady (1,2,3,4,1,2,5,1,2,3,4,5) → 9 faltas com 3 frames e 10 com 4 | ✅ |
+| RF-16 | O sistema deve implementar a política de substituição LRU (vítima = página usada há mais tempo). | §2 Memória | Mesma sequência do Silberschatz com 3 frames → 12 faltas; sequência de Belady → 10 faltas com 3 frames e 8 com 4 | ✅ |
+| RF-17 | A política de substituição e o nº de frames devem ser selecionáveis por parâmetro (`--mem fifo\|lru`, `--frames N`). | §2 Memória / experimentos | Executar com `--mem lru --frames 8` registra esses valores no cabeçalho do log. | 🟨 |
+| RF-18 | Ao expulsar uma página, a tabela de páginas do processo dono deve ser invalidada. | Corretude | Após a substituição, o próximo acesso do processo dono àquela página gera nova falta. | ✅ |
 
 ## 5. Requisitos funcionais — Escalonamento (5 pts)
 
@@ -98,9 +98,9 @@ Fórmulas (chegada = 0, DP-08):
 
 | ID | Requisito | Origem (PDF) | Critério de aceitação | Status |
 |----|-----------|--------------|-----------------------|--------|
-| RNF-01 | A simulação deve ser determinística. | §2 (“ambiente controlado e determinístico”) | Duas execuções com os mesmos parâmetros produzem CSVs idênticos (`diff` vazio). | ⬜ |
-| RNF-02 | O código deve ser modular (escalonadores, memória, núcleo e kernel em módulos separados) e comentado. | §3 item 1 | Inspeção da estrutura de diretórios; cada política de escalonamento e de substituição implementa uma interface comum. | ⬜ |
-| RNF-03 | O código deve compilar com `make` em C++17 sem erros. | §3 item 1 | `make clean && make` termina com código 0. | ⬜ |
+| RNF-01 | A simulação deve ser determinística. | §2 (“ambiente controlado e determinístico”) | Duas execuções com os mesmos parâmetros produzem CSVs idênticos (`diff` vazio). | 🟨 |
+| RNF-02 | O código deve ser modular (escalonadores, memória, núcleo e kernel em módulos separados) e comentado. | §3 item 1 | Inspeção da estrutura de diretórios; cada política de escalonamento e de substituição implementa uma interface comum. | 🟨 |
+| RNF-03 | O código deve compilar com `make` em C++17 sem erros. | §3 item 1 | `make clean && make` termina com código 0. | ✅ |
 | RNF-04 | A configuração `--cores 1 --sched fcfs --mode np` deve produzir os mesmos registradores finais do baseline para os jobs originais. | §3 item 2 (comparação) | Os valores de R0–R7 dos jobs 1 a 3 coincidem com os do `output.dat` do baseline. | ⬜ |
 | RNF-05 | O simulador deve abortar apenas o processo que gerar erro (opcode inválido, acesso fora do espaço lógico, laço sem HALT acima do limite), mantendo o lote em execução. | Herdado do baseline | Um job inválido no lote não impede a finalização dos demais. | ⬜ |
 
@@ -134,4 +134,3 @@ Fórmulas (chegada = 0, DP-08):
 |----|-----------|-------------|-------|
 | TBD-01 | Valor do quantum usado nos experimentos (sugestão: avaliar Q ∈ {2, 5, 10}). | | 04/12 |
 | TBD-02 | Conjunto final de jobs de teste (8 a 12, com bursts, prioridades e padrões de acesso à memória variados). | | 04/12 |
-| TBD-03 | Divisão de tarefas entre os integrantes. | | 02/12 |
