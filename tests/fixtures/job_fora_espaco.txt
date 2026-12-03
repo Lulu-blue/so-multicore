@@ -1,0 +1,4 @@
+// Fixture de teste: variavel em 0x1000 (= 4096) esta fora do espaco logico de 12 bits
+F000
+.data
+1000 0001

@@ -1,0 +1,12 @@
+// Fixture: diretivas de escalonamento + variavel em outra pagina
+.priority 2
+.burst 40
+
+100A // LOAD  R0, [0x0A]
+1130 // LOAD  R1, [0x30]  (pagina 3)
+2201 // ADD   R2, R0, R1
+F000 // HALT
+
+.data
+0A 0005
+30 0007

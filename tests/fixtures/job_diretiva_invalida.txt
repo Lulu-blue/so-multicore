@@ -1,0 +1,3 @@
+// Fixture de teste: .burst precisa ser > 0
+.burst 0
+F000
