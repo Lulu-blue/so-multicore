@@ -64,14 +64,14 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 
 | ID | Requisito | Origem (PDF) | Critério de aceitação | Status |
 |----|-----------|--------------|-----------------------|--------|
-| RF-19 | O sistema deve implementar o escalonamento FCFS. | §2 Escalonamento | Com 1 núcleo, a ordem de início dos processos é igual à ordem dos arquivos. | ⬜ |
-| RF-20 | O sistema deve implementar o escalonamento SJN (menor burst estimado primeiro). | §2 Escalonamento | Com 1 núcleo, a ordem de início é crescente por burst estimado. | ⬜ |
-| RF-21 | O sistema deve implementar o escalonamento Round Robin com quantum configurável (`--quantum Q`). | §2 Escalonamento | Com Q = 3, nenhum trecho contínuo de execução de um processo excede 3 instruções antes de uma preempção registrada no log. | ⬜ |
-| RF-22 | O sistema deve implementar o escalonamento por Prioridade. | §2 Escalonamento | Com 1 núcleo, a ordem de início é crescente pelo valor de prioridade (DP-09). | ⬜ |
-| RF-23 | A política de escalonamento deve ser selecionável por parâmetro (`--sched fcfs\|sjn\|rr\|prio`). | §2 Escalonamento | Cada valor gera um log com nome distinto. | ⬜ |
-| RF-24 | Os núcleos devem obter processos de uma fila de prontos única e compartilhada. | §2 Multicore | Ao ficar ocioso, um núcleo recebe o próximo processo segundo a política ativa. | ⬜ |
-| RF-25 | No modo não preemptivo, um processo deve executar até o HALT sem ser interrompido. | §2 Modos (1) | Com `--mode np`, cada processo apresenta exatamente 1 despacho no log de eventos. | ⬜ |
-| RF-26 | No modo preemptivo, ao esgotar o quantum, o processo deve ser interrompido e devolvido à fila de prontos. | §2 Modos (2) | Com `--mode p`, um processo com burst > Q tem ≥ 2 despachos no log. | ⬜ |
+| RF-19 | O sistema deve implementar o escalonamento FCFS. | §2 Escalonamento | Com 1 núcleo, a ordem de início dos processos é igual à ordem dos arquivos. | ✅ |
+| RF-20 | O sistema deve implementar o escalonamento SJN (menor burst estimado primeiro). | §2 Escalonamento | Com 1 núcleo, a ordem de início é crescente por burst estimado. | ✅ |
+| RF-21 | O sistema deve implementar o escalonamento Round Robin com quantum configurável (`--quantum Q`). | §2 Escalonamento | Com Q = 3, nenhum trecho contínuo de execução de um processo excede 3 instruções antes de uma preempção registrada no log. | 🟨 |
+| RF-22 | O sistema deve implementar o escalonamento por Prioridade. | §2 Escalonamento | Com 1 núcleo, a ordem de início é crescente pelo valor de prioridade (DP-09). | ✅ |
+| RF-23 | A política de escalonamento deve ser selecionável por parâmetro (`--sched fcfs\|sjn\|rr\|prio`). | §2 Escalonamento | Cada valor gera um log com nome distinto. | 🟨 |
+| RF-24 | Os núcleos devem obter processos de uma fila de prontos única e compartilhada. | §2 Multicore | Ao ficar ocioso, um núcleo recebe o próximo processo segundo a política ativa. | 🟨 |
+| RF-25 | No modo não preemptivo, um processo deve executar até o HALT sem ser interrompido. | §2 Modos (1) | Com `--mode np`, cada processo apresenta exatamente 1 despacho no log de eventos. | 🟨 |
+| RF-26 | No modo preemptivo, ao esgotar o quantum, o processo deve ser interrompido e devolvido à fila de prontos. | §2 Modos (2) | Com `--mode p`, um processo com burst > Q tem ≥ 2 despachos no log. | 🟨 |
 | RF-27 | A troca de contexto deve salvar R0–R7, PC, IR e o estado de HALT no PCB e restaurá-los no próximo despacho. | §2 Modos (2) / §4 | Os registradores finais de cada job em modo preemptivo são idênticos aos do modo não preemptivo. | ✅ |
 | RF-28 | Cada troca de contexto deve ser contabilizada e cobrar o custo definido em DP-05. | §4 (“trocas de contexto adequadas”) | O nº de trocas aparece no log; o tempo total aumenta conforme o quantum diminui. | 🟨 |
 

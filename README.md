@@ -95,6 +95,7 @@ make test_cpu_memoria
 make test_pcb
 make test_mmu
 make test_core
+make test_escalonador
 ```
 
 ### Limpar
