@@ -35,6 +35,7 @@ constexpr uint32_t MAX_FRAMES = (TAM_RAM - OS_RESERVED_MEM) / TAM_PAGINA;
 
 constexpr uint32_t CICLOS_ACESSO_RAM   = 1;
 constexpr uint32_t CICLOS_ACESSO_DISCO = 50;
+constexpr uint32_t CICLOS_TROCA_CONTEXTO = 5;
 
 constexpr uint16_t paginaDe(uint16_t endereco) {
     return static_cast<uint16_t>((endereco >> BITS_DESLOCAMENTO) & (NUM_PAGINAS - 1));

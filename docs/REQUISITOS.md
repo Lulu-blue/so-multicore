@@ -43,8 +43,8 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 |----|-----------|--------------|-----------------------|--------|
 | RF-06 | O sistema deve possuir n núcleos de processamento, com n definido por parâmetro (`--cores n`). | §2 Multicore | `--cores 4` produz métricas para os núcleos 0 a 3 no log. | ⬜ |
 | RF-07 | Todos os núcleos devem compartilhar uma única memória principal. | §2 Multicore | Existe uma única instância da tabela de frames; o log mostra processos de núcleos diferentes ocupando frames da mesma memória. | 🟨 |
-| RF-08 | Cada núcleo deve manter contadores próprios de ciclos ocupados, ciclos ociosos e instruções executadas. | §2 (eficiência por núcleo) | O log de resumo apresenta os 3 contadores por núcleo. | ⬜ |
-| RF-09 | Um mesmo processo não deve executar em mais de um núcleo no mesmo ciclo. | Consistência | Teste com n > nº de processos: nenhum PID aparece em dois núcleos no mesmo instante do log de eventos. | ⬜ |
+| RF-08 | Cada núcleo deve manter contadores próprios de ciclos ocupados, ciclos ociosos e instruções executadas. | §2 (eficiência por núcleo) | O log de resumo apresenta os 3 contadores por núcleo. | 🟨 |
+| RF-09 | Um mesmo processo não deve executar em mais de um núcleo no mesmo ciclo. | Consistência | Teste com n > nº de processos: nenhum PID aparece em dois núcleos no mesmo instante do log de eventos. | 🟨 |
 
 ## 4. Requisitos funcionais — Gerenciamento de memória (5 pts)
 
@@ -72,8 +72,8 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 | RF-24 | Os núcleos devem obter processos de uma fila de prontos única e compartilhada. | §2 Multicore | Ao ficar ocioso, um núcleo recebe o próximo processo segundo a política ativa. | ⬜ |
 | RF-25 | No modo não preemptivo, um processo deve executar até o HALT sem ser interrompido. | §2 Modos (1) | Com `--mode np`, cada processo apresenta exatamente 1 despacho no log de eventos. | ⬜ |
 | RF-26 | No modo preemptivo, ao esgotar o quantum, o processo deve ser interrompido e devolvido à fila de prontos. | §2 Modos (2) | Com `--mode p`, um processo com burst > Q tem ≥ 2 despachos no log. | ⬜ |
-| RF-27 | A troca de contexto deve salvar R0–R7, PC, IR e o estado de HALT no PCB e restaurá-los no próximo despacho. | §2 Modos (2) / §4 | Os registradores finais de cada job em modo preemptivo são idênticos aos do modo não preemptivo. | ⬜ |
-| RF-28 | Cada troca de contexto deve ser contabilizada e cobrar o custo definido em DP-05. | §4 (“trocas de contexto adequadas”) | O nº de trocas aparece no log; o tempo total aumenta conforme o quantum diminui. | ⬜ |
+| RF-27 | A troca de contexto deve salvar R0–R7, PC, IR e o estado de HALT no PCB e restaurá-los no próximo despacho. | §2 Modos (2) / §4 | Os registradores finais de cada job em modo preemptivo são idênticos aos do modo não preemptivo. | ✅ |
+| RF-28 | Cada troca de contexto deve ser contabilizada e cobrar o custo definido em DP-05. | §4 (“trocas de contexto adequadas”) | O nº de trocas aparece no log; o tempo total aumenta conforme o quantum diminui. | 🟨 |
 
 ## 6. Requisitos funcionais — Métricas e logs
 
