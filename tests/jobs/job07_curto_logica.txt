@@ -1,0 +1,19 @@
+// Operacoes logicas curtas com prioridade baixa ([0x22] = 0x0030, [0x23] = 0x00CC).
+.priority 8
+.burst 8
+
+1020 // LOAD  R0, [0x20]
+1121 // LOAD  R1, [0x21]
+5201 // AND   R2, R0, R1
+6301 // OR    R3, R0, R1
+4432 // SUB   R4, R3, R2
+3222 // STORE R2, [0x22]
+3423 // STORE R4, [0x23]
+F000 // HALT
+
+.data
+20 00F0
+21 003C
+22 0000
+23 0000
+

@@ -1,0 +1,28 @@
+// Laco intermediario (25 iteracoes) com acessos a 5 paginas; resultado 0x007D em 0xB1.
+.priority 5
+.burst 207
+
+1010 // LOAD  R0, [0x10]
+1111 // LOAD  R1, [0x11]
+1312 // LOAD  R3, [0x12]
+1230 // LOAD  R2, [0x30]
+730C // BEQ   R3, R0, 0x0C
+1470 // LOAD  R4, [0x70]
+15B0 // LOAD  R5, [0xB0]
+2224 // ADD   R2, R2, R4
+2225 // ADD   R2, R2, R5
+3230 // STORE R2, [0x30]
+4331 // SUB   R3, R3, R1
+8004 // JUMP  0x004
+32B1 // STORE R2, [0xB1]
+F000 // HALT
+
+.data
+10 0000
+11 0001
+12 0019 // 25 iteracoes
+30 0000
+70 0003
+B0 0002
+B1 0000
+

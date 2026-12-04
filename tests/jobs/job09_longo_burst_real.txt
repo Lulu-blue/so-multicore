@@ -1,0 +1,22 @@
+// Soma 1..60 (resultado 0x0726 em 0x44) com .burst fiel para contraste com job01 e job05 no SJN.
+.priority 5
+.burst 247
+
+1040 // LOAD  R0, [0x40]
+1141 // LOAD  R1, [0x41]
+1242 // LOAD  R2, [0x42]
+1343 // LOAD  R3, [0x43]
+7308 // BEQ   R3, R0, 0x08
+2223 // ADD   R2, R2, R3
+4331 // SUB   R3, R3, R1
+8004 // JUMP  0x004
+3244 // STORE R2, [0x44]
+F000 // HALT
+
+.data
+40 0000
+41 0001
+42 0000
+43 003C // 60 iteracoes
+44 0000
+

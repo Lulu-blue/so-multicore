@@ -1,0 +1,31 @@
+// Ultimo job do lote com alta prioridade (12 iteracoes em 6 paginas; resultado 0x0048 em 0x23).
+.priority 2
+.burst 138
+
+1020 // LOAD  R0, [0x20]
+1121 // LOAD  R1, [0x21]
+1322 // LOAD  R3, [0x22]
+730E // BEQ   R3, R0, 0x0E
+1450 // LOAD  R4, [0x50]
+1580 // LOAD  R5, [0x80]
+2224 // ADD   R2, R2, R4
+2225 // ADD   R2, R2, R5
+16C0 // LOAD  R6, [0xC0]
+2226 // ADD   R2, R2, R6
+32E0 // STORE R2, [0xE0]
+3450 // STORE R4, [0x50]
+4331 // SUB   R3, R3, R1
+8003 // JUMP  0x003
+3223 // STORE R2, [0x23]
+F000 // HALT
+
+.data
+20 0000
+21 0001
+22 000C // 12 iteracoes
+23 0000
+50 0001
+80 0002
+C0 0003
+E0 0000
+

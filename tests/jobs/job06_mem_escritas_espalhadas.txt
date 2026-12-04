@@ -1,0 +1,50 @@
+// Leitura e escrita em 8 paginas espalhadas (0x30..0xF0) para forcar gravacao em disco na expulsao.
+.priority 8
+.burst 145
+
+1020 // LOAD  R0, [0x20]
+1121 // LOAD  R1, [0x21]
+1322 // LOAD  R3, [0x22]
+7305 // BEQ   R3, R0, 0x05
+8006 // JUMP  0x006
+F000 // HALT
+1430 // LOAD  R4, [0x30]
+2441 // ADD   R4, R4, R1
+3430 // STORE R4, [0x30]
+1450 // LOAD  R4, [0x50]
+2441 // ADD   R4, R4, R1
+3450 // STORE R4, [0x50]
+1460 // LOAD  R4, [0x60]
+2441 // ADD   R4, R4, R1
+3460 // STORE R4, [0x60]
+1480 // LOAD  R4, [0x80]
+2441 // ADD   R4, R4, R1
+3480 // STORE R4, [0x80]
+1490 // LOAD  R4, [0x90]
+2441 // ADD   R4, R4, R1
+3490 // STORE R4, [0x90]
+14A0 // LOAD  R4, [0xA0]
+2441 // ADD   R4, R4, R1
+34A0 // STORE R4, [0xA0]
+14C0 // LOAD  R4, [0xC0]
+2441 // ADD   R4, R4, R1
+34C0 // STORE R4, [0xC0]
+14F0 // LOAD  R4, [0xF0]
+2441 // ADD   R4, R4, R1
+34F0 // STORE R4, [0xF0]
+4331 // SUB   R3, R3, R1
+8003 // JUMP  0x003
+
+.data
+20 0000
+21 0001
+22 0005 // 5 iteracoes (cada pagina abaixo termina em 0x0006)
+30 0001
+50 0001
+60 0001
+80 0001
+90 0001
+A0 0001
+C0 0001
+F0 0001
+

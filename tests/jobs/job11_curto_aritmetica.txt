@@ -1,0 +1,21 @@
+// Curto sem .burst (estimativa padrao = 10); [0x33] = 0x0023, [0x34] = 0x002B.
+.priority 5
+
+1030 // LOAD  R0, [0x30]
+1131 // LOAD  R1, [0x31]
+1232 // LOAD  R2, [0x32]
+2301 // ADD   R3, R0, R1
+4432 // SUB   R4, R3, R2
+5501 // AND   R5, R0, R1
+6645 // OR    R6, R4, R5
+3433 // STORE R4, [0x33]
+3634 // STORE R6, [0x34]
+F000 // HALT
+
+.data
+30 001E
+31 000A
+32 0005
+33 0000
+34 0000
+
