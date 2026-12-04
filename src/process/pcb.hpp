@@ -48,7 +48,6 @@ struct PCB {
     int64_t fim     = TEMPO_INDEFINIDO;
 
     uint64_t ciclosExecutando     = 0;
-    uint64_t ciclosEsperando      = 0;
     uint64_t instrucoesExecutadas = 0;
     uint32_t despachos            = 0;
     uint32_t trocasContexto       = 0;

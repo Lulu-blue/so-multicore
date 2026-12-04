@@ -31,9 +31,9 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 
 | ID | Requisito | Origem (PDF) | Critério de aceitação | Status |
 |----|-----------|--------------|-----------------------|--------|
-| RF-01 | O sistema deve ler o lote inicial de programas a partir de arquivos em disco informados na linha de comando. | §2 | Executar `./simulador job1.txt job2.txt` carrega exatamente 2 processos, cada um com PID distinto. | ⬜ |
-| RF-02 | O sistema deve rejeitar a admissão de novos processos após o início da execução do lote. | §2 (“estritamente proibida”) | O código não expõe nenhum caminho de admissão após o início do laço do kernel; o nº de PCBs criados é igual ao nº de arquivos válidos. | ⬜ |
-| RF-03 | O sistema deve executar o lote até que todos os processos atinjam o estado FINALIZADO. | §2 | O simulador termina somente quando o nº de processos finalizados é igual ao nº carregado; cada processo tem `fim` registrado. | ⬜ |
+| RF-01 | O sistema deve ler o lote inicial de programas a partir de arquivos em disco informados na linha de comando. | §2 | Executar `./simulador job1.txt job2.txt` carrega exatamente 2 processos, cada um com PID distinto. | ✅ |
+| RF-02 | O sistema deve rejeitar a admissão de novos processos após o início da execução do lote. | §2 (“estritamente proibida”) | O código não expõe nenhum caminho de admissão após o início do laço do kernel; o nº de PCBs criados é igual ao nº de arquivos válidos. | ✅ |
+| RF-03 | O sistema deve executar o lote até que todos os processos atinjam o estado FINALIZADO. | §2 | O simulador termina somente quando o nº de processos finalizados é igual ao nº carregado; cada processo tem `fim` registrado. | ✅ |
 | RF-04 | Cada processo deve possuir um PCB com PID, estado, prioridade, burst estimado, contexto (R0–R7, PC, IR) e tabela de páginas. | §2 (troca de contexto) | Inspeção de `pcb.hpp` confirma todos os campos. | ✅ |
 | RF-05 | O arquivo de job deve aceitar as diretivas opcionais `.priority N` e `.burst N`; na ausência de `.burst`, o burst estimado deve ser o nº de instruções do arquivo. | Derivado de §2 (SJN e Prioridade) | Um job com `.priority 2` gera um PCB com prioridade 2; um job sem `.burst`, com 9 instruções, gera burst estimado 9. | ✅ |
 
@@ -41,7 +41,7 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 
 | ID | Requisito | Origem (PDF) | Critério de aceitação | Status |
 |----|-----------|--------------|-----------------------|--------|
-| RF-06 | O sistema deve possuir n núcleos de processamento, com n definido por parâmetro (`--cores n`). | §2 Multicore | `--cores 4` produz métricas para os núcleos 0 a 3 no log. | ⬜ |
+| RF-06 | O sistema deve possuir n núcleos de processamento, com n definido por parâmetro (`--cores n`). | §2 Multicore | `--cores 4` produz métricas para os núcleos 0 a 3 no log. | 🟨 |
 | RF-07 | Todos os núcleos devem compartilhar uma única memória principal. | §2 Multicore | Existe uma única instância da tabela de frames; o log mostra processos de núcleos diferentes ocupando frames da mesma memória. | 🟨 |
 | RF-08 | Cada núcleo deve manter contadores próprios de ciclos ocupados, ciclos ociosos e instruções executadas. | §2 (eficiência por núcleo) | O log de resumo apresenta os 3 contadores por núcleo. | 🟨 |
 | RF-09 | Um mesmo processo não deve executar em mais de um núcleo no mesmo ciclo. | Consistência | Teste com n > nº de processos: nenhum PID aparece em dois núcleos no mesmo instante do log de eventos. | 🟨 |
@@ -52,7 +52,7 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 |----|-----------|--------------|-----------------------|--------|
 | RF-10 | A memória deve ser acessada por palavras de 16 bits. | §2 Memória | Inspeção: tipo `uint16_t` em todas as interfaces de leitura/escrita. | ✅ |
 | RF-11 | O endereço lógico deve ser dividido em número de página (bits [11:4]) e deslocamento (bits [3:0]). | §2 Memória | Teste unitário: o endereço lógico `0x0A7` resulta em página `0x0A` e deslocamento `0x7`. | ✅ |
-| RF-12 | Todo acesso da CPU à memória (busca, LOAD, STORE) deve passar pela MMU, que traduz o endereço lógico do processo em endereço físico (`frame × 16 + deslocamento`). | §2 Memória | Teste: página `0x0A` carregada no frame 0 → endereço lógico `0x0A7` vira o físico `0x200 + 0×16 + 7`; página 1 no frame 1 → `0x023` vira `0x200 + 1×16 + 3` | 🟨 |
+| RF-12 | Todo acesso da CPU à memória (busca, LOAD, STORE) deve passar pela MMU, que traduz o endereço lógico do processo em endereço físico (`frame × 16 + deslocamento`). | §2 Memória | Teste: página `0x0A` carregada no frame 0 → endereço lógico `0x0A7` vira o físico `0x200 + 0×16 + 7`; página 1 no frame 1 → `0x023` vira `0x200 + 1×16 + 3` | ✅ |
 | RF-13 | O acesso a uma página não presente deve gerar falta de página, carregar a página da imagem do processo em disco e cobrar 50 ciclos. | §2 Memória | O primeiro acesso a uma página incrementa o contador de faltas em 1 e o relógio do núcleo em ≥ 50. | ✅ |
 | RF-14 | Ao expulsar uma página modificada, o sistema deve gravá-la de volta na imagem do processo (write-back). | Corretude | Teste com 1 frame: o valor escrito por STORE persiste na imagem após a página ser expulsa e é lido de volta ao recarregá-la | ✅ |
 | RF-15 | O sistema deve implementar a política de substituição FIFO (vítima = página carregada há mais tempo). | §2 Memória | Sequência do Silberschatz (7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1) com 3 frames → 15 faltas; sequência de Belady (1,2,3,4,1,2,5,1,2,3,4,5) → 9 faltas com 3 frames e 10 com 4 | ✅ |
@@ -69,7 +69,7 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 | RF-21 | O sistema deve implementar o escalonamento Round Robin com quantum configurável (`--quantum Q`). | §2 Escalonamento | Com Q = 3, nenhum trecho contínuo de execução de um processo excede 3 instruções antes de uma preempção registrada no log. | 🟨 |
 | RF-22 | O sistema deve implementar o escalonamento por Prioridade. | §2 Escalonamento | Com 1 núcleo, a ordem de início é crescente pelo valor de prioridade (DP-09). | ✅ |
 | RF-23 | A política de escalonamento deve ser selecionável por parâmetro (`--sched fcfs\|sjn\|rr\|prio`). | §2 Escalonamento | Cada valor gera um log com nome distinto. | 🟨 |
-| RF-24 | Os núcleos devem obter processos de uma fila de prontos única e compartilhada. | §2 Multicore | Ao ficar ocioso, um núcleo recebe o próximo processo segundo a política ativa. | 🟨 |
+| RF-24 | Os núcleos devem obter processos de uma fila de prontos única e compartilhada. | §2 Multicore | Ao ficar ocioso, um núcleo recebe o próximo processo segundo a política ativa. | ✅ |
 | RF-25 | No modo não preemptivo, um processo deve executar até o HALT sem ser interrompido. | §2 Modos (1) | Com `--mode np`, cada processo apresenta exatamente 1 despacho no log de eventos. | 🟨 |
 | RF-26 | No modo preemptivo, ao esgotar o quantum, o processo deve ser interrompido e devolvido à fila de prontos. | §2 Modos (2) | Com `--mode p`, um processo com burst > Q tem ≥ 2 despachos no log. | 🟨 |
 | RF-27 | A troca de contexto deve salvar R0–R7, PC, IR e o estado de HALT no PCB e restaurá-los no próximo despacho. | §2 Modos (2) / §4 | Os registradores finais de cada job em modo preemptivo são idênticos aos do modo não preemptivo. | ✅ |
@@ -99,10 +99,10 @@ Fórmulas (chegada = 0, DP-08):
 | ID | Requisito | Origem (PDF) | Critério de aceitação | Status |
 |----|-----------|--------------|-----------------------|--------|
 | RNF-01 | A simulação deve ser determinística. | §2 (“ambiente controlado e determinístico”) | Duas execuções com os mesmos parâmetros produzem CSVs idênticos (`diff` vazio). | 🟨 |
-| RNF-02 | O código deve ser modular (escalonadores, memória, núcleo e kernel em módulos separados) e comentado. | §3 item 1 | Inspeção da estrutura de diretórios; cada política de escalonamento e de substituição implementa uma interface comum. | 🟨 |
+| RNF-02 | O código deve ser modular (escalonadores, memória, núcleo e kernel em módulos separados) e comentado. | §3 item 1 | Inspeção da estrutura de diretórios; cada política de escalonamento e de substituição implementa uma interface comum. | ✅ |
 | RNF-03 | O código deve compilar com `make` em C++17 sem erros. | §3 item 1 | `make clean && make` termina com código 0. | ✅ |
-| RNF-04 | A configuração `--cores 1 --sched fcfs --mode np` deve produzir os mesmos registradores finais do baseline para os jobs originais. | §3 item 2 (comparação) | Os valores de R0–R7 dos jobs 1 a 3 coincidem com os do `output.dat` do baseline. | ⬜ |
-| RNF-05 | O simulador deve abortar apenas o processo que gerar erro (opcode inválido, acesso fora do espaço lógico, laço sem HALT acima do limite), mantendo o lote em execução. | Herdado do baseline | Um job inválido no lote não impede a finalização dos demais. | ⬜ |
+| RNF-04 | A configuração `--cores 1 --sched fcfs --mode np` deve produzir os mesmos registradores finais do baseline para os jobs originais. | §3 item 2 (comparação) | Os valores de R0–R7 dos jobs 1 a 3 coincidem com os do `output.dat` do baseline. | ✅ |
+| RNF-05 | O simulador deve abortar apenas o processo que gerar erro (opcode inválido, acesso fora do espaço lógico, laço sem HALT acima do limite), mantendo o lote em execução. | Herdado do baseline | Um job inválido no lote não impede a finalização dos demais. | ✅ |
 
 ## 8. Entregáveis
 

@@ -46,6 +46,9 @@ public:
     // ele é finalizado (e seus frames devolvidos); senão volta a PRONTO.
     PCB* retirarProcesso(int64_t agora);
 
+    // Aborta o processo atual (ABORTADO), devolve seus frames à MMU e libera o núcleo.
+    PCB* abortarProcesso(int64_t agora);
+
     void registrarOcioso(uint32_t ciclos);
 
 private:

@@ -73,6 +73,21 @@ PCB* Core::retirarProcesso(int64_t agora) {
     return processo;
 }
 
+PCB* Core::abortarProcesso(int64_t agora) {
+    PCB* processo = atual_;
+    if (!processo) return nullptr;
+
+    processo->contexto = cpu_.getRegisterBank().getContext();
+    processo->halted = false;
+    processo->estado = EstadoProcesso::ABORTADO;
+    processo->fim = agora;
+    mmu_.liberarProcesso(*processo);
+
+    cpu_.getControlUnit().usarMemoriaVirtual(nullptr, nullptr);
+    atual_ = nullptr;
+    return processo;
+}
+
 void Core::registrarOcioso(uint32_t ciclos) {
     stats_.ciclosOcioso += ciclos;
 }
