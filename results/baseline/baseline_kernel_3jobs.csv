@@ -1,0 +1,2 @@
+sched,mode,quantum,cores,frames,mem,nProcessos,finalizados,abortados,tempoTotal,esperaMedia,retornoMedio,utilizacaoMediaCPU,eficienciaMediaCPU,throughput,acessosMemoria,totalFaltasPagina,taxaFaltas,substituicoes,gravacoesDisco,totalDespachos,totalTrocasContexto,eficienciaNucleos,contadoresNucleos
+fcfs,np,0,1,32,lru,3,3,0,205,68.3333,131.6667,100.00,92.68,0.014634,40,3,0.075000,0,0,3,0,C0:92.68%,C0:ocup=190|troca=15|ocio=0|inst=28

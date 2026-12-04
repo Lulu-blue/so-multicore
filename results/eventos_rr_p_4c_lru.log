@@ -1,0 +1,1038 @@
+# Simulador Multicore RISC 16-bits - Log de Eventos
+# config: sched=rr mode=p quantum=5 cores=4 frames=32 mem=lru
+[t=0] Core0: P1 despachado (quantum=5)
+[t=0] Core1: P2 despachado (quantum=5)
+[t=0] Core2: P3 despachado (quantum=5)
+[t=0] Core3: P4 despachado (quantum=5)
+[t=5] PF: P1 pag 0 -> frame 0 (frame livre, LRU)
+[t=5] PF: P1 pag 1 -> frame 1 (frame livre, LRU)
+[t=5] PF: P2 pag 0 -> frame 2 (frame livre, LRU)
+[t=5] PF: P2 pag 2 -> frame 3 (frame livre, LRU)
+[t=5] PF: P3 pag 0 -> frame 4 (frame livre, LRU)
+[t=5] PF: P4 pag 0 -> frame 5 (frame livre, LRU)
+[t=5] PF: P4 pag 1 -> frame 6 (frame livre, LRU)
+[t=63] Core2: P3 preemptado (quantum) [5 inst]
+[t=63] Core2: P5 despachado (quantum=5)
+[t=68] PF: P5 pag 0 -> frame 7 (frame livre, LRU)
+[t=68] PF: P5 pag 2 -> frame 8 (frame livre, LRU)
+[t=113] Core3: P4 preemptado (quantum) [5 inst]
+[t=113] PF: P2 pag 4 -> frame 9 (frame livre, LRU)
+[t=113] Core3: P6 despachado (quantum=5)
+[t=114] Core0: P1 preemptado (quantum) [5 inst]
+[t=114] Core0: P7 despachado (quantum=5)
+[t=118] PF: P6 pag 0 -> frame 10 (frame livre, LRU)
+[t=118] PF: P6 pag 2 -> frame 11 (frame livre, LRU)
+[t=119] PF: P7 pag 0 -> frame 12 (frame livre, LRU)
+[t=119] PF: P7 pag 2 -> frame 13 (frame livre, LRU)
+[t=165] Core1: P2 preemptado (quantum) [5 inst]
+[t=165] Core1: P8 despachado (quantum=5)
+[t=170] PF: P8 pag 0 -> frame 14 (frame livre, LRU)
+[t=170] PF: P8 pag 1 -> frame 15 (frame livre, LRU)
+[t=177] Core2: P5 preemptado (quantum) [5 inst]
+[t=177] Core2: P9 despachado (quantum=5)
+[t=182] PF: P9 pag 0 -> frame 16 (frame livre, LRU)
+[t=182] PF: P9 pag 4 -> frame 17 (frame livre, LRU)
+[t=226] Core0: P7 preemptado (quantum) [5 inst]
+[t=226] Core3: P6 preemptado (quantum) [5 inst]
+[t=226] Core0: P10 despachado (quantum=5)
+[t=226] Core3: P11 despachado (quantum=5)
+[t=231] PF: P10 pag 0 -> frame 18 (frame livre, LRU)
+[t=231] PF: P10 pag 2 -> frame 19 (frame livre, LRU)
+[t=231] PF: P11 pag 0 -> frame 20 (frame livre, LRU)
+[t=231] PF: P11 pag 3 -> frame 21 (frame livre, LRU)
+[t=276] PF: P8 pag 3 -> frame 22 (frame livre, LRU)
+[t=291] Core2: P9 preemptado (quantum) [5 inst]
+[t=291] Core2: P12 despachado (quantum=5)
+[t=296] PF: P12 pag 0 -> frame 23 (frame livre, LRU)
+[t=296] PF: P12 pag 2 -> frame 24 (frame livre, LRU)
+[t=329] Core1: P8 preemptado (quantum) [5 inst]
+[t=329] Core1: P3 despachado (quantum=5)
+[t=335] Core1: P3 finalizado [1 inst]
+[t=335] Core1: P4 despachado (quantum=5)
+[t=339] Core0: P10 preemptado (quantum) [5 inst]
+[t=339] Core3: P11 preemptado (quantum) [5 inst]
+[t=339] Core0: P1 despachado (quantum=5)
+[t=339] Core3: P2 despachado (quantum=5)
+[t=340] PF: P4 pag 2 -> frame 4 (frame livre, LRU)
+[t=346] PF: P2 pag 6 -> frame 25 (frame livre, LRU)
+[t=349] Core0: P1 preemptado (quantum) [5 inst]
+[t=349] Core0: P5 despachado (quantum=5)
+[t=360] Core0: P5 preemptado (quantum) [5 inst]
+[t=360] Core0: P7 despachado (quantum=5)
+[t=370] Core0: P7 finalizado [3 inst]
+[t=370] Core0: P6 despachado (quantum=5)
+[t=375] PF: P6 pag 3 -> frame 12 (frame livre, LRU)
+[t=393] PF: P4 pag 3 -> frame 13 (frame livre, LRU)
+[t=401] Core3: P2 preemptado (quantum) [5 inst]
+[t=401] Core3: P9 despachado (quantum=5)
+[t=403] PF: P12 pag 5 -> frame 26 (frame livre, LRU)
+[t=411] Core3: P9 preemptado (quantum) [5 inst]
+[t=411] Core3: P8 despachado (quantum=5)
+[t=416] PF: P8 pag 7 -> frame 27 (frame livre, LRU)
+[t=430] PF: P6 pag 5 -> frame 28 (frame livre, LRU)
+[t=446] PF: P4 pag 4 -> frame 29 (frame livre, LRU)
+[t=455] Core2: P12 preemptado (quantum) [5 inst]
+[t=455] Core2: P10 despachado (quantum=5)
+[t=460] PF: P10 pag 3 -> frame 30 (frame livre, LRU)
+[t=468] PF: P8 pag 11 -> frame 31 (frame livre, LRU)
+[t=483] Core0: P6 preemptado (quantum) [5 inst]
+[t=483] Core0: P11 despachado (quantum=5)
+[t=495] Core0: P11 finalizado [5 inst]
+[t=495] Core0: P1 despachado (quantum=5)
+[t=498] Core1: P4 preemptado (quantum) [5 inst]
+[t=498] Core1: P5 despachado (quantum=5)
+[t=505] Core0: P1 preemptado (quantum) [5 inst]
+[t=505] Core0: P2 despachado (quantum=5)
+[t=509] Core1: P5 preemptado (quantum) [5 inst]
+[t=509] Core1: P9 despachado (quantum=5)
+[t=512] PF: P2 pag 8 -> frame 20 (frame livre, LRU)
+[t=512] PF: P10 pag 4 -> frame 21 (frame livre, LRU)
+[t=519] Core1: P9 preemptado (quantum) [5 inst]
+[t=519] Core1: P12 despachado (quantum=5)
+[t=524] Core3: P8 preemptado (quantum) [5 inst]
+[t=524] PF: P12 pag 8 -> frame 6 (vitima P4 pag 1, LRU)
+[t=524] Core3: P6 despachado (quantum=5)
+[t=531] PF: P6 pag 6 -> frame 1 (vitima P1 pag 1, LRU)
+[t=564] PF: P10 pag 5 -> frame 11 (vitima P6 pag 2, LRU)
+[t=569] Core0: P2 preemptado (quantum) [5 inst]
+[t=569] Core0: P4 despachado (quantum=5)
+[t=574] PF: P4 pag 5 -> frame 15 (vitima P8 pag 1, LRU)
+[t=578] PF: P12 pag 12 -> frame 17 (vitima P9 pag 4, LRU)
+[t=586] PF: P6 pag 8 -> frame 19 (vitima P10 pag 2, LRU)
+[t=618] Core2: P10 preemptado (quantum) [5 inst]
+[t=618] Core2: P1 despachado (quantum=5)
+[t=628] Core2: P1 preemptado (quantum) [5 inst]
+[t=628] PF: P4 pag 6 -> frame 4 (vitima P4 pag 2, LRU)
+[t=628] Core2: P5 despachado (quantum=5)
+[t=631] Core1: P12 preemptado (quantum) [5 inst]
+[t=631] Core1: P9 despachado (quantum=5)
+[t=638] Core3: P6 preemptado (quantum) [5 inst]
+[t=638] Core3: P8 despachado (quantum=5)
+[t=639] Core2: P5 preemptado (quantum) [5 inst]
+[t=639] Core2: P2 despachado (quantum=5)
+[t=641] Core1: P9 preemptado (quantum) [5 inst]
+[t=641] Core1: P10 despachado (quantum=5)
+[t=644] PF: P2 pag 1 -> frame 25 (vitima P2 pag 6, LRU)
+[t=644] PF: P2 pag 10 -> frame 13 (vitima P4 pag 3, LRU)
+[t=647] PF: P10 pag 1 -> frame 24 (vitima P12 pag 2, LRU)
+[t=650] Core3: P8 preemptado (quantum) [5 inst]
+[t=650] Core3: P1 despachado (quantum=5)
+[t=660] Core3: P1 preemptado (quantum) [5 inst]
+[t=660] Core3: P12 despachado (quantum=5)
+[t=665] PF: P12 pag 14 -> frame 26 (vitima P12 pag 5, LRU)
+[t=680] PF: P4 pag 7 -> frame 12 (vitima P6 pag 3, LRU, write-back)
+[t=703] Core1: P10 preemptado (quantum) [5 inst]
+[t=703] Core1: P6 despachado (quantum=5)
+[t=708] PF: P6 pag 1 -> frame 29 (vitima P4 pag 4, LRU)
+[t=717] PF: P12 pag 5 -> frame 3 (vitima P2 pag 2, LRU, write-back)
+[t=746] PF: P2 pag 2 -> frame 20 (vitima P2 pag 8, LRU)
+[t=761] PF: P6 pag 9 -> frame 22 (vitima P8 pag 3, LRU, write-back)
+[t=782] Core0: P4 preemptado (quantum) [5 inst]
+[t=782] Core0: P5 despachado (quantum=5)
+[t=793] Core0: P5 preemptado (quantum) [5 inst]
+[t=793] Core0: P9 despachado (quantum=5)
+[t=799] PF: P2 pag 12 -> frame 6 (vitima P12 pag 8, LRU)
+[t=803] Core0: P9 preemptado (quantum) [5 inst]
+[t=803] Core0: P8 despachado (quantum=5)
+[t=810] PF: P8 pag 3 -> frame 28 (vitima P6 pag 5, LRU, write-back)
+[t=822] Core3: P12 preemptado (quantum) [5 inst]
+[t=822] Core3: P1 despachado (quantum=5)
+[t=832] Core3: P1 preemptado (quantum) [5 inst]
+[t=832] Core3: P10 despachado (quantum=5)
+[t=845] Core3: P10 preemptado (quantum) [5 inst]
+[t=845] Core3: P4 despachado (quantum=5)
+[t=850] PF: P4 pag 1 -> frame 2 (vitima P2 pag 0, LRU)
+[t=853] Core2: P2 preemptado (quantum) [5 inst]
+[t=853] Core2: P5 despachado (quantum=5)
+[t=864] Core2: P5 preemptado (quantum) [5 inst]
+[t=864] Core2: P9 despachado (quantum=5)
+[t=866] Core1: P6 preemptado (quantum) [5 inst]
+[t=866] Core1: P12 despachado (quantum=5)
+[t=873] PF: P12 pag 8 -> frame 15 (vitima P4 pag 5, LRU)
+[t=874] Core2: P9 preemptado (quantum) [5 inst]
+[t=874] Core2: P1 despachado (quantum=5)
+[t=884] Core2: P1 preemptado (quantum) [5 inst]
+[t=884] Core2: P10 despachado (quantum=5)
+[t=896] Core2: P10 preemptado (quantum) [5 inst]
+[t=896] Core2: P2 despachado (quantum=5)
+[t=901] PF: P4 pag 8 -> frame 17 (vitima P12 pag 12, LRU)
+[t=902] PF: P2 pag 14 -> frame 1 (vitima P6 pag 6, LRU, write-back)
+[t=914] Core0: P8 preemptado (quantum) [5 inst]
+[t=914] Core0: P5 despachado (quantum=5)
+[t=925] Core0: P5 preemptado (quantum) [5 inst]
+[t=925] Core0: P6 despachado (quantum=5)
+[t=927] PF: P12 pag 12 -> frame 10 (vitima P6 pag 0, LRU)
+[t=930] PF: P6 pag 10 -> frame 4 (vitima P4 pag 6, LRU)
+[t=953] PF: P4 pag 9 -> frame 13 (vitima P2 pag 10, LRU)
+[t=979] Core1: P12 preemptado (quantum) [5 inst]
+[t=979] Core1: P9 despachado (quantum=5)
+[t=985] PF: P6 pag 12 -> frame 27 (vitima P8 pag 7, LRU)
+[t=989] Core1: P9 preemptado (quantum) [5 inst]
+[t=989] Core1: P1 despachado (quantum=5)
+[t=999] Core1: P1 preemptado (quantum) [5 inst]
+[t=999] Core1: P10 despachado (quantum=5)
+[t=1006] PF: P4 pag 10 -> frame 31 (vitima P8 pag 11, LRU)
+[t=1007] PF: P2 pag 15 -> frame 26 (vitima P12 pag 14, LRU, write-back)
+[t=1010] Core1: P10 preemptado (quantum) [5 inst]
+[t=1010] Core1: P8 despachado (quantum=5)
+[t=1016] PF: P8 pag 7 -> frame 5 (vitima P4 pag 0, LRU)
+[t=1038] Core0: P6 preemptado (quantum) [5 inst]
+[t=1038] Core0: P5 despachado (quantum=5)
+[t=1049] Core0: P5 preemptado (quantum) [5 inst]
+[t=1049] Core0: P12 despachado (quantum=5)
+[t=1055] PF: P12 pag 14 -> frame 12 (vitima P4 pag 7, LRU)
+[t=1058] Core3: P4 preemptado (quantum) [5 inst]
+[t=1058] Core3: P9 despachado (quantum=5)
+[t=1068] Core3: P9 preemptado (quantum) [5 inst]
+[t=1068] PF: P8 pag 11 -> frame 19 (vitima P6 pag 8, LRU, write-back)
+[t=1068] Core3: P1 despachado (quantum=5)
+[t=1078] Core3: P1 preemptado (quantum) [5 inst]
+[t=1078] Core3: P10 despachado (quantum=5)
+[t=1090] Core3: P10 preemptado (quantum) [5 inst]
+[t=1090] Core3: P6 despachado (quantum=5)
+[t=1097] PF: P6 pag 15 -> frame 6 (vitima P2 pag 12, LRU)
+[t=1109] Core2: P2 preemptado (quantum) [5 inst]
+[t=1109] Core2: P5 despachado (quantum=5)
+[t=1111] Core0: P12 preemptado (quantum) [5 inst]
+[t=1111] Core0: P4 despachado (quantum=5)
+[t=1116] PF: P4 pag 11 -> frame 28 (vitima P8 pag 3, LRU, write-back)
+[t=1120] Core2: P5 preemptado (quantum) [5 inst]
+[t=1120] Core2: P9 despachado (quantum=5)
+[t=1130] Core2: P9 preemptado (quantum) [5 inst]
+[t=1130] Core2: P1 despachado (quantum=5)
+[t=1140] Core2: P1 preemptado (quantum) [5 inst]
+[t=1140] Core2: P10 despachado (quantum=5)
+[t=1152] Core2: P10 preemptado (quantum) [5 inst]
+[t=1152] Core2: P2 despachado (quantum=5)
+[t=1153] Core3: P6 preemptado (quantum) [5 inst]
+[t=1153] Core3: P12 despachado (quantum=5)
+[t=1162] PF: P2 pag 0 -> frame 22 (vitima P6 pag 9, LRU, write-back)
+[t=1165] Core3: P12 preemptado (quantum) [5 inst]
+[t=1165] Core3: P5 despachado (quantum=5)
+[t=1172] Core1: P8 preemptado (quantum) [5 inst]
+[t=1172] Core1: P9 despachado (quantum=5)
+[t=1176] Core3: P5 preemptado (quantum) [5 inst]
+[t=1176] Core3: P1 despachado (quantum=5)
+[t=1182] Core1: P9 preemptado (quantum) [5 inst]
+[t=1182] Core1: P10 despachado (quantum=5)
+[t=1186] Core3: P1 preemptado (quantum) [5 inst]
+[t=1186] Core3: P6 despachado (quantum=5)
+[t=1192] PF: P6 pag 0 -> frame 17 (vitima P4 pag 8, LRU)
+[t=1195] Core1: P10 preemptado (quantum) [5 inst]
+[t=1195] Core1: P12 despachado (quantum=5)
+[t=1208] Core1: P12 preemptado (quantum) [5 inst]
+[t=1208] Core1: P8 despachado (quantum=5)
+[t=1213] PF: P8 pag 3 -> frame 1 (vitima P2 pag 14, LRU)
+[t=1219] PF: P4 pag 12 -> frame 13 (vitima P4 pag 9, LRU)
+[t=1244] PF: P6 pag 3 -> frame 4 (vitima P6 pag 10, LRU, write-back)
+[t=1263] Core2: P2 preemptado (quantum) [5 inst]
+[t=1263] Core2: P5 despachado (quantum=5)
+[t=1270] Core1: P8 preemptado (quantum) [5 inst]
+[t=1270] Core1: P9 despachado (quantum=5)
+[t=1271] PF: P4 pag 13 -> frame 20 (vitima P2 pag 2, LRU, write-back)
+[t=1274] Core2: P5 preemptado (quantum) [5 inst]
+[t=1274] Core2: P1 despachado (quantum=5)
+[t=1280] Core1: P9 preemptado (quantum) [5 inst]
+[t=1280] Core1: P10 despachado (quantum=5)
+[t=1284] Core2: P1 preemptado (quantum) [5 inst]
+[t=1284] Core2: P12 despachado (quantum=5)
+[t=1292] Core1: P10 preemptado (quantum) [5 inst]
+[t=1292] Core1: P2 despachado (quantum=5)
+[t=1296] Core2: P12 preemptado (quantum) [5 inst]
+[t=1296] Core2: P8 despachado (quantum=5)
+[t=1298] PF: P2 pag 6 -> frame 31 (vitima P4 pag 10, LRU)
+[t=1308] Core2: P8 preemptado (quantum) [5 inst]
+[t=1308] Core2: P5 despachado (quantum=5)
+[t=1319] Core2: P5 preemptado (quantum) [5 inst]
+[t=1319] Core2: P9 despachado (quantum=5)
+[t=1329] Core2: P9 preemptado (quantum) [5 inst]
+[t=1329] Core2: P1 despachado (quantum=5)
+[t=1339] Core2: P1 preemptado (quantum) [5 inst]
+[t=1339] Core2: P10 despachado (quantum=5)
+[t=1347] Core3: P6 preemptado (quantum) [5 inst]
+[t=1347] Core3: P12 despachado (quantum=5)
+[t=1350] PF: P2 pag 2 -> frame 26 (vitima P2 pag 15, LRU)
+[t=1351] Core2: P10 preemptado (quantum) [5 inst]
+[t=1351] Core2: P8 despachado (quantum=5)
+[t=1360] Core3: P12 preemptado (quantum) [5 inst]
+[t=1360] Core3: P5 despachado (quantum=5)
+[t=1363] Core2: P8 preemptado (quantum) [5 inst]
+[t=1363] Core2: P9 despachado (quantum=5)
+[t=1371] Core3: P5 preemptado (quantum) [5 inst]
+[t=1371] Core3: P1 despachado (quantum=5)
+[t=1373] Core2: P9 preemptado (quantum) [5 inst]
+[t=1373] PF: P4 pag 14 -> frame 27 (vitima P6 pag 12, LRU, write-back)
+[t=1373] Core2: P6 despachado (quantum=5)
+[t=1380] PF: P6 pag 5 -> frame 28 (vitima P4 pag 11, LRU)
+[t=1381] Core3: P1 preemptado (quantum) [5 inst]
+[t=1381] Core3: P10 despachado (quantum=5)
+[t=1393] Core3: P10 preemptado (quantum) [5 inst]
+[t=1393] Core3: P12 despachado (quantum=5)
+[t=1405] Core1: P2 preemptado (quantum) [5 inst]
+[t=1405] Core3: P12 preemptado (quantum) [5 inst]
+[t=1405] Core1: P8 despachado (quantum=5)
+[t=1405] Core3: P5 despachado (quantum=5)
+[t=1416] Core1: P8 preemptado (quantum) [5 inst]
+[t=1416] Core3: P5 preemptado (quantum) [5 inst]
+[t=1416] Core1: P9 despachado (quantum=5)
+[t=1416] Core3: P1 despachado (quantum=5)
+[t=1426] Core1: P9 preemptado (quantum) [5 inst]
+[t=1426] Core3: P1 preemptado (quantum) [5 inst]
+[t=1426] Core1: P10 despachado (quantum=5)
+[t=1426] Core3: P2 despachado (quantum=5)
+[t=1431] PF: P2 pag 8 -> frame 6 (vitima P6 pag 15, LRU, write-back)
+[t=1435] PF: P6 pag 6 -> frame 9 (vitima P2 pag 4, LRU, write-back)
+[t=1437] Core1: P10 preemptado (quantum) [5 inst]
+[t=1437] Core1: P12 despachado (quantum=5)
+[t=1449] Core1: P12 preemptado (quantum) [5 inst]
+[t=1449] Core1: P8 despachado (quantum=5)
+[t=1462] Core1: P8 preemptado (quantum) [5 inst]
+[t=1462] Core1: P5 despachado (quantum=5)
+[t=1473] Core1: P5 preemptado (quantum) [5 inst]
+[t=1473] Core1: P9 despachado (quantum=5)
+[t=1475] Core0: P4 preemptado (quantum) [5 inst]
+[t=1475] Core0: P1 despachado (quantum=5)
+[t=1483] Core1: P9 preemptado (quantum) [5 inst]
+[t=1483] Core1: P10 despachado (quantum=5)
+[t=1485] Core0: P1 preemptado (quantum) [5 inst]
+[t=1485] Core0: P12 despachado (quantum=5)
+[t=1496] Core1: P10 preemptado (quantum) [5 inst]
+[t=1496] Core1: P8 despachado (quantum=5)
+[t=1497] Core0: P12 preemptado (quantum) [5 inst]
+[t=1497] Core0: P5 despachado (quantum=5)
+[t=1508] Core0: P5 preemptado (quantum) [5 inst]
+[t=1508] Core1: P8 preemptado (quantum) [5 inst]
+[t=1508] Core0: P4 despachado (quantum=5)
+[t=1508] Core1: P9 despachado (quantum=5)
+[t=1513] PF: P4 pag 15 -> frame 25 (vitima P2 pag 1, LRU)
+[t=1518] Core1: P9 preemptado (quantum) [5 inst]
+[t=1518] Core1: P1 despachado (quantum=5)
+[t=1528] Core1: P1 preemptado (quantum) [5 inst]
+[t=1528] Core1: P10 despachado (quantum=5)
+[t=1533] PF: P2 pag 4 -> frame 29 (vitima P6 pag 1, LRU)
+[t=1537] Core2: P6 preemptado (quantum) [5 inst]
+[t=1537] Core2: P12 despachado (quantum=5)
+[t=1540] Core1: P10 preemptado (quantum) [5 inst]
+[t=1540] Core1: P5 despachado (quantum=5)
+[t=1549] Core2: P12 preemptado (quantum) [5 inst]
+[t=1549] Core2: P8 despachado (quantum=5)
+[t=1551] Core1: P5 preemptado (quantum) [5 inst]
+[t=1551] Core1: P9 despachado (quantum=5)
+[t=1560] Core2: P8 preemptado (quantum) [5 inst]
+[t=1560] Core2: P1 despachado (quantum=5)
+[t=1561] Core1: P9 preemptado (quantum) [5 inst]
+[t=1561] Core1: P6 despachado (quantum=5)
+[t=1567] PF: P4 pag 0 -> frame 13 (vitima P4 pag 12, LRU)
+[t=1569] PF: P6 pag 8 -> frame 20 (vitima P4 pag 13, LRU)
+[t=1570] Core2: P1 preemptado (quantum) [5 inst]
+[t=1570] Core2: P10 despachado (quantum=5)
+[t=1576] PF: P10 pag 2 -> frame 31 (vitima P2 pag 6, LRU)
+[t=1588] PF: P2 pag 1 -> frame 27 (vitima P4 pag 14, LRU)
+[t=1588] PF: P2 pag 10 -> frame 4 (vitima P6 pag 3, LRU, write-back)
+[t=1619] Core0: P4 preemptado (quantum) [5 inst]
+[t=1619] Core0: P12 despachado (quantum=5)
+[t=1621] PF: P6 pag 1 -> frame 26 (vitima P2 pag 2, LRU, write-back)
+[t=1630] PF: P10 pag 9 -> frame 6 (vitima P2 pag 8, LRU)
+[t=1631] Core0: P12 preemptado (quantum) [5 inst]
+[t=1631] Core0: P5 despachado (quantum=5)
+[t=1642] Core0: P5 preemptado (quantum) [5 inst]
+[t=1642] Core0: P8 despachado (quantum=5)
+[t=1654] Core0: P8 preemptado (quantum) [5 inst]
+[t=1654] Core0: P9 despachado (quantum=5)
+[t=1664] Core0: P9 preemptado (quantum) [5 inst]
+[t=1664] Core0: P1 despachado (quantum=5)
+[t=1674] Core0: P1 preemptado (quantum) [5 inst]
+[t=1674] Core0: P4 despachado (quantum=5)
+[t=1679] PF: P4 pag 2 -> frame 28 (vitima P6 pag 5, LRU, write-back)
+[t=1682] Core2: P10 preemptado (quantum) [5 inst]
+[t=1682] Core2: P12 despachado (quantum=5)
+[t=1695] Core2: P12 preemptado (quantum) [5 inst]
+[t=1695] Core2: P5 despachado (quantum=5)
+[t=1706] Core2: P5 preemptado (quantum) [5 inst]
+[t=1706] Core2: P8 despachado (quantum=5)
+[t=1718] Core2: P8 preemptado (quantum) [5 inst]
+[t=1718] Core2: P9 despachado (quantum=5)
+[t=1724] Core1: P6 preemptado (quantum) [5 inst]
+[t=1724] Core1: P1 despachado (quantum=5)
+[t=1728] Core2: P9 preemptado (quantum) [5 inst]
+[t=1728] Core2: P10 despachado (quantum=5)
+[t=1733] PF: P10 pag 11 -> frame 11 (vitima P10 pag 5, LRU)
+[t=1734] Core1: P1 preemptado (quantum) [5 inst]
+[t=1734] Core1: P12 despachado (quantum=5)
+[t=1740] Core3: P2 preemptado (quantum) [5 inst]
+[t=1740] Core3: P5 despachado (quantum=5)
+[t=1746] Core1: P12 preemptado (quantum) [5 inst]
+[t=1746] Core1: P8 despachado (quantum=5)
+[t=1751] Core3: P5 preemptado (quantum) [5 inst]
+[t=1751] Core3: P6 despachado (quantum=5)
+[t=1756] PF: P6 pag 9 -> frame 25 (vitima P4 pag 15, LRU, write-back)
+[t=1758] Core1: P8 preemptado (quantum) [5 inst]
+[t=1758] Core1: P9 despachado (quantum=5)
+[t=1768] Core1: P9 preemptado (quantum) [5 inst]
+[t=1768] Core1: P1 despachado (quantum=5)
+[t=1778] Core1: P1 preemptado (quantum) [5 inst]
+[t=1778] Core1: P2 despachado (quantum=5)
+[t=1782] PF: P4 pag 3 -> frame 21 (vitima P10 pag 4, LRU, write-back)
+[t=1783] PF: P2 pag 2 -> frame 30 (vitima P10 pag 3, LRU, write-back)
+[t=1787] PF: P10 pag 3 -> frame 2 (vitima P4 pag 1, LRU)
+[t=1840] Core2: P10 preemptado (quantum) [5 inst]
+[t=1840] Core2: P12 despachado (quantum=5)
+[t=1852] Core2: P12 preemptado (quantum) [5 inst]
+[t=1852] Core2: P5 despachado (quantum=5)
+[t=1861] PF: P6 pag 10 -> frame 9 (vitima P6 pag 6, LRU, write-back)
+[t=1863] Core2: P5 preemptado (quantum) [5 inst]
+[t=1863] Core2: P8 despachado (quantum=5)
+[t=1875] Core2: P8 preemptado (quantum) [5 inst]
+[t=1875] Core2: P9 despachado (quantum=5)
+[t=1885] Core2: P9 preemptado (quantum) [5 inst]
+[t=1885] PF: P4 pag 4 -> frame 17 (vitima P6 pag 0, LRU)
+[t=1885] Core2: P1 despachado (quantum=5)
+[t=1886] PF: P2 pag 12 -> frame 31 (vitima P10 pag 2, LRU)
+[t=1895] Core2: P1 preemptado (quantum) [5 inst]
+[t=1895] Core2: P10 despachado (quantum=5)
+[t=1900] PF: P10 pag 13 -> frame 22 (vitima P2 pag 0, LRU)
+[t=1937] Core0: P4 preemptado (quantum) [5 inst]
+[t=1937] Core0: P12 despachado (quantum=5)
+[t=1941] Core1: P2 preemptado (quantum) [5 inst]
+[t=1941] Core1: P5 despachado (quantum=5)
+[t=1950] Core0: P12 preemptado (quantum) [5 inst]
+[t=1950] Core0: P8 despachado (quantum=5)
+[t=1952] Core1: P5 preemptado (quantum) [5 inst]
+[t=1952] Core1: P9 despachado (quantum=5)
+[t=1952] PF: P10 pag 15 -> frame 4 (vitima P2 pag 10, LRU)
+[t=1961] Core0: P8 preemptado (quantum) [5 inst]
+[t=1961] Core0: P1 despachado (quantum=5)
+[t=1962] Core1: P9 preemptado (quantum) [5 inst]
+[t=1962] Core1: P4 despachado (quantum=5)
+[t=1964] Core3: P6 preemptado (quantum) [5 inst]
+[t=1964] Core3: P2 despachado (quantum=5)
+[t=1967] PF: P4 pag 5 -> frame 18 (vitima P10 pag 0, LRU)
+[t=1969] PF: P2 pag 14 -> frame 6 (vitima P10 pag 9, LRU)
+[t=1971] Core0: P1 preemptado (quantum) [5 inst]
+[t=1971] Core0: P12 despachado (quantum=5)
+[t=1983] Core0: P12 preemptado (quantum) [5 inst]
+[t=1983] Core0: P5 despachado (quantum=5)
+[t=1994] Core0: P5 preemptado (quantum) [5 inst]
+[t=1994] Core0: P8 despachado (quantum=5)
+[t=2007] Core0: P8 preemptado (quantum) [5 inst]
+[t=2007] Core0: P9 despachado (quantum=5)
+[t=2008] Core2: P10 preemptado (quantum) [5 inst]
+[t=2008] Core2: P6 despachado (quantum=5)
+[t=2015] PF: P6 pag 12 -> frame 28 (vitima P4 pag 2, LRU)
+[t=2017] Core0: P9 preemptado (quantum) [5 inst]
+[t=2017] Core0: P1 despachado (quantum=5)
+[t=2021] PF: P4 pag 6 -> frame 20 (vitima P6 pag 8, LRU, write-back)
+[t=2024] PF: P2 pag 15 -> frame 11 (vitima P10 pag 11, LRU)
+[t=2027] Core0: P1 preemptado (quantum) [5 inst]
+[t=2027] Core0: P12 despachado (quantum=5)
+[t=2040] Core0: P12 preemptado (quantum) [5 inst]
+[t=2040] Core0: P5 despachado (quantum=5)
+[t=2051] Core0: P5 preemptado (quantum) [5 inst]
+[t=2051] Core0: P8 despachado (quantum=5)
+[t=2063] Core0: P8 preemptado (quantum) [5 inst]
+[t=2063] Core0: P10 despachado (quantum=5)
+[t=2069] PF: P10 pag 0 -> frame 21 (vitima P4 pag 3, LRU)
+[t=2070] PF: P6 pag 15 -> frame 2 (vitima P10 pag 3, LRU)
+[t=2077] Core3: P2 preemptado (quantum) [5 inst]
+[t=2077] Core3: P9 despachado (quantum=5)
+[t=2087] Core3: P9 preemptado (quantum) [5 inst]
+[t=2087] Core3: P1 despachado (quantum=5)
+[t=2097] Core3: P1 preemptado (quantum) [5 inst]
+[t=2097] Core3: P12 despachado (quantum=5)
+[t=2109] Core3: P12 preemptado (quantum) [5 inst]
+[t=2109] Core3: P5 despachado (quantum=5)
+[t=2120] Core3: P5 preemptado (quantum) [5 inst]
+[t=2120] Core3: P8 despachado (quantum=5)
+[t=2121] PF: P10 pag 9 -> frame 25 (vitima P6 pag 9, LRU, write-back)
+[t=2122] Core2: P6 preemptado (quantum) [5 inst]
+[t=2122] Core2: P2 despachado (quantum=5)
+[t=2123] PF: P4 pag 7 -> frame 17 (vitima P4 pag 4, LRU)
+[t=2131] Core3: P8 preemptado (quantum) [5 inst]
+[t=2131] PF: P2 pag 0 -> frame 31 (vitima P2 pag 12, LRU)
+[t=2131] Core3: P9 despachado (quantum=5)
+[t=2141] Core3: P9 preemptado (quantum) [5 inst]
+[t=2141] Core3: P1 despachado (quantum=5)
+[t=2151] Core3: P1 preemptado (quantum) [5 inst]
+[t=2151] Core3: P12 despachado (quantum=5)
+[t=2163] Core3: P12 preemptado (quantum) [5 inst]
+[t=2163] Core3: P5 despachado (quantum=5)
+[t=2174] Core3: P5 preemptado (quantum) [5 inst]
+[t=2174] Core3: P6 despachado (quantum=5)
+[t=2175] Core1: P4 preemptado (quantum) [5 inst]
+[t=2175] Core1: P8 despachado (quantum=5)
+[t=2183] Core2: P2 preemptado (quantum) [5 inst]
+[t=2183] Core2: P9 despachado (quantum=5)
+[t=2184] PF: P6 pag 0 -> frame 22 (vitima P10 pag 13, LRU)
+[t=2187] Core1: P8 preemptado (quantum) [5 inst]
+[t=2187] Core1: P1 despachado (quantum=5)
+[t=2193] Core2: P9 preemptado (quantum) [5 inst]
+[t=2193] Core2: P12 despachado (quantum=5)
+[t=2197] Core1: P1 preemptado (quantum) [5 inst]
+[t=2197] Core1: P5 despachado (quantum=5)
+[t=2205] Core2: P12 preemptado (quantum) [5 inst]
+[t=2205] Core2: P4 despachado (quantum=5)
+[t=2208] Core1: P5 preemptado (quantum) [5 inst]
+[t=2208] Core1: P2 despachado (quantum=5)
+[t=2210] PF: P4 pag 1 -> frame 18 (vitima P4 pag 5, LRU)
+[t=2213] PF: P2 pag 6 -> frame 6 (vitima P2 pag 14, LRU)
+[t=2223] PF: P10 pag 11 -> frame 4 (vitima P10 pag 15, LRU, write-back)
+[t=2235] Core3: P6 preemptado (quantum) [5 inst]
+[t=2235] Core3: P8 despachado (quantum=5)
+[t=2247] Core3: P8 preemptado (quantum) [5 inst]
+[t=2247] Core3: P9 despachado (quantum=5)
+[t=2257] Core3: P9 preemptado (quantum) [5 inst]
+[t=2257] Core3: P1 despachado (quantum=5)
+[t=2261] PF: P4 pag 8 -> frame 9 (vitima P6 pag 10, LRU, write-back)
+[t=2267] Core3: P1 preemptado (quantum) [5 inst]
+[t=2267] Core3: P12 despachado (quantum=5)
+[t=2270] PF: P2 pag 8 -> frame 20 (vitima P4 pag 6, LRU)
+[t=2279] Core3: P12 preemptado (quantum) [5 inst]
+[t=2279] Core3: P5 despachado (quantum=5)
+[t=2290] Core3: P5 preemptado (quantum) [5 inst]
+[t=2290] Core3: P6 despachado (quantum=5)
+[t=2296] PF: P6 pag 3 -> frame 11 (vitima P2 pag 15, LRU)
+[t=2322] Core1: P2 preemptado (quantum) [5 inst]
+[t=2322] Core1: P8 despachado (quantum=5)
+[t=2325] Core0: P10 preemptado (quantum) [5 inst]
+[t=2325] Core0: P9 despachado (quantum=5)
+[t=2334] Core1: P8 preemptado (quantum) [5 inst]
+[t=2334] Core1: P1 despachado (quantum=5)
+[t=2335] Core0: P9 preemptado (quantum) [5 inst]
+[t=2335] Core0: P12 despachado (quantum=5)
+[t=2344] Core1: P1 preemptado (quantum) [5 inst]
+[t=2344] Core1: P5 despachado (quantum=5)
+[t=2347] Core0: P12 preemptado (quantum) [5 inst]
+[t=2347] Core0: P2 despachado (quantum=5)
+[t=2351] PF: P6 pag 5 -> frame 28 (vitima P6 pag 12, LRU, write-back)
+[t=2355] Core1: P5 preemptado (quantum) [5 inst]
+[t=2355] Core1: P10 despachado (quantum=5)
+[t=2357] PF: P2 pag 10 -> frame 21 (vitima P10 pag 0, LRU)
+[t=2362] PF: P10 pag 3 -> frame 25 (vitima P10 pag 9, LRU)
+[t=2363] PF: P4 pag 9 -> frame 13 (vitima P4 pag 0, LRU)
+[t=2411] Core0: P2 preemptado (quantum) [5 inst]
+[t=2411] Core0: P8 despachado (quantum=5)
+[t=2415] PF: P10 pag 13 -> frame 17 (vitima P4 pag 7, LRU)
+[t=2416] PF: P4 pag 10 -> frame 2 (vitima P6 pag 15, LRU, write-back)
+[t=2423] Core0: P8 preemptado (quantum) [5 inst]
+[t=2423] Core0: P9 despachado (quantum=5)
+[t=2433] Core0: P9 preemptado (quantum) [5 inst]
+[t=2433] Core0: P1 despachado (quantum=5)
+[t=2443] Core0: P1 preemptado (quantum) [5 inst]
+[t=2443] Core0: P12 despachado (quantum=5)
+[t=2453] Core3: P6 preemptado (quantum) [5 inst]
+[t=2453] Core3: P5 despachado (quantum=5)
+[t=2456] Core0: P12 preemptado (quantum) [5 inst]
+[t=2456] Core0: P2 despachado (quantum=5)
+[t=2462] PF: P2 pag 12 -> frame 26 (vitima P6 pag 1, LRU)
+[t=2464] Core3: P5 preemptado (quantum) [5 inst]
+[t=2464] Core3: P8 despachado (quantum=5)
+[t=2467] Core1: P10 preemptado (quantum) [5 inst]
+[t=2467] Core1: P9 despachado (quantum=5)
+[t=2475] Core3: P8 preemptado (quantum) [5 inst]
+[t=2475] Core3: P1 despachado (quantum=5)
+[t=2477] Core1: P9 preemptado (quantum) [5 inst]
+[t=2477] Core1: P6 despachado (quantum=5)
+[t=2485] Core3: P1 preemptado (quantum) [5 inst]
+[t=2485] PF: P6 pag 6 -> frame 6 (vitima P2 pag 6, LRU)
+[t=2485] Core3: P12 despachado (quantum=5)
+[t=2497] Core3: P12 preemptado (quantum) [5 inst]
+[t=2497] Core3: P5 despachado (quantum=5)
+[t=2508] Core3: P5 preemptado (quantum) [5 inst]
+[t=2508] Core3: P10 despachado (quantum=5)
+[t=2513] PF: P10 pag 15 -> frame 4 (vitima P10 pag 11, LRU)
+[t=2517] PF: P2 pag 14 -> frame 9 (vitima P4 pag 8, LRU)
+[t=2518] Core2: P4 preemptado (quantum) [5 inst]
+[t=2518] Core2: P8 despachado (quantum=5)
+[t=2531] Core2: P8 preemptado (quantum) [5 inst]
+[t=2531] Core2: P9 despachado (quantum=5)
+[t=2540] Core1: P6 preemptado (quantum) [5 inst]
+[t=2540] Core1: P1 despachado (quantum=5)
+[t=2541] Core2: P9 preemptado (quantum) [5 inst]
+[t=2541] Core2: P12 despachado (quantum=5)
+[t=2547] PF: P12 pag 2 -> frame 20 (vitima P2 pag 8, LRU)
+[t=2550] Core1: P1 preemptado (quantum) [5 inst]
+[t=2550] Core1: P5 despachado (quantum=5)
+[t=2561] Core1: P5 preemptado (quantum) [5 inst]
+[t=2561] Core1: P4 despachado (quantum=5)
+[t=2566] PF: P4 pag 11 -> frame 11 (vitima P6 pag 3, LRU, write-back)
+[t=2569] Core0: P2 preemptado (quantum) [5 inst]
+[t=2569] Core0: P8 despachado (quantum=5)
+[t=2570] Core3: P10 preemptado (quantum) [5 inst]
+[t=2570] Core3: P6 despachado (quantum=5)
+[t=2575] PF: P6 pag 8 -> frame 31 (vitima P2 pag 0, LRU)
+[t=2581] Core0: P8 preemptado (quantum) [5 inst]
+[t=2581] Core0: P9 despachado (quantum=5)
+[t=2591] Core0: P9 preemptado (quantum) [5 inst]
+[t=2591] Core0: P1 despachado (quantum=5)
+[t=2600] Core2: P12 finalizado [3 inst]
+[t=2600] Core2: P5 despachado (quantum=5)
+[t=2601] Core0: P1 preemptado (quantum) [5 inst]
+[t=2601] Core0: P2 despachado (quantum=5)
+[t=2609] PF: P2 pag 15 -> frame 3 (frame livre, LRU)
+[t=2611] Core2: P5 preemptado (quantum) [5 inst]
+[t=2611] Core2: P10 despachado (quantum=5)
+[t=2616] PF: P10 pag 0 -> frame 10 (frame livre, LRU)
+[t=2627] PF: P6 pag 1 -> frame 12 (frame livre, LRU)
+[t=2664] Core0: P2 preemptado (quantum) [5 inst]
+[t=2664] Core0: P8 despachado (quantum=5)
+[t=2668] PF: P10 pag 9 -> frame 15 (frame livre, LRU)
+[t=2669] PF: P4 pag 12 -> frame 20 (frame livre, LRU)
+[t=2675] Core0: P8 preemptado (quantum) [5 inst]
+[t=2675] Core0: P9 despachado (quantum=5)
+[t=2680] PF: P6 pag 9 -> frame 23 (frame livre, LRU)
+[t=2685] Core0: P9 preemptado (quantum) [5 inst]
+[t=2685] Core0: P1 despachado (quantum=5)
+[t=2695] Core0: P1 preemptado (quantum) [5 inst]
+[t=2695] Core0: P5 despachado (quantum=5)
+[t=2706] Core0: P5 preemptado (quantum) [5 inst]
+[t=2706] Core0: P2 despachado (quantum=5)
+[t=2713] PF: P2 pag 0 -> frame 21 (vitima P2 pag 10, LRU)
+[t=2720] PF: P10 pag 11 -> frame 25 (vitima P10 pag 3, LRU)
+[t=2721] PF: P4 pag 13 -> frame 13 (vitima P4 pag 9, LRU)
+[t=2733] Core3: P6 preemptado (quantum) [5 inst]
+[t=2733] Core3: P8 despachado (quantum=5)
+[t=2745] Core3: P8 preemptado (quantum) [5 inst]
+[t=2745] Core3: P9 despachado (quantum=5)
+[t=2755] Core3: P9 preemptado (quantum) [5 inst]
+[t=2755] Core3: P1 despachado (quantum=5)
+[t=2765] Core3: P1 preemptado (quantum) [5 inst]
+[t=2765] PF: P2 pag 6 -> frame 17 (vitima P10 pag 13, LRU)
+[t=2765] Core3: P5 despachado (quantum=5)
+[t=2773] Core2: P10 preemptado (quantum) [5 inst]
+[t=2773] PF: P4 pag 14 -> frame 2 (vitima P4 pag 10, LRU)
+[t=2773] Core2: P6 despachado (quantum=5)
+[t=2776] Core3: P5 preemptado (quantum) [5 inst]
+[t=2776] Core3: P8 despachado (quantum=5)
+[t=2780] PF: P6 pag 10 -> frame 26 (vitima P2 pag 12, LRU)
+[t=2788] Core3: P8 preemptado (quantum) [5 inst]
+[t=2788] Core3: P9 despachado (quantum=5)
+[t=2798] Core3: P9 preemptado (quantum) [5 inst]
+[t=2798] Core3: P1 despachado (quantum=5)
+[t=2808] Core3: P1 preemptado (quantum) [5 inst]
+[t=2808] Core3: P10 despachado (quantum=5)
+[t=2814] PF: P10 pag 3 -> frame 28 (vitima P6 pag 5, LRU, write-back)
+[t=2817] Core0: P2 preemptado (quantum) [5 inst]
+[t=2817] Core0: P5 despachado (quantum=5)
+[t=2825] Core1: P4 preemptado (quantum) [5 inst]
+[t=2825] Core1: P8 despachado (quantum=5)
+[t=2828] Core0: P5 preemptado (quantum) [5 inst]
+[t=2828] Core0: P9 despachado (quantum=5)
+[t=2835] PF: P6 pag 12 -> frame 9 (vitima P2 pag 14, LRU)
+[t=2837] Core1: P8 preemptado (quantum) [5 inst]
+[t=2837] Core1: P1 despachado (quantum=5)
+[t=2838] Core0: P9 preemptado (quantum) [5 inst]
+[t=2838] Core0: P2 despachado (quantum=5)
+[t=2847] Core1: P1 preemptado (quantum) [5 inst]
+[t=2847] Core1: P4 despachado (quantum=5)
+[t=2848] PF: P2 pag 8 -> frame 6 (vitima P6 pag 6, LRU, write-back)
+[t=2852] PF: P4 pag 15 -> frame 11 (vitima P4 pag 11, LRU)
+[t=2887] Core2: P6 preemptado (quantum) [5 inst]
+[t=2887] Core2: P5 despachado (quantum=5)
+[t=2898] Core2: P5 preemptado (quantum) [5 inst]
+[t=2898] Core2: P8 despachado (quantum=5)
+[t=2906] PF: P4 pag 0 -> frame 4 (vitima P10 pag 15, LRU, write-back)
+[t=2910] Core2: P8 preemptado (quantum) [5 inst]
+[t=2910] Core2: P9 despachado (quantum=5)
+[t=2917] PF: P10 pag 13 -> frame 22 (vitima P6 pag 0, LRU)
+[t=2920] Core2: P9 preemptado (quantum) [5 inst]
+[t=2920] Core2: P1 despachado (quantum=5)
+[t=2930] Core2: P1 preemptado (quantum) [5 inst]
+[t=2930] Core2: P6 despachado (quantum=5)
+[t=2938] PF: P6 pag 15 -> frame 3 (vitima P2 pag 15, LRU)
+[t=2952] Core0: P2 preemptado (quantum) [5 inst]
+[t=2952] Core0: P5 despachado (quantum=5)
+[t=2963] Core0: P5 preemptado (quantum) [5 inst]
+[t=2963] Core0: P8 despachado (quantum=5)
+[t=2969] PF: P10 pag 15 -> frame 10 (vitima P10 pag 0, LRU)
+[t=2974] Core0: P8 preemptado (quantum) [5 inst]
+[t=2974] Core0: P9 despachado (quantum=5)
+[t=2984] Core0: P9 preemptado (quantum) [5 inst]
+[t=2984] Core0: P1 despachado (quantum=5)
+[t=2993] Core2: P6 preemptado (quantum) [5 inst]
+[t=2993] Core2: P2 despachado (quantum=5)
+[t=2994] Core0: P1 preemptado (quantum) [5 inst]
+[t=2994] Core0: P5 despachado (quantum=5)
+[t=3001] PF: P2 pag 10 -> frame 15 (vitima P10 pag 9, LRU)
+[t=3005] Core0: P5 preemptado (quantum) [5 inst]
+[t=3005] Core0: P8 despachado (quantum=5)
+[t=3008] Core1: P4 preemptado (quantum) [5 inst]
+[t=3008] Core1: P9 despachado (quantum=5)
+[t=3018] Core0: P8 preemptado (quantum) [5 inst]
+[t=3018] Core1: P9 preemptado (quantum) [5 inst]
+[t=3018] Core0: P6 despachado (quantum=5)
+[t=3018] Core1: P1 despachado (quantum=5)
+[t=3021] Core3: P10 preemptado (quantum) [5 inst]
+[t=3021] Core3: P5 despachado (quantum=5)
+[t=3025] PF: P6 pag 0 -> frame 20 (vitima P4 pag 12, LRU)
+[t=3028] Core1: P1 preemptado (quantum) [5 inst]
+[t=3028] Core1: P4 despachado (quantum=5)
+[t=3032] Core3: P5 preemptado (quantum) [5 inst]
+[t=3032] Core3: P8 despachado (quantum=5)
+[t=3033] PF: P4 pag 2 -> frame 31 (vitima P6 pag 8, LRU, write-back)
+[t=3044] Core3: P8 preemptado (quantum) [5 inst]
+[t=3044] Core3: P9 despachado (quantum=5)
+[t=3054] Core3: P9 preemptado (quantum) [5 inst]
+[t=3054] Core3: P10 despachado (quantum=5)
+[t=3056] Core2: P2 preemptado (quantum) [5 inst]
+[t=3056] Core2: P1 despachado (quantum=5)
+[t=3064] PF: P10 pag 0 -> frame 25 (vitima P10 pag 11, LRU)
+[t=3066] Core2: P1 preemptado (quantum) [5 inst]
+[t=3066] Core2: P5 despachado (quantum=5)
+[t=3077] Core2: P5 preemptado (quantum) [5 inst]
+[t=3077] PF: P6 pag 3 -> frame 13 (vitima P4 pag 13, LRU)
+[t=3077] Core2: P8 despachado (quantum=5)
+[t=3088] Core2: P8 preemptado (quantum) [5 inst]
+[t=3088] Core2: P9 despachado (quantum=5)
+[t=3098] Core2: P9 preemptado (quantum) [5 inst]
+[t=3098] Core2: P2 despachado (quantum=5)
+[t=3103] PF: P2 pag 12 -> frame 17 (vitima P2 pag 6, LRU)
+[t=3115] Core3: P10 preemptado (quantum) [5 inst]
+[t=3115] Core3: P1 despachado (quantum=5)
+[t=3125] Core3: P1 preemptado (quantum) [5 inst]
+[t=3125] Core3: P5 despachado (quantum=5)
+[t=3129] Core0: P6 preemptado (quantum) [5 inst]
+[t=3129] Core0: P8 despachado (quantum=5)
+[t=3136] Core3: P5 preemptado (quantum) [5 inst]
+[t=3136] PF: P4 pag 3 -> frame 2 (vitima P4 pag 14, LRU)
+[t=3136] Core3: P9 despachado (quantum=5)
+[t=3141] Core0: P8 preemptado (quantum) [5 inst]
+[t=3141] Core0: P10 despachado (quantum=5)
+[t=3146] Core3: P9 preemptado (quantum) [5 inst]
+[t=3146] Core3: P1 despachado (quantum=5)
+[t=3147] PF: P10 pag 9 -> frame 23 (vitima P6 pag 9, LRU, write-back)
+[t=3156] Core3: P1 preemptado (quantum) [5 inst]
+[t=3156] Core3: P6 despachado (quantum=5)
+[t=3158] PF: P2 pag 14 -> frame 28 (vitima P10 pag 3, LRU)
+[t=3164] PF: P6 pag 5 -> frame 26 (vitima P6 pag 10, LRU, write-back)
+[t=3189] PF: P4 pag 4 -> frame 6 (vitima P2 pag 8, LRU)
+[t=3211] Core2: P2 preemptado (quantum) [5 inst]
+[t=3211] Core2: P5 despachado (quantum=5)
+[t=3222] Core2: P5 preemptado (quantum) [5 inst]
+[t=3222] Core2: P8 despachado (quantum=5)
+[t=3234] Core2: P8 preemptado (quantum) [5 inst]
+[t=3234] Core2: P9 despachado (quantum=5)
+[t=3241] Core1: P4 preemptado (quantum) [5 inst]
+[t=3241] Core1: P1 despachado (quantum=5)
+[t=3244] Core2: P9 preemptado (quantum) [5 inst]
+[t=3244] Core2: P2 despachado (quantum=5)
+[t=3249] PF: P10 pag 11 -> frame 11 (vitima P4 pag 15, LRU, write-back)
+[t=3251] Core1: P1 preemptado (quantum) [5 inst]
+[t=3251] Core1: P5 despachado (quantum=5)
+[t=3251] PF: P2 pag 15 -> frame 18 (vitima P4 pag 1, LRU)
+[t=3262] Core1: P5 preemptado (quantum) [5 inst]
+[t=3262] Core1: P8 despachado (quantum=5)
+[t=3269] Core3: P6 preemptado (quantum) [5 inst]
+[t=3269] Core3: P4 despachado (quantum=5)
+[t=3274] Core1: P8 preemptado (quantum) [5 inst]
+[t=3274] Core1: P9 despachado (quantum=5)
+[t=3274] PF: P4 pag 5 -> frame 22 (vitima P10 pag 13, LRU)
+[t=3284] Core1: P9 preemptado (quantum) [5 inst]
+[t=3284] Core1: P1 despachado (quantum=5)
+[t=3294] Core1: P1 preemptado (quantum) [5 inst]
+[t=3294] Core1: P5 despachado (quantum=5)
+[t=3305] Core1: P5 preemptado (quantum) [5 inst]
+[t=3305] Core1: P6 despachado (quantum=5)
+[t=3307] Core2: P2 preemptado (quantum) [5 inst]
+[t=3307] Core2: P8 despachado (quantum=5)
+[t=3310] PF: P6 pag 6 -> frame 9 (vitima P6 pag 12, LRU, write-back)
+[t=3319] Core2: P8 preemptado (quantum) [5 inst]
+[t=3319] Core2: P9 despachado (quantum=5)
+[t=3328] PF: P4 pag 6 -> frame 3 (vitima P6 pag 15, LRU, write-back)
+[t=3329] Core2: P9 preemptado (quantum) [5 inst]
+[t=3329] Core2: P1 despachado (quantum=5)
+[t=3339] Core2: P1 preemptado (quantum) [5 inst]
+[t=3339] Core2: P5 despachado (quantum=5)
+[t=3350] Core2: P5 preemptado (quantum) [5 inst]
+[t=3350] Core2: P2 despachado (quantum=5)
+[t=3353] Core0: P10 preemptado (quantum) [5 inst]
+[t=3353] Core0: P8 despachado (quantum=5)
+[t=3358] PF: P2 pag 6 -> frame 15 (vitima P2 pag 10, LRU)
+[t=3364] Core0: P8 preemptado (quantum) [5 inst]
+[t=3364] Core0: P9 despachado (quantum=5)
+[t=3374] Core0: P9 preemptado (quantum) [5 inst]
+[t=3374] Core0: P1 despachado (quantum=5)
+[t=3384] Core0: P1 preemptado (quantum) [5 inst]
+[t=3384] Core0: P5 despachado (quantum=5)
+[t=3395] Core0: P5 preemptado (quantum) [5 inst]
+[t=3395] Core0: P10 despachado (quantum=5)
+[t=3400] PF: P10 pag 3 -> frame 12 (vitima P6 pag 1, LRU)
+[t=3412] Core2: P2 preemptado (quantum) [5 inst]
+[t=3412] Core2: P8 despachado (quantum=5)
+[t=3415] PF: P6 pag 8 -> frame 31 (vitima P4 pag 2, LRU)
+[t=3420] Core2: P8 finalizado [2 inst]
+[t=3420] Core2: P9 despachado (quantum=5)
+[t=3430] Core2: P9 preemptado (quantum) [5 inst]
+[t=3430] Core2: P1 despachado (quantum=5)
+[t=3430] PF: P4 pag 7 -> frame 1 (frame livre, LRU)
+[t=3440] Core2: P1 preemptado (quantum) [5 inst]
+[t=3440] Core2: P5 despachado (quantum=5)
+[t=3451] Core2: P5 preemptado (quantum) [5 inst]
+[t=3451] Core2: P2 despachado (quantum=5)
+[t=3453] PF: P10 pag 13 -> frame 5 (frame livre, LRU)
+[t=3459] PF: P2 pag 8 -> frame 14 (frame livre, LRU)
+[t=3467] PF: P6 pag 1 -> frame 19 (frame livre, LRU)
+[t=3482] Core3: P4 preemptado (quantum) [5 inst]
+[t=3482] Core3: P9 despachado (quantum=5)
+[t=3492] Core3: P9 preemptado (quantum) [5 inst]
+[t=3492] Core3: P1 despachado (quantum=5)
+[t=3502] Core3: P1 preemptado (quantum) [5 inst]
+[t=3502] Core3: P5 despachado (quantum=5)
+[t=3508] Core0: P10 preemptado (quantum) [5 inst]
+[t=3508] Core0: P4 despachado (quantum=5)
+[t=3513] Core3: P5 preemptado (quantum) [5 inst]
+[t=3513] PF: P4 pag 1 -> frame 17 (vitima P2 pag 12, LRU)
+[t=3513] Core3: P9 despachado (quantum=5)
+[t=3514] Core2: P2 preemptado (quantum) [5 inst]
+[t=3514] Core2: P1 despachado (quantum=5)
+[t=3518] Core1: P6 preemptado (quantum) [5 inst]
+[t=3518] Core1: P10 despachado (quantum=5)
+[t=3523] Core3: P9 preemptado (quantum) [5 inst]
+[t=3523] Core3: P5 despachado (quantum=5)
+[t=3524] Core2: P1 preemptado (quantum) [5 inst]
+[t=3524] Core2: P2 despachado (quantum=5)
+[t=3529] Core1: P10 preemptado (quantum) [5 inst]
+[t=3529] Core1: P6 despachado (quantum=5)
+[t=3531] PF: P2 pag 10 -> frame 2 (vitima P4 pag 3, LRU)
+[t=3534] Core3: P5 preemptado (quantum) [5 inst]
+[t=3534] Core3: P9 despachado (quantum=5)
+[t=3536] PF: P6 pag 9 -> frame 23 (vitima P10 pag 9, LRU)
+[t=3539] PF: P9 pag 4 -> frame 28 (vitima P2 pag 14, LRU)
+[t=3564] PF: P4 pag 8 -> frame 13 (vitima P6 pag 3, LRU, write-back)
+[t=3586] PF: P2 pag 12 -> frame 6 (vitima P4 pag 4, LRU)
+[t=3591] PF: P6 pag 10 -> frame 11 (vitima P10 pag 11, LRU)
+[t=3592] Core3: P9 finalizado [2 inst]
+[t=3592] Core3: P1 despachado (quantum=5)
+[t=3602] Core3: P1 preemptado (quantum) [5 inst]
+[t=3602] Core3: P10 despachado (quantum=5)
+[t=3607] PF: P10 pag 9 -> frame 16 (frame livre, LRU)
+[t=3638] Core2: P2 preemptado (quantum) [5 inst]
+[t=3638] Core2: P5 despachado (quantum=5)
+[t=3643] Core1: P6 preemptado (quantum) [5 inst]
+[t=3643] Core1: P1 despachado (quantum=5)
+[t=3649] Core2: P5 preemptado (quantum) [5 inst]
+[t=3649] Core2: P2 despachado (quantum=5)
+[t=3653] Core1: P1 preemptado (quantum) [5 inst]
+[t=3653] Core1: P6 despachado (quantum=5)
+[t=3657] PF: P2 pag 14 -> frame 28 (frame livre, LRU)
+[t=3659] PF: P10 pag 11 -> frame 18 (vitima P2 pag 15, LRU)
+[t=3661] PF: P6 pag 12 -> frame 26 (vitima P6 pag 5, LRU, write-back)
+[t=3666] PF: P4 pag 9 -> frame 22 (vitima P4 pag 5, LRU)
+[t=3712] Core2: P2 preemptado (quantum) [5 inst]
+[t=3712] Core2: P5 despachado (quantum=5)
+[t=3715] Core3: P10 preemptado (quantum) [5 inst]
+[t=3715] Core3: P1 despachado (quantum=5)
+[t=3719] PF: P4 pag 10 -> frame 3 (vitima P4 pag 6, LRU)
+[t=3723] Core2: P5 preemptado (quantum) [5 inst]
+[t=3723] Core2: P2 despachado (quantum=5)
+[t=3725] Core3: P1 preemptado (quantum) [5 inst]
+[t=3725] Core3: P10 despachado (quantum=5)
+[t=3728] PF: P2 pag 15 -> frame 15 (vitima P2 pag 6, LRU)
+[t=3738] Core3: P10 preemptado (quantum) [5 inst]
+[t=3738] Core3: P5 despachado (quantum=5)
+[t=3749] Core3: P5 preemptado (quantum) [5 inst]
+[t=3749] Core3: P1 despachado (quantum=5)
+[t=3759] Core3: P1 preemptado (quantum) [5 inst]
+[t=3759] Core3: P10 despachado (quantum=5)
+[t=3766] Core1: P6 preemptado (quantum) [5 inst]
+[t=3766] Core1: P5 despachado (quantum=5)
+[t=3770] Core3: P10 preemptado (quantum) [5 inst]
+[t=3770] Core3: P1 despachado (quantum=5)
+[t=3771] Core0: P4 preemptado (quantum) [5 inst]
+[t=3771] Core0: P6 despachado (quantum=5)
+[t=3776] PF: P6 pag 15 -> frame 9 (vitima P6 pag 6, LRU, write-back)
+[t=3777] Core1: P5 preemptado (quantum) [5 inst]
+[t=3777] Core1: P10 despachado (quantum=5)
+[t=3780] Core3: P1 preemptado (quantum) [5 inst]
+[t=3780] Core3: P4 despachado (quantum=5)
+[t=3785] Core2: P2 preemptado (quantum) [5 inst]
+[t=3785] Core2: P5 despachado (quantum=5)
+[t=3785] PF: P4 pag 11 -> frame 20 (vitima P6 pag 0, LRU)
+[t=3789] Core1: P10 preemptado (quantum) [5 inst]
+[t=3789] Core1: P1 despachado (quantum=5)
+[t=3796] Core2: P5 preemptado (quantum) [5 inst]
+[t=3796] Core2: P2 despachado (quantum=5)
+[t=3799] Core1: P1 preemptado (quantum) [5 inst]
+[t=3799] Core1: P10 despachado (quantum=5)
+[t=3803] PF: P2 pag 6 -> frame 4 (vitima P4 pag 0, LRU)
+[t=3812] Core1: P10 preemptado (quantum) [5 inst]
+[t=3812] Core1: P5 despachado (quantum=5)
+[t=3823] Core1: P5 preemptado (quantum) [5 inst]
+[t=3823] Core1: P1 despachado (quantum=5)
+[t=3833] Core1: P1 preemptado (quantum) [5 inst]
+[t=3833] Core1: P10 despachado (quantum=5)
+[t=3838] PF: P4 pag 12 -> frame 1 (vitima P4 pag 7, LRU)
+[t=3843] Core1: P10 finalizado [4 inst]
+[t=3843] Core1: P5 despachado (quantum=5)
+[t=3854] Core1: P5 preemptado (quantum) [5 inst]
+[t=3854] Core1: P1 despachado (quantum=5)
+[t=3858] Core2: P2 preemptado (quantum) [5 inst]
+[t=3858] Core2: P5 despachado (quantum=5)
+[t=3864] Core1: P1 preemptado (quantum) [5 inst]
+[t=3864] Core1: P2 despachado (quantum=5)
+[t=3869] Core2: P5 preemptado (quantum) [5 inst]
+[t=3869] Core2: P1 despachado (quantum=5)
+[t=3878] Core1: P2 preemptado (quantum) [5 inst]
+[t=3878] Core1: P5 despachado (quantum=5)
+[t=3879] Core2: P1 preemptado (quantum) [5 inst]
+[t=3879] Core2: P2 despachado (quantum=5)
+[t=3883] Core0: P6 preemptado (quantum) [5 inst]
+[t=3883] Core0: P1 despachado (quantum=5)
+[t=3889] Core1: P5 preemptado (quantum) [5 inst]
+[t=3889] Core1: P6 despachado (quantum=5)
+[t=3890] PF: P4 pag 13 -> frame 5 (frame livre, LRU)
+[t=3893] Core0: P1 preemptado (quantum) [5 inst]
+[t=3893] Core2: P2 preemptado (quantum) [5 inst]
+[t=3893] Core0: P5 despachado (quantum=5)
+[t=3893] Core2: P1 despachado (quantum=5)
+[t=3894] PF: P6 pag 0 -> frame 10 (frame livre, LRU)
+[t=3903] Core2: P1 preemptado (quantum) [5 inst]
+[t=3903] Core2: P2 despachado (quantum=5)
+[t=3904] Core0: P5 preemptado (quantum) [5 inst]
+[t=3904] Core0: P1 despachado (quantum=5)
+[t=3914] Core0: P1 preemptado (quantum) [5 inst]
+[t=3914] Core0: P5 despachado (quantum=5)
+[t=3916] Core2: P2 preemptado (quantum) [5 inst]
+[t=3916] Core2: P1 despachado (quantum=5)
+[t=3925] Core0: P5 preemptado (quantum) [5 inst]
+[t=3925] Core0: P2 despachado (quantum=5)
+[t=3926] Core2: P1 preemptado (quantum) [5 inst]
+[t=3926] Core2: P5 despachado (quantum=5)
+[t=3936] Core0: P2 preemptado (quantum) [5 inst]
+[t=3936] Core0: P1 despachado (quantum=5)
+[t=3937] Core2: P5 preemptado (quantum) [5 inst]
+[t=3937] Core2: P2 despachado (quantum=5)
+[t=3942] PF: P4 pag 14 -> frame 12 (frame livre, LRU)
+[t=3946] Core0: P1 preemptado (quantum) [5 inst]
+[t=3946] Core0: P5 despachado (quantum=5)
+[t=3946] PF: P6 pag 3 -> frame 16 (frame livre, LRU)
+[t=3950] Core2: P2 preemptado (quantum) [5 inst]
+[t=3950] Core2: P1 despachado (quantum=5)
+[t=3957] Core0: P5 preemptado (quantum) [5 inst]
+[t=3957] Core0: P2 despachado (quantum=5)
+[t=3960] Core2: P1 preemptado (quantum) [5 inst]
+[t=3960] Core2: P5 despachado (quantum=5)
+[t=3971] Core0: P2 preemptado (quantum) [5 inst]
+[t=3971] Core2: P5 preemptado (quantum) [5 inst]
+[t=3971] Core0: P1 despachado (quantum=5)
+[t=3971] Core2: P2 despachado (quantum=5)
+[t=3981] Core0: P1 preemptado (quantum) [5 inst]
+[t=3981] Core0: P5 despachado (quantum=5)
+[t=3984] Core2: P2 preemptado (quantum) [5 inst]
+[t=3984] Core2: P1 despachado (quantum=5)
+[t=3992] Core0: P5 preemptado (quantum) [5 inst]
+[t=3992] Core0: P2 despachado (quantum=5)
+[t=3994] Core2: P1 preemptado (quantum) [5 inst]
+[t=3994] Core3: P4 preemptado (quantum) [5 inst]
+[t=3994] Core2: P5 despachado (quantum=5)
+[t=3994] Core3: P1 despachado (quantum=5)
+[t=4001] Core1: P6 preemptado (quantum) [5 inst]
+[t=4001] Core1: P4 despachado (quantum=5)
+[t=4004] Core3: P1 preemptado (quantum) [5 inst]
+[t=4004] Core3: P6 despachado (quantum=5)
+[t=4005] Core0: P2 preemptado (quantum) [5 inst]
+[t=4005] Core2: P5 preemptado (quantum) [5 inst]
+[t=4005] Core0: P1 despachado (quantum=5)
+[t=4005] Core2: P2 despachado (quantum=5)
+[t=4006] PF: P4 pag 15 -> frame 18 (frame livre, LRU)
+[t=4009] PF: P6 pag 5 -> frame 24 (frame livre, LRU)
+[t=4015] Core0: P1 preemptado (quantum) [5 inst]
+[t=4015] Core0: P5 despachado (quantum=5)
+[t=4016] Core2: P2 preemptado (quantum) [5 inst]
+[t=4016] Core2: P1 despachado (quantum=5)
+[t=4026] Core0: P5 preemptado (quantum) [5 inst]
+[t=4026] Core2: P1 preemptado (quantum) [5 inst]
+[t=4026] Core0: P2 despachado (quantum=5)
+[t=4026] Core2: P5 despachado (quantum=5)
+[t=4037] Core2: P5 preemptado (quantum) [5 inst]
+[t=4037] Core2: P1 despachado (quantum=5)
+[t=4040] Core0: P2 preemptado (quantum) [5 inst]
+[t=4040] Core0: P5 despachado (quantum=5)
+[t=4047] Core2: P1 preemptado (quantum) [5 inst]
+[t=4047] Core2: P2 despachado (quantum=5)
+[t=4051] Core0: P5 preemptado (quantum) [5 inst]
+[t=4051] Core0: P1 despachado (quantum=5)
+[t=4060] PF: P4 pag 0 -> frame 25 (frame livre, LRU)
+[t=4061] Core0: P1 preemptado (quantum) [5 inst]
+[t=4061] Core2: P2 preemptado (quantum) [5 inst]
+[t=4061] Core0: P5 despachado (quantum=5)
+[t=4061] Core2: P1 despachado (quantum=5)
+[t=4064] PF: P6 pag 6 -> frame 31 (vitima P6 pag 8, LRU, write-back)
+[t=4071] Core2: P1 preemptado (quantum) [5 inst]
+[t=4071] Core2: P2 despachado (quantum=5)
+[t=4072] Core0: P5 preemptado (quantum) [5 inst]
+[t=4072] Core0: P1 despachado (quantum=5)
+[t=4082] Core0: P1 preemptado (quantum) [5 inst]
+[t=4082] Core0: P5 despachado (quantum=5)
+[t=4084] Core2: P2 preemptado (quantum) [5 inst]
+[t=4084] Core2: P1 despachado (quantum=5)
+[t=4093] Core0: P5 preemptado (quantum) [5 inst]
+[t=4093] Core0: P2 despachado (quantum=5)
+[t=4094] Core2: P1 preemptado (quantum) [5 inst]
+[t=4094] Core2: P5 despachado (quantum=5)
+[t=4105] Core2: P5 preemptado (quantum) [5 inst]
+[t=4105] Core2: P1 despachado (quantum=5)
+[t=4106] Core0: P2 preemptado (quantum) [5 inst]
+[t=4106] Core0: P5 despachado (quantum=5)
+[t=4112] Core1: P4 preemptado (quantum) [5 inst]
+[t=4112] Core1: P2 despachado (quantum=5)
+[t=4115] Core2: P1 preemptado (quantum) [5 inst]
+[t=4115] Core2: P4 despachado (quantum=5)
+[t=4117] Core0: P5 preemptado (quantum) [5 inst]
+[t=4117] Core0: P1 despachado (quantum=5)
+[t=4120] PF: P4 pag 2 -> frame 13 (vitima P4 pag 8, LRU)
+[t=4121] Core1: P2 finalizado [4 inst]
+[t=4121] Core1: P5 despachado (quantum=5)
+[t=4127] Core0: P1 preemptado (quantum) [5 inst]
+[t=4127] Core0: P1 despachado (quantum=5)
+[t=4132] Core1: P5 preemptado (quantum) [5 inst]
+[t=4132] Core1: P5 despachado (quantum=5)
+[t=4137] Core0: P1 preemptado (quantum) [5 inst]
+[t=4137] Core0: P1 despachado (quantum=5)
+[t=4143] Core1: P5 preemptado (quantum) [5 inst]
+[t=4143] Core1: P5 despachado (quantum=5)
+[t=4147] Core0: P1 preemptado (quantum) [5 inst]
+[t=4147] Core0: P1 despachado (quantum=5)
+[t=4154] Core1: P5 preemptado (quantum) [5 inst]
+[t=4154] Core1: P5 despachado (quantum=5)
+[t=4157] Core0: P1 preemptado (quantum) [5 inst]
+[t=4157] Core0: P1 despachado (quantum=5)
+[t=4160] Core1: P5 finalizado [1 inst]
+[t=4167] Core0: P1 preemptado (quantum) [5 inst]
+[t=4167] Core3: P6 preemptado (quantum) [5 inst]
+[t=4167] Core0: P1 despachado (quantum=5)
+[t=4167] Core1: P6 despachado (quantum=5)
+[t=4172] PF: P1 pag 1 -> frame 2 (frame livre, LRU)
+[t=4173] PF: P4 pag 3 -> frame 4 (frame livre, LRU)
+[t=4174] PF: P6 pag 8 -> frame 6 (frame livre, LRU)
+[t=4225] Core0: P1 finalizado [2 inst]
+[t=4226] PF: P4 pag 4 -> frame 0 (frame livre, LRU)
+[t=4231] Core1: P6 preemptado (quantum) [5 inst]
+[t=4231] Core0: P6 despachado (quantum=5)
+[t=4244] Core0: P6 preemptado (quantum) [5 inst]
+[t=4244] Core0: P6 despachado (quantum=5)
+[t=4257] Core0: P6 preemptado (quantum) [5 inst]
+[t=4257] Core0: P6 despachado (quantum=5)
+[t=4268] Core0: P6 finalizado [5 inst]
+[t=4278] Core2: P4 preemptado (quantum) [5 inst]
+[t=4278] Core0: P4 despachado (quantum=5)
+[t=4283] PF: P4 pag 5 -> frame 2 (frame livre, LRU)
+[t=4337] PF: P4 pag 6 -> frame 6 (frame livre, LRU)
+[t=4389] PF: P4 pag 7 -> frame 7 (frame livre, LRU)
+[t=4441] Core0: P4 preemptado (quantum) [5 inst]
+[t=4441] Core0: P4 despachado (quantum=5)
+[t=4447] PF: P4 pag 8 -> frame 8 (frame livre, LRU)
+[t=4504] Core0: P4 preemptado (quantum) [5 inst]
+[t=4504] Core0: P4 despachado (quantum=5)
+[t=4518] Core0: P4 preemptado (quantum) [5 inst]
+[t=4518] Core0: P4 despachado (quantum=5)
+[t=4529] Core0: P4 preemptado (quantum) [5 inst]
+[t=4529] Core0: P4 despachado (quantum=5)
+[t=4542] Core0: P4 preemptado (quantum) [5 inst]
+[t=4542] Core0: P4 despachado (quantum=5)
+[t=4555] Core0: P4 preemptado (quantum) [5 inst]
+[t=4555] Core0: P4 despachado (quantum=5)
+[t=4568] Core0: P4 preemptado (quantum) [5 inst]
+[t=4568] Core0: P4 despachado (quantum=5)
+[t=4582] Core0: P4 preemptado (quantum) [5 inst]
+[t=4582] Core0: P4 despachado (quantum=5)
+[t=4593] Core0: P4 finalizado [5 inst]

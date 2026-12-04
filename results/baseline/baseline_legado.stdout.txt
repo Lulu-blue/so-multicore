@@ -1,0 +1,42 @@
+===================================================
+[SIMULADOR RISC 16-BITS] - EXECUCAO EM LOTE
+===================================================
+Carregando Job 1: tests/job1_soma.txt...
+Execucao finalizada (HALT encontrado no PC 0x205).
+--- ESTADO DA CPU ---
+PC: 0x0205 IR: 0xF000
+Registradores Gerais:
+R0: 0x0005   R1: 0x0007   R2: 0x000C   R3: 0x0000
+R4: 0x0000   R5: 0x0000   R6: 0x0000   R7: 0x0000
+--- ESTATISTICAS DO JOB ---
+Instrucoes Executadas: 5
+Acessos a Memoria (RAM): 8
+Acessos ao Disco (I/O): 1
+CLOCK TOTAL DESTE JOB: 58 ciclos
+===================================================
+Carregando Job 2: tests/job2_vetor.txt...
+Execucao finalizada (HALT encontrado no PC 0x206).
+--- ESTADO DA CPU ---
+PC: 0x0206 IR: 0xF000
+Registradores Gerais:
+R0: 0x0014   R1: 0x0008   R2: 0x000C   R3: 0x0000
+R4: 0x0000   R5: 0x0000   R6: 0x0000   R7: 0x0000
+--- ESTATISTICAS DO JOB ---
+Instrucoes Executadas: 6
+Acessos a Memoria (RAM): 9
+Acessos ao Disco (I/O): 1
+CLOCK TOTAL DESTE JOB: 59 ciclos
+===================================================
+Carregando Job 3: tests/job3_loop.txt...
+Execucao finalizada (HALT encontrado no PC 0x209).
+--- ESTADO DA CPU ---
+PC: 0x0209 IR: 0xF000
+Registradores Gerais:
+R0: 0x0000   R1: 0x0001   R2: 0x0000   R3: 0x0000
+R4: 0x0000   R5: 0x0000   R6: 0x0000   R7: 0x0000
+--- ESTATISTICAS DO JOB ---
+Instrucoes Executadas: 17
+Acessos a Memoria (RAM): 23
+Acessos ao Disco (I/O): 1
+CLOCK TOTAL DESTE JOB: 73 ciclos
+===================================================

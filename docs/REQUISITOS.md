@@ -1,7 +1,7 @@
 # Requisitos — Simulador Multicore (Trabalho Final de SO)
 
 > **Fonte:** Especificação do Trabalho Final — Prof. Michel Pires da Silva (DECOM-DV / CEFET-MG), arquivo `pratica-2.pdf`.
-> **Baseline:** simulador single-core RISC 16 bits (tag `baseline` deste repositório).
+> **Baseline:** simulador single-core RISC 16 bits (`./simulador` sem argumentos -> `BatchManager`, referência salva em `results/baseline/output.dat` e equivalente no kernel em `results/baseline/baseline_kernel_{3,12}jobs.csv`).
 > **Entrega:** 06/12/2026 · **Valor:** 20 pontos
 > **Formato:** versão enxuta inspirada na ISO/IEC/IEEE 29148:2018 — cada requisito tem ID único, origem rastreável e critério de aceitação verificável.
 
@@ -109,9 +109,9 @@ Fórmulas (chegada = 0, DP-08; com `ciclosOcupado_k + ciclosTroca_k + ciclosOcio
 | ID | Entregável | Origem (PDF) | Critério de aceitação | Status |
 |----|------------|--------------|-----------------------|--------|
 | ENT-01 | Repositório **público** no GitHub com o código-fonte completo. | §3 item 1 | O link abre sem login. | ⬜ |
-| ENT-02 | README com instruções exatas de compilação e execução. | §3 item 1 | Uma pessoa externa compila e roda seguindo só o README. | ⬜ |
-| ENT-03 | Script que executa todos os experimentos (4 políticas × 2 modos × {1,2,4,8} núcleos × {FIFO, LRU}). | §3 item 2 | `scripts/run_experiments.sh` gera todos os resumos. | ⬜ |
-| ENT-04 | Script que gera os gráficos a partir dos CSVs. | §3 item 2 | `scripts/plot.py` gera os PNG/PDF usados no artigo. | ⬜ |
+| ENT-02 | README com instruções exatas de compilação e execução. | §3 item 1 | Uma pessoa externa compila e roda seguindo só o README. | ✅ |
+| ENT-03 | Script que executa todos os experimentos (4 políticas × 2 modos × {1,2,4,8} núcleos × {FIFO, LRU}). | §3 item 2 | `scripts/run_experiments.sh` gera todos os resumos em `results/` e salva o baseline em `results/baseline/`. | ✅ |
+| ENT-04 | Script que gera os gráficos a partir dos CSVs. | §3 item 2 | `scripts/plot.py` gera os 6 gráficos (PDF vetorial + PNG 300 dpi) em `results/graficos/` e imprime resumo tabular. | ✅ |
 | ENT-05 | Artigo no template IEEE (Overleaf) com o link do repositório e as instruções de compilação na Introdução. | §3 item 2 | Inspeção do PDF. | ⬜ |
 | ENT-06 | Fluxogramas dos módulos (Kernel, Núcleo/CPU, MMU, Escalonador). | §3 item 2 | ≥ 1 figura por módulo no artigo. | ⬜ |
 | ENT-07 | Pseudocódigo dos 4 escalonadores. | §3 item 2 | 4 blocos `algorithm` no artigo. | ⬜ |
@@ -128,9 +128,9 @@ Fórmulas (chegada = 0, DP-08; com `ciclosOcupado_k + ciclosTroca_k + ciclosOcio
 | Implementação: Memória | 5 | RF-10 a RF-18 |
 | Artigo Científico IEEE | 10 | ENT-03 a ENT-09, RNF-04 |
 
-## 10. Itens a definir (TBD)
+## 10. Itens definidos (ex-TBD)
 
-| ID | Descrição | Responsável | Prazo |
-|----|-----------|-------------|-------|
-| TBD-01 | Valor do quantum usado nos experimentos (sugestão: avaliar Q ∈ {2, 5, 10}). | | 04/12 |
-| TBD-02 | Conjunto final de jobs de teste (8 a 12, com bursts, prioridades e padrões de acesso à memória variados). | | 04/12 |
+| ID | Descrição | Decisão adotada | Status |
+|----|-----------|-----------------|--------|
+| TBD-01 | Valor do quantum usado nos experimentos. | `Q = 5` instruções na matriz principal; bateria específica avalia `Q ∈ {2, 5, 10, 20}` + referência `NP` (`∞`) em `scripts/run_experiments.sh`. | ✅ |
+| TBD-02 | Conjunto final de jobs de teste (8 a 12, com bursts, prioridades e padrões de acesso à memória variados). | 12 jobs em `tests/jobs/job01..job12` validados por `make test_jobs` (curtos, longos, localidade temporal, varredura sequencial, escritas espalhadas, duas fases e burst subestimado). | ✅ |

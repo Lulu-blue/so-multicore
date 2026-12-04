@@ -1,0 +1,26 @@
+=================================================================
+[SIMULADOR MULTICORE RISC 16-BITS] - RESUMO DA EXECUCAO
+=================================================================
+Configuracao: nucleos=1 | escalonador=fcfs | modo=nao-preemptivo | frames=32 | memoria=lru
+Tempo total : 205 ciclos
+Metricas    : retornoMedio=131.67 | esperaMedia=68.33 | utilizacaoCPU=100.00% | eficienciaCPU=92.68% | throughput=0.014634 proc/ciclo
+
+Processos:
+  PID 1 [FINALIZADO] tests/job1_soma.txt | retorno=63 | espera=5 | exec=58 | inst=5 | despachos=1 | trocas=0 | faltas=1
+    PC=0x0005 R0=0x0005 R1=0x0007 R2=0x000C R3=0x0000 R4=0x0000 R5=0x0000 R6=0x0000 R7=0x0000
+  PID 2 [FINALIZADO] tests/job2_vetor.txt | retorno=127 | espera=68 | exec=59 | inst=6 | despachos=1 | trocas=0 | faltas=1
+    PC=0x0006 R0=0x0014 R1=0x0008 R2=0x000C R3=0x0000 R4=0x0000 R5=0x0000 R6=0x0000 R7=0x0000
+  PID 3 [FINALIZADO] tests/job3_loop.txt | retorno=205 | espera=132 | exec=73 | inst=17 | despachos=1 | trocas=0 | faltas=1
+    PC=0x0009 R0=0x0000 R1=0x0001 R2=0x0000 R3=0x0000 R4=0x0000 R5=0x0000 R6=0x0000 R7=0x0000
+
+Nucleos:
+  Nucleo 0 | ocupado=190 | troca=15 | ocioso=0 | inst=28 | despachos=3 | eficiencia=92.68% | utilizacao=100.00%
+
+Memoria (MMU):
+  acessos=40 | faltas=3 | taxaFaltas=7.5000% | substituicoes=0 | gravacoesDisco=0 | framesLivres=32/32
+
+Logs gravados:
+  processos: results/baseline/logs_3jobs/fcfs_np_1c_lru.csv
+  resumo   : results/baseline/logs_3jobs/resumo.csv
+  eventos  : results/baseline/logs_3jobs/eventos.log
+=================================================================

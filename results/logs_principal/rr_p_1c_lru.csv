@@ -1,0 +1,13 @@
+pid,nome,estado,chegada,inicio,fim,retorno,espera,ciclosExecutando,instrucoes,despachos,trocasContexto,faltasPagina
+1,tests/jobs/job01_longo_sem_burst.txt,FINALIZADO,0,0,25296,25296,24734,562,407,82,81,3
+2,tests/jobs/job02_mem_localidade.txt,FINALIZADO,0,114,24226,24226,19360,4866,199,40,39,65
+3,tests/jobs/job03_curto_soma.txt,FINALIZADO,0,279,1540,1540,1481,59,6,2,1,1
+4,tests/jobs/job04_mem_sequencial.txt,FINALIZADO,0,342,22015,22015,16612,5403,130,26,25,82
+5,tests/jobs/job05_longo_burst_subestimado.txt,FINALIZADO,0,455,25198,25198,24638,560,381,77,76,2
+6,tests/jobs/job06_mem_escritas_espalhadas.txt,FINALIZADO,0,569,23468,23468,20090,3378,145,29,28,52
+7,tests/jobs/job07_curto_logica.txt,FINALIZADO,0,682,1837,1837,1725,112,8,2,1,2
+8,tests/jobs/job08_medio_misto.txt,FINALIZADO,0,794,24330,24330,22193,2137,207,42,41,31
+9,tests/jobs/job09_longo_burst_real.txt,FINALIZADO,0,958,24636,24636,24234,402,247,50,49,3
+10,tests/jobs/job10_mem_duas_fases.txt,FINALIZADO,0,1072,23871,23871,21086,2785,164,33,32,44
+11,tests/jobs/job11_curto_aritmetica.txt,FINALIZADO,0,1185,2135,2135,2020,115,10,2,1,2
+12,tests/jobs/job12_medio_alta_prio.txt,FINALIZADO,0,1298,23273,23273,20421,2852,138,28,27,42
