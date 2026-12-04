@@ -3,6 +3,7 @@
 
 #include <cstdio>
 #include <stdexcept>
+#include <utility>
 
 MMU::MMU(uint32_t numFrames, std::unique_ptr<PoliticaSubstituicao> politica)
     : frames_(numFrames), politica_(std::move(politica)) {
@@ -60,10 +61,19 @@ void MMU::carregarPagina(PCB& processo, uint16_t pagina, uint32_t& ciclos) {
         }
     }
 
+    bool teveVitima = false;
+    int pidVitima = 0;
+    uint16_t paginaVitima = 0;
+    bool gravouDisco = false;
+
     if (indice == frames_.size()) {
         indice = politica_->escolherVitima(frames_);
+        teveVitima   = true;
+        pidVitima    = frames_[indice].dono->pid;
+        paginaVitima = frames_[indice].pagina;
         ++stats_.substituicoes;
         if (descarregarFrame(indice)) {
+            gravouDisco = true;
             ++stats_.gravacoesDisco;
             ciclos += CICLOS_ACESSO_DISCO;
         }
@@ -81,6 +91,23 @@ void MMU::carregarPagina(PCB& processo, uint16_t pagina, uint32_t& ciclos) {
     entrada.modificada = false;
     entrada.frame      = static_cast<uint16_t>(indice);
     entrada.tempoCarga = relogio_;
+
+    if (callbackFalta_) {
+        EventoFaltaPagina evento;
+        evento.pid          = processo.pid;
+        evento.pagina       = pagina;
+        evento.frame        = static_cast<uint16_t>(indice);
+        evento.teveVitima   = teveVitima;
+        evento.pidVitima    = pidVitima;
+        evento.paginaVitima = paginaVitima;
+        evento.gravouDisco  = gravouDisco;
+        evento.politica     = politica_->nome();
+        callbackFalta_(evento);
+    }
+}
+
+void MMU::setCallbackFaltaPagina(CallbackFaltaPagina callback) {
+    callbackFalta_ = std::move(callback);
 }
 
 bool MMU::descarregarFrame(std::size_t indice) {

@@ -33,11 +33,25 @@ struct ErroProcesso {
     std::string motivo;
 };
 
+// Interface opcional para registrar eventos cronológicos sem acoplar o kernel a I/O.
+class ObservadorKernel {
+public:
+    virtual ~ObservadorKernel() = default;
+    virtual void aoDespachar(int64_t tempo, int nucleoId, int pid, uint32_t quantum) = 0;
+    virtual void aoPreemptar(int64_t tempo, int nucleoId, int pid, uint32_t instrucoesNoTrecho) = 0;
+    virtual void aoFinalizar(int64_t tempo, int nucleoId, int pid, uint32_t instrucoesNoTrecho) = 0;
+    virtual void aoAbortar(int64_t tempo, int nucleoId, int pid, uint32_t instrucoesNoTrecho,
+                           const std::string& motivo) = 0;
+    virtual void aoFaltaPagina(int64_t tempo, int nucleoId, const EventoFaltaPagina& evento) = 0;
+};
+
 // Coordena os n núcleos, a fila única do escalonador e a MMU compartilhada sob
 // um relógio global único em laço lockstep determinístico (sem threads).
 class Kernel {
 public:
-    explicit Kernel(const ConfigKernel& config);
+    explicit Kernel(const ConfigKernel& config, ObservadorKernel* observador = nullptr);
+
+    void setObservador(ObservadorKernel* observador);
 
     // Carrega os jobs em t = 0 antes do início (RF-02). Arquivos inválidos são
     // ignorados e reportados em `erros`, mantendo o restante do lote.
@@ -72,9 +86,11 @@ private:
     std::vector<int64_t>      ocupadoAte_;
     std::vector<ErroProcesso> errosExecucao_;
 
-    int     proximoPid_ = 1;
-    int64_t relogio_    = 0;
-    bool    iniciado_   = false;
+    int               proximoPid_       = 1;
+    int64_t           relogio_          = 0;
+    bool              iniciado_         = false;
+    ObservadorKernel* observador_       = nullptr;
+    int               nucleoEmExecucao_ = -1;
 };
 
 #endif

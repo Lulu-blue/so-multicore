@@ -20,6 +20,7 @@ MEMORY_DIR  := $(SRC_DIR)/memory
 CORE_DIR    := $(SRC_DIR)/core
 SCHED_DIR   := $(SRC_DIR)/sched
 KERNEL_DIR  := $(SRC_DIR)/kernel
+METRICS_DIR := $(SRC_DIR)/metrics
 TESTS_DIR   := src/cpu/test
 BUILD_DIR   := build
 
@@ -36,6 +37,7 @@ COMMON_SRCS := \
     $(CORE_DIR)/core.cpp \
     $(SCHED_DIR)/escalonador.cpp \
     $(KERNEL_DIR)/kernel.cpp \
+    $(METRICS_DIR)/logger.cpp \
     $(CONTROL_DIR)/control_unit.cpp \
     $(CPU_DIR)/cpu.cpp \
     $(REG_DIR)/register_bank.cpp \
@@ -64,13 +66,14 @@ TEST_MMU_BIN     := $(BUILD_DIR)/test_mmu
 TEST_CORE_BIN    := $(BUILD_DIR)/test_core
 TEST_SCHED_BIN   := $(BUILD_DIR)/test_escalonador
 TEST_KERNEL_BIN  := $(BUILD_DIR)/test_kernel
+TEST_LOGGER_BIN  := $(BUILD_DIR)/test_logger
 
 # A ControlUnit acessa a memória paginada pela MMU
 MMU_OBJS := $(BUILD_DIR)/$(MEMORY_DIR)/mmu.o \
             $(BUILD_DIR)/$(MEMORY_DIR)/substituicao.o \
             $(BUILD_DIR)/$(PROCESS_DIR)/pcb.o
 
-.PHONY: all run test test_ula test_registers test_cpu test_control_unit test_memoria test_cpu_memoria test_pcb test_mmu test_core test_escalonador test_kernel clean help
+.PHONY: all run test test_ula test_registers test_cpu test_control_unit test_memoria test_cpu_memoria test_pcb test_mmu test_core test_escalonador test_kernel test_logger clean help
 
 # Target padrão
 all: $(TARGET)
@@ -167,6 +170,11 @@ $(TEST_KERNEL_BIN): $(BUILD_DIR)/tests/teste_kernel.o $(COMMON_OBJS)
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
+# Passo 6: métricas, CSVs e log cronológico de eventos
+$(TEST_LOGGER_BIN): $(BUILD_DIR)/tests/teste_logger.o $(COMMON_OBJS)
+	@mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $^ -o $@
+
 test_ula: $(TEST_ULA_BIN)
 	@echo ""
 	@echo "--- Executando Testes da ULA ---"
@@ -222,8 +230,13 @@ test_kernel: $(TEST_KERNEL_BIN)
 	@echo "--- Executando Testes do Kernel (Passo 5) ---"
 	@./$(TEST_KERNEL_BIN)
 
+test_logger: $(TEST_LOGGER_BIN)
+	@echo ""
+	@echo "--- Executando Testes de Metricas e Logs (Passo 6) ---"
+	@./$(TEST_LOGGER_BIN)
+
 # Executa todos os testes
-test: test_registers test_ula test_control_unit test_cpu test_memoria test_cpu_memoria test_pcb test_mmu test_core test_escalonador test_kernel
+test: test_registers test_ula test_control_unit test_cpu test_memoria test_cpu_memoria test_pcb test_mmu test_core test_escalonador test_kernel test_logger
 	@echo ""
 	@echo "=========================================="
 	@echo "  TODOS OS TESTES PASSARAM COM SUCESSO!   "
@@ -256,5 +269,6 @@ help:
 	@echo "  make test_core      - Executa os testes do nucleo e da troca de contexto (Passo 3)"
 	@echo "  make test_escalonador - Executa os testes dos escalonadores (Passo 4)"
 	@echo "  make test_kernel    - Executa os testes do kernel multicore (Passo 5)"
+	@echo "  make test_logger    - Executa os testes de metricas e logs (Passo 6)"
 	@echo "  make clean          - Remove os binários e diretório de build"
 	@echo "  make help           - Exibe esta mensagem de ajuda"

@@ -41,6 +41,7 @@ O projeto implementa uma CPU modular, memória RAM, processamento em lote
 │   ├── cpu/        # CPU, ULA, controle e registradores
 │   ├── kernel/     # Kernel lockstep multicore e relógio global
 │   ├── memory/     # MMU paginada e políticas FIFO/LRU
+│   ├── metrics/    # Cálculo de métricas, CSVs e log cronológico de eventos
 │   ├── process/    # PCB e tabela de páginas
 │   ├── sched/      # Escalonadores FCFS, SJN, RR e Prioridade
 │   ├── memory.*    # Memória principal
@@ -98,7 +99,19 @@ Opções disponíveis:
 - `--quantum Q`: quantum em instruções no modo preemptivo (padrão `5`)
 - `--frames N`: número de frames na MMU (`1..4064`, padrão `32`)
 - `--mem fifo|lru`: política de substituição de páginas (padrão `lru`)
+- `--log-dir DIR`: diretório de saída para os CSVs e `eventos.log` (padrão `logs`)
+- `--no-logs`: executa sem gravar arquivos em disco
 - `-h`, `--help`: exibe a ajuda da linha de comando
+
+#### Métricas e logs gerados
+
+Ao final de cada execução via kernel (exceto com `--no-logs`), são gravados 3 arquivos em `logs/` (ou no diretório definido por `--log-dir`):
+
+- `logs/<sched>_<mode>_<cores>c_<mem>.csv`: 1 linha por processo (`pid`, `nome`, `estado`, `chegada`, `inicio`, `fim`, `retorno`, `espera`, `ciclosExecutando`, `instrucoes`, `despachos`, `trocasContexto`, `faltasPagina`).
+- `logs/resumo.csv` (em modo *append*): configuração da rodada, `tempoTotal`, `esperaMedia`, `retornoMedio`, `utilizacaoMediaCPU`, `eficienciaMediaCPU`, `throughput`, `totalFaltasPagina`, `taxaFaltas`, `totalTrocasContexto`, `eficienciaNucleos` e `contadoresNucleos`.
+- `logs/eventos.log`: cabeçalho com a configuração e eventos cronológicos de despacho, preempção por quantum, faltas de página/substituições (`FIFO`/`LRU`), término e aborto.
+
+**Nota sobre utilização e eficiência (RF-31 / RF-32):** como `Core` contabiliza `ciclosTroca` separadamente de `ciclosOcupado` (`ciclosOcupado + ciclosTroca + ciclosOcioso == tempoTotal`), o resumo reporta tanto a **utilização média da CPU** (fração não ociosa: `(ciclosOcupado + ciclosTroca) / tempoTotal`, igual a `100%` com 1 núcleo sem ociosidade) quanto a **eficiência útil** (`ciclosOcupado / tempoTotal`, por núcleo e média, descontando o *overhead* de troca de contexto).
 
 ### Testes
 Para executar toda a suíte de testes:
@@ -119,6 +132,7 @@ make test_mmu
 make test_core
 make test_escalonador
 make test_kernel
+make test_logger
 ```
 
 ### Limpar

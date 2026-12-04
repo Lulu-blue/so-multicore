@@ -41,10 +41,10 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 
 | ID | Requisito | Origem (PDF) | Critério de aceitação | Status |
 |----|-----------|--------------|-----------------------|--------|
-| RF-06 | O sistema deve possuir n núcleos de processamento, com n definido por parâmetro (`--cores n`). | §2 Multicore | `--cores 4` produz métricas para os núcleos 0 a 3 no log. | 🟨 |
-| RF-07 | Todos os núcleos devem compartilhar uma única memória principal. | §2 Multicore | Existe uma única instância da tabela de frames; o log mostra processos de núcleos diferentes ocupando frames da mesma memória. | 🟨 |
-| RF-08 | Cada núcleo deve manter contadores próprios de ciclos ocupados, ciclos ociosos e instruções executadas. | §2 (eficiência por núcleo) | O log de resumo apresenta os 3 contadores por núcleo. | 🟨 |
-| RF-09 | Um mesmo processo não deve executar em mais de um núcleo no mesmo ciclo. | Consistência | Teste com n > nº de processos: nenhum PID aparece em dois núcleos no mesmo instante do log de eventos. | 🟨 |
+| RF-06 | O sistema deve possuir n núcleos de processamento, com n definido por parâmetro (`--cores n`). | §2 Multicore | `--cores 4` produz métricas para os núcleos 0 a 3 no log. | ✅ |
+| RF-07 | Todos os núcleos devem compartilhar uma única memória principal. | §2 Multicore | Existe uma única instância da tabela de frames; o log mostra processos de núcleos diferentes ocupando frames da mesma memória. | ✅ |
+| RF-08 | Cada núcleo deve manter contadores próprios de ciclos ocupados, ciclos ociosos e instruções executadas. | §2 (eficiência por núcleo) | O log de resumo apresenta os 3 contadores por núcleo. | ✅ |
+| RF-09 | Um mesmo processo não deve executar em mais de um núcleo no mesmo ciclo. | Consistência | Teste com n > nº de processos: nenhum PID aparece em dois núcleos no mesmo instante do log de eventos. | ✅ |
 
 ## 4. Requisitos funcionais — Gerenciamento de memória (5 pts)
 
@@ -57,7 +57,7 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 | RF-14 | Ao expulsar uma página modificada, o sistema deve gravá-la de volta na imagem do processo (write-back). | Corretude | Teste com 1 frame: o valor escrito por STORE persiste na imagem após a página ser expulsa e é lido de volta ao recarregá-la | ✅ |
 | RF-15 | O sistema deve implementar a política de substituição FIFO (vítima = página carregada há mais tempo). | §2 Memória | Sequência do Silberschatz (7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1) com 3 frames → 15 faltas; sequência de Belady (1,2,3,4,1,2,5,1,2,3,4,5) → 9 faltas com 3 frames e 10 com 4 | ✅ |
 | RF-16 | O sistema deve implementar a política de substituição LRU (vítima = página usada há mais tempo). | §2 Memória | Mesma sequência do Silberschatz com 3 frames → 12 faltas; sequência de Belady → 10 faltas com 3 frames e 8 com 4 | ✅ |
-| RF-17 | A política de substituição e o nº de frames devem ser selecionáveis por parâmetro (`--mem fifo\|lru`, `--frames N`). | §2 Memória / experimentos | Executar com `--mem lru --frames 8` registra esses valores no cabeçalho do log. | 🟨 |
+| RF-17 | A política de substituição e o nº de frames devem ser selecionáveis por parâmetro (`--mem fifo\|lru`, `--frames N`). | §2 Memória / experimentos | Executar com `--mem lru --frames 8` registra esses valores no cabeçalho do log. | ✅ |
 | RF-18 | Ao expulsar uma página, a tabela de páginas do processo dono deve ser invalidada. | Corretude | Após a substituição, o próximo acesso do processo dono àquela página gera nova falta. | ✅ |
 
 ## 5. Requisitos funcionais — Escalonamento (5 pts)
@@ -66,39 +66,39 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 |----|-----------|--------------|-----------------------|--------|
 | RF-19 | O sistema deve implementar o escalonamento FCFS. | §2 Escalonamento | Com 1 núcleo, a ordem de início dos processos é igual à ordem dos arquivos. | ✅ |
 | RF-20 | O sistema deve implementar o escalonamento SJN (menor burst estimado primeiro). | §2 Escalonamento | Com 1 núcleo, a ordem de início é crescente por burst estimado. | ✅ |
-| RF-21 | O sistema deve implementar o escalonamento Round Robin com quantum configurável (`--quantum Q`). | §2 Escalonamento | Com Q = 3, nenhum trecho contínuo de execução de um processo excede 3 instruções antes de uma preempção registrada no log. | 🟨 |
+| RF-21 | O sistema deve implementar o escalonamento Round Robin com quantum configurável (`--quantum Q`). | §2 Escalonamento | Com Q = 3, nenhum trecho contínuo de execução de um processo excede 3 instruções antes de uma preempção registrada no log. | ✅ |
 | RF-22 | O sistema deve implementar o escalonamento por Prioridade. | §2 Escalonamento | Com 1 núcleo, a ordem de início é crescente pelo valor de prioridade (DP-09). | ✅ |
-| RF-23 | A política de escalonamento deve ser selecionável por parâmetro (`--sched fcfs\|sjn\|rr\|prio`). | §2 Escalonamento | Cada valor gera um log com nome distinto. | 🟨 |
+| RF-23 | A política de escalonamento deve ser selecionável por parâmetro (`--sched fcfs\|sjn\|rr\|prio`). | §2 Escalonamento | Cada valor gera um log com nome distinto. | ✅ |
 | RF-24 | Os núcleos devem obter processos de uma fila de prontos única e compartilhada. | §2 Multicore | Ao ficar ocioso, um núcleo recebe o próximo processo segundo a política ativa. | ✅ |
-| RF-25 | No modo não preemptivo, um processo deve executar até o HALT sem ser interrompido. | §2 Modos (1) | Com `--mode np`, cada processo apresenta exatamente 1 despacho no log de eventos. | 🟨 |
-| RF-26 | No modo preemptivo, ao esgotar o quantum, o processo deve ser interrompido e devolvido à fila de prontos. | §2 Modos (2) | Com `--mode p`, um processo com burst > Q tem ≥ 2 despachos no log. | 🟨 |
+| RF-25 | No modo não preemptivo, um processo deve executar até o HALT sem ser interrompido. | §2 Modos (1) | Com `--mode np`, cada processo apresenta exatamente 1 despacho no log de eventos. | ✅ |
+| RF-26 | No modo preemptivo, ao esgotar o quantum, o processo deve ser interrompido e devolvido à fila de prontos. | §2 Modos (2) | Com `--mode p`, um processo com burst > Q tem ≥ 2 despachos no log. | ✅ |
 | RF-27 | A troca de contexto deve salvar R0–R7, PC, IR e o estado de HALT no PCB e restaurá-los no próximo despacho. | §2 Modos (2) / §4 | Os registradores finais de cada job em modo preemptivo são idênticos aos do modo não preemptivo. | ✅ |
-| RF-28 | Cada troca de contexto deve ser contabilizada e cobrar o custo definido em DP-05. | §4 (“trocas de contexto adequadas”) | O nº de trocas aparece no log; o tempo total aumenta conforme o quantum diminui. | 🟨 |
+| RF-28 | Cada troca de contexto deve ser contabilizada e cobrar o custo definido em DP-05. | §4 (“trocas de contexto adequadas”) | O nº de trocas aparece no log; o tempo total aumenta conforme o quantum diminui. | ✅ |
 
 ## 6. Requisitos funcionais — Métricas e logs
 
-Fórmulas (chegada = 0, DP-08):
+Fórmulas (chegada = 0, DP-08; com `ciclosOcupado_k + ciclosTroca_k + ciclosOcioso_k == tempoTotal` em `src/core/core.cpp`):
 - **Retorno (turnaround)** de *i* = `fim_i − chegada_i`
 - **Espera** de *i* = `retorno_i − ciclosExecutando_i`
-- **Eficiência do núcleo** *k* = `ciclosOcupados_k / tempoTotal`
-- **Utilização média da CPU** = média das eficiências dos núcleos
-- **Throughput** = `nºProcessos / tempoTotal` (processos por ciclo)
+- **Eficiência útil do núcleo** *k* = `ciclosOcupado_k / tempoTotal` (desconta `ciclosTroca_k`; média reportada em `eficienciaMediaCPU`)
+- **Utilização média da CPU** = média de `(ciclosOcupado_k + ciclosTroca_k) / tempoTotal` (tempo não ocioso; resulta em 100% com 1 núcleo e lote sem ociosidade, atendendo RF-31)
+- **Throughput** = `nºProcessosFinalizados / tempoTotal` (processos por ciclo)
 
 | ID | Requisito | Origem (PDF) | Critério de aceitação | Status |
 |----|-----------|--------------|-----------------------|--------|
-| RF-29 | O sistema deve registrar o tempo médio de espera. | §2 Métricas | O valor no log é igual ao calculado manualmente para um lote de 3 jobs com 1 núcleo em FCFS. | ⬜ |
-| RF-30 | O sistema deve registrar o tempo médio de execução (retorno). | §2 Métricas | Idem RF-29. | ⬜ |
-| RF-31 | O sistema deve registrar a utilização média da CPU. | §2 Métricas | Com 1 núcleo e lote sem ociosidade, o valor é 100%. | ⬜ |
-| RF-32 | O sistema deve registrar a eficiência de cada núcleo. | §2 Métricas | O log contém um valor por núcleo, todos entre 0 e 100%. | ⬜ |
-| RF-33 | O sistema deve registrar a taxa de throughput global. | §2 Métricas | O valor no log é igual a nº de processos ÷ tempo total. | ⬜ |
-| RF-34 | O sistema deve registrar o nº de faltas de página e de trocas de contexto. | Suporte ao artigo (§4) | Os campos estão presentes no resumo. | ⬜ |
-| RF-35 | Cada execução deve gerar arquivos de log em `logs/`: um CSV por processo, um CSV de resumo e um log textual de eventos (despacho, preempção, falta de página, substituição, término). | §2 Métricas | Após a execução, os 3 arquivos existem com nomes que identificam a política, o modo, o nº de núcleos e a política de memória. | ⬜ |
+| RF-29 | O sistema deve registrar o tempo médio de espera. | §2 Métricas | O valor no log é igual ao calculado manualmente para um lote de 3 jobs com 1 núcleo em FCFS. | ✅ |
+| RF-30 | O sistema deve registrar o tempo médio de execução (retorno). | §2 Métricas | Idem RF-29. | ✅ |
+| RF-31 | O sistema deve registrar a utilização média da CPU. | §2 Métricas | Com 1 núcleo e lote sem ociosidade, o valor é 100%. | ✅ |
+| RF-32 | O sistema deve registrar a eficiência de cada núcleo. | §2 Métricas | O log contém um valor por núcleo, todos entre 0 e 100%. | ✅ |
+| RF-33 | O sistema deve registrar a taxa de throughput global. | §2 Métricas | O valor no log é igual a nº de processos ÷ tempo total. | ✅ |
+| RF-34 | O sistema deve registrar o nº de faltas de página e de trocas de contexto. | Suporte ao artigo (§4) | Os campos estão presentes no resumo. | ✅ |
+| RF-35 | Cada execução deve gerar arquivos de log em `logs/`: um CSV por processo, um CSV de resumo e um log textual de eventos (despacho, preempção, falta de página, substituição, término). | §2 Métricas | Após a execução, os 3 arquivos existem com nomes que identificam a política, o modo, o nº de núcleos e a política de memória. | ✅ |
 
 ## 7. Requisitos não funcionais
 
 | ID | Requisito | Origem (PDF) | Critério de aceitação | Status |
 |----|-----------|--------------|-----------------------|--------|
-| RNF-01 | A simulação deve ser determinística. | §2 (“ambiente controlado e determinístico”) | Duas execuções com os mesmos parâmetros produzem CSVs idênticos (`diff` vazio). | 🟨 |
+| RNF-01 | A simulação deve ser determinística. | §2 (“ambiente controlado e determinístico”) | Duas execuções com os mesmos parâmetros produzem CSVs idênticos (`diff` vazio). | ✅ |
 | RNF-02 | O código deve ser modular (escalonadores, memória, núcleo e kernel em módulos separados) e comentado. | §3 item 1 | Inspeção da estrutura de diretórios; cada política de escalonamento e de substituição implementa uma interface comum. | ✅ |
 | RNF-03 | O código deve compilar com `make` em C++17 sem erros. | §3 item 1 | `make clean && make` termina com código 0. | ✅ |
 | RNF-04 | A configuração `--cores 1 --sched fcfs --mode np` deve produzir os mesmos registradores finais do baseline para os jobs originais. | §3 item 2 (comparação) | Os valores de R0–R7 dos jobs 1 a 3 coincidem com os do `output.dat` do baseline. | ✅ |

@@ -39,8 +39,9 @@ public:
     // o kernel, que decide abortar o processo.
     uint32_t executarInstrucao();
 
-    bool processoTerminou() const { return cpu_.isHalted(); }
-    bool quantumEsgotado() const;
+    bool     processoTerminou() const { return cpu_.isHalted(); }
+    bool     quantumEsgotado() const;
+    uint32_t instrucoesNoTrecho() const { return instrucoesNoQuantum_; }
 
     // Salva o contexto no PCB e libera o núcleo. Se o processo executou HALT
     // ele é finalizado (e seus frames devolvidos); senão volta a PRONTO.

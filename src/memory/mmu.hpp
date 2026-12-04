@@ -4,6 +4,7 @@
 #include "substituicao.hpp"
 
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <vector>
 
@@ -13,6 +14,19 @@ struct EstatisticasMemoria {
     uint64_t substituicoes  = 0;
     uint64_t gravacoesDisco = 0; // páginas modificadas devolvidas ao disco
 };
+
+struct EventoFaltaPagina {
+    int         pid          = 0;
+    uint16_t    pagina       = 0;
+    uint16_t    frame        = 0;
+    bool        teveVitima   = false;
+    int         pidVitima    = 0;
+    uint16_t    paginaVitima = 0;
+    bool        gravouDisco  = false;
+    const char* politica     = "";
+};
+
+using CallbackFaltaPagina = std::function<void(const EventoFaltaPagina&)>;
 
 // Traduz endereços lógicos (12 bits) de cada processo para a RAM física,
 // carregando páginas sob demanda a partir de PCB::imagemDisco.
@@ -34,6 +48,9 @@ public:
     // (sem custo: o processo já terminou; serve para inspecionar o resultado).
     void liberarProcesso(PCB& processo);
 
+    // Callback opcional disparado em cada falta de página (MMU não faz I/O).
+    void setCallbackFaltaPagina(CallbackFaltaPagina callback);
+
     uint32_t framesLivres() const;
     const EstatisticasMemoria& estatisticas() const { return stats_; }
 
@@ -44,6 +61,7 @@ private:
 
     std::vector<Frame> frames_;
     std::unique_ptr<PoliticaSubstituicao> politica_;
+    CallbackFaltaPagina callbackFalta_;
     uint64_t relogio_ = 0; // nº do acesso; ordena carga e uso para FIFO/LRU
     EstatisticasMemoria stats_;
 };

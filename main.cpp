@@ -1,5 +1,6 @@
 #include "loader/batch_manager.hpp"
 #include "src/kernel/kernel.hpp"
+#include "src/metrics/logger.hpp"
 
 #include <cctype>
 #include <charconv>
@@ -50,12 +51,15 @@ void exibirAjuda(const char* programa) {
         << "  --frames N         Frames fisicos na MMU (1.." << MAX_FRAMES << "; padrao: "
         << FRAMES_PADRAO << ")\n"
         << "  --mem POLITICA     Substituicao de paginas: fifo | lru (padrao: lru)\n"
+        << "  --log-dir DIR      Diretorio de saida para CSVs e eventos.log (padrao: logs)\n"
+        << "  --no-logs          Nao grava arquivos de log/CSV em disco\n"
         << "  -h, --help         Exibe esta ajuda\n";
 }
 
-void exibirResumoKernel(const Kernel& kernel) {
-    const ConfigKernel& cfg = kernel.config();
-    const int64_t total = kernel.tempoTotal();
+void exibirResumoKernel(const Kernel& kernel, const CaminhosLog* caminhosLog) {
+    const ResumoMetricas m = Logger::calcularMetricas(kernel);
+    const ConfigKernel& cfg = m.config;
+    const int64_t total = m.tempoTotal;
 
     std::cout << "=================================================================\n";
     std::cout << "[SIMULADOR MULTICORE RISC 16-BITS] - RESUMO DA EXECUCAO\n";
@@ -69,6 +73,14 @@ void exibirResumoKernel(const Kernel& kernel) {
     std::cout << " | frames=" << cfg.numFrames
               << " | memoria=" << cfg.politicaMemoria << "\n";
     std::cout << "Tempo total : " << total << " ciclos\n";
+
+    std::cout << std::fixed << std::setprecision(2)
+              << "Metricas    : retornoMedio=" << m.retornoMedio
+              << " | esperaMedia=" << m.esperaMedia
+              << " | utilizacaoCPU=" << m.utilizacaoMediaCPU << "%"
+              << " | eficienciaCPU=" << m.eficienciaMediaCPU << "%"
+              << std::setprecision(6)
+              << " | throughput=" << m.throughput << " proc/ciclo\n";
 
     if (!kernel.errosExecucao().empty()) {
         std::cout << "\nProcessos abortados por erro de execucao:\n";
@@ -98,27 +110,31 @@ void exibirResumoKernel(const Kernel& kernel) {
 
     std::cout << "\nNucleos:\n";
     std::cout << std::fixed << std::setprecision(2);
-    for (const Core& core : kernel.nucleos()) {
-        const EstatisticasNucleo& s = core.estatisticas();
-        const double eficiencia =
-            total > 0 ? (100.0 * static_cast<double>(s.ciclosOcupado) / static_cast<double>(total))
-                      : 0.0;
-        std::cout << "  Nucleo " << core.id()
+    for (const MetricasNucleo& n : m.nucleos) {
+        const EstatisticasNucleo& s = n.estatisticas;
+        std::cout << "  Nucleo " << n.id
                   << " | ocupado=" << s.ciclosOcupado
                   << " | troca=" << s.ciclosTroca
                   << " | ocioso=" << s.ciclosOcioso
                   << " | inst=" << s.instrucoes
                   << " | despachos=" << s.despachos
-                  << " | eficiencia=" << eficiencia << "%\n";
+                  << " | eficiencia=" << n.eficienciaUtil << "%"
+                  << " | utilizacao=" << n.utilizacaoAtiva << "%\n";
     }
 
-    const EstatisticasMemoria& mem = kernel.mmu().estatisticas();
     std::cout << "\nMemoria (MMU):\n"
-              << "  acessos=" << mem.acessos
-              << " | faltas=" << mem.faltasPagina
-              << " | substituicoes=" << mem.substituicoes
-              << " | gravacoesDisco=" << mem.gravacoesDisco
+              << "  acessos=" << m.memoria.acessos
+              << " | faltas=" << m.memoria.faltasPagina
+              << " | taxaFaltas=" << std::setprecision(4) << (100.0 * m.taxaFaltas) << "%"
+              << " | substituicoes=" << m.memoria.substituicoes
+              << " | gravacoesDisco=" << m.memoria.gravacoesDisco
               << " | framesLivres=" << kernel.mmu().framesLivres() << "/" << cfg.numFrames << "\n";
+    if (caminhosLog) {
+        std::cout << "\nLogs gravados:\n"
+                  << "  processos: " << caminhosLog->csvProcessos << "\n"
+                  << "  resumo   : " << caminhosLog->csvResumo << "\n"
+                  << "  eventos  : " << caminhosLog->logEventos << "\n";
+    }
     std::cout << "=================================================================\n";
 }
 
@@ -132,6 +148,8 @@ int main(int argc, char* argv[]) {
     }
 
     ConfigKernel config;
+    OpcoesLog opcoesLog;
+    bool gerarLogs = true;
     bool quantumInformado = false;
     bool apenasPosicionais = false;
     std::vector<std::string> listaJobs;
@@ -144,7 +162,7 @@ int main(int argc, char* argv[]) {
         }
         if (i + 1 >= argc) return false;
         valor = argv[++i];
-        return true;
+        return !valor.empty();
     };
 
     for (int i = 1; i < argc; ++i) {
@@ -215,6 +233,15 @@ int main(int argc, char* argv[]) {
                 return 1;
             }
             config.politicaMemoria = paraMinusculas(val);
+        } else if (chave == "--log-dir") {
+            std::string val;
+            if (!obterValor(i, arg, val)) {
+                std::cerr << "Erro: faltou o valor de --log-dir.\n";
+                return 1;
+            }
+            opcoesLog.diretorio = val;
+        } else if (arg == "--no-logs") {
+            gerarLogs = false;
         } else {
             std::cerr << "Erro: opcao desconhecida '" << arg << "'. Use --help para ver o uso.\n";
             return 1;
@@ -232,7 +259,8 @@ int main(int argc, char* argv[]) {
     }
 
     try {
-        Kernel kernel(config);
+        Logger logger;
+        Kernel kernel(config, gerarLogs ? &logger : nullptr);
         std::vector<std::string> errosCarga;
         const std::size_t admitidos = kernel.carregarLote(listaJobs, &errosCarga);
         for (const std::string& err : errosCarga) {
@@ -244,7 +272,12 @@ int main(int argc, char* argv[]) {
         }
 
         kernel.executar();
-        exibirResumoKernel(kernel);
+        if (gerarLogs) {
+            const CaminhosLog caminhos = logger.gravarLogs(kernel, opcoesLog);
+            exibirResumoKernel(kernel, &caminhos);
+        } else {
+            exibirResumoKernel(kernel, nullptr);
+        }
     } catch (const std::exception& e) {
         std::cerr << "Erro: " << e.what() << "\n";
         return 1;
