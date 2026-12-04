@@ -480,6 +480,6 @@ int main() {
     testeEventoAborto(dirBase);
 
     fs::remove_all(dirBase, ec);
-    cout << "Todos os testes de metricas e logs (Passo 6) passaram!\n";
+    cout << "Todos os testes de metricas e logs passaram!\n";
     return 0;
 }

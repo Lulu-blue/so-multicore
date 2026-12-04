@@ -18,7 +18,7 @@ PCB carregarPCB(const string& caminho, int pid) {
 }
 
 // Executa uma instrução e, se o processo acabou ou o quantum esgotou,
-// devolve o processo (como o kernel fará no passo 5)
+// devolve o processo (como o kernel faz no laço principal)
 void passo(Core& c, int64_t& t) {
     t += c.executarInstrucao();
     if (c.processoTerminou() || c.quantumEsgotado()) c.retirarProcesso(t);

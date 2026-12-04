@@ -141,7 +141,7 @@ $(TEST_CPU_MEM_BIN): $(BUILD_DIR)/tests/teste_cpu_memoria.o \
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
-# Passo 1 (Trabalho Final): PCB + diretivas do parser + geometria de paginação
+# PCB + diretivas do parser + geometria de paginação
 $(TEST_PCB_BIN): $(BUILD_DIR)/tests/teste_pcb.o \
                   $(BUILD_DIR)/$(PROCESS_DIR)/pcb.o \
                   $(BUILD_DIR)/$(LOADER_DIR)/parser.o \
@@ -151,32 +151,32 @@ $(TEST_PCB_BIN): $(BUILD_DIR)/tests/teste_pcb.o \
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
-# Passo 2: MMU, paginação sob demanda e substituição FIFO/LRU
+# MMU, paginação sob demanda e substituição FIFO/LRU
 $(TEST_MMU_BIN): $(BUILD_DIR)/tests/teste_mmu.o $(COMMON_OBJS)
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
-# Passo 3: núcleo e troca de contexto
+# Núcleo e troca de contexto
 $(TEST_CORE_BIN): $(BUILD_DIR)/tests/teste_core.o $(COMMON_OBJS)
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
-# Passo 4: escalonadores FCFS, SJN, RR e Prioridade
+# Escalonadores FCFS, SJN, RR e Prioridade
 $(TEST_SCHED_BIN): $(BUILD_DIR)/tests/teste_escalonador.o $(COMMON_OBJS)
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
-# Passo 5: kernel lockstep multicore e isolamento de falhas
+# Kernel lockstep multicore e isolamento de falhas
 $(TEST_KERNEL_BIN): $(BUILD_DIR)/tests/teste_kernel.o $(COMMON_OBJS)
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
-# Passo 6: métricas, CSVs e log cronológico de eventos
+# Métricas, CSVs e log cronológico de eventos
 $(TEST_LOGGER_BIN): $(BUILD_DIR)/tests/teste_logger.o $(COMMON_OBJS)
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
-# Passo 7: carga de trabalho (jobs em tests/jobs/)
+# Carga de trabalho (jobs em tests/jobs/)
 $(TEST_JOBS_BIN): $(BUILD_DIR)/tests/teste_jobs.o $(COMMON_OBJS)
 	@mkdir -p $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
@@ -213,37 +213,37 @@ test_cpu_memoria: $(TEST_CPU_MEM_BIN)
 
 test_pcb: $(TEST_PCB_BIN)
 	@echo ""
-	@echo "--- Executando Testes do PCB (Passo 1) ---"
+	@echo "--- Executando Testes do PCB ---"
 	@./$(TEST_PCB_BIN)
 
 test_mmu: $(TEST_MMU_BIN)
 	@echo ""
-	@echo "--- Executando Testes da MMU (Passo 2) ---"
+	@echo "--- Executando Testes da MMU ---"
 	@./$(TEST_MMU_BIN)
 
 test_core: $(TEST_CORE_BIN)
 	@echo ""
-	@echo "--- Executando Testes do Nucleo (Passo 3) ---"
+	@echo "--- Executando Testes do Nucleo ---"
 	@./$(TEST_CORE_BIN)
 
 test_escalonador: $(TEST_SCHED_BIN)
 	@echo ""
-	@echo "--- Executando Testes dos Escalonadores (Passo 4) ---"
+	@echo "--- Executando Testes dos Escalonadores ---"
 	@./$(TEST_SCHED_BIN)
 
 test_kernel: $(TEST_KERNEL_BIN)
 	@echo ""
-	@echo "--- Executando Testes do Kernel (Passo 5) ---"
+	@echo "--- Executando Testes do Kernel ---"
 	@./$(TEST_KERNEL_BIN)
 
 test_logger: $(TEST_LOGGER_BIN)
 	@echo ""
-	@echo "--- Executando Testes de Metricas e Logs (Passo 6) ---"
+	@echo "--- Executando Testes de Metricas e Logs ---"
 	@./$(TEST_LOGGER_BIN)
 
 test_jobs: $(TEST_JOBS_BIN)
 	@echo ""
-	@echo "--- Executando Testes da Carga de Trabalho (Passo 7) ---"
+	@echo "--- Executando Testes da Carga de Trabalho ---"
 	@./$(TEST_JOBS_BIN)
 
 # Executa todos os testes
@@ -258,7 +258,7 @@ test: test_registers test_ula test_control_unit test_cpu test_memoria test_cpu_m
 # ------------------------------------------------------------------------------
 clean:
 	@echo "==> Limpando arquivos de build..."
-	rm -rf $(BUILD_DIR) $(TARGET) output.dat log
+	rm -rf $(BUILD_DIR) $(TARGET) output.dat log logs
 	@echo "==> Limpeza concluída."
 
 # ------------------------------------------------------------------------------
@@ -275,12 +275,12 @@ help:
 	@echo "  make test_cpu       - Executa o teste de integração da CPU"
 	@echo "  make test_memoria   - Executa os testes unitários de Memória"
 	@echo "  make test_cpu_memoria - Executa os testes de integração CPU + Memória"
-	@echo "  make test_pcb       - Executa os testes do PCB, diretivas e paginacao (Passo 1)"
-	@echo "  make test_mmu       - Executa os testes da MMU e de FIFO/LRU (Passo 2)"
-	@echo "  make test_core      - Executa os testes do nucleo e da troca de contexto (Passo 3)"
-	@echo "  make test_escalonador - Executa os testes dos escalonadores (Passo 4)"
-	@echo "  make test_kernel    - Executa os testes do kernel multicore (Passo 5)"
-	@echo "  make test_logger    - Executa os testes de metricas e logs (Passo 6)"
-	@echo "  make test_jobs      - Executa os testes da carga de trabalho (Passo 7)"
+	@echo "  make test_pcb       - Executa os testes do PCB, diretivas e paginacao"
+	@echo "  make test_mmu       - Executa os testes da MMU e de FIFO/LRU"
+	@echo "  make test_core      - Executa os testes do nucleo e da troca de contexto"
+	@echo "  make test_escalonador - Executa os testes dos escalonadores"
+	@echo "  make test_kernel    - Executa os testes do kernel multicore"
+	@echo "  make test_logger    - Executa os testes de metricas e logs"
+	@echo "  make test_jobs      - Executa os testes da carga de trabalho"
 	@echo "  make clean          - Remove os binários e diretório de build"
 	@echo "  make help           - Exibe esta mensagem de ajuda"

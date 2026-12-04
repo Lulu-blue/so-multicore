@@ -198,7 +198,7 @@ gerar_comparacao_baseline() {
 }
 
 echo "========================================================================="
-echo "  SIMULADOR MULTICORE RISC 16-BITS — BATERIA DE EXPERIMENTOS (PASSO 8)"
+echo "  SIMULADOR MULTICORE RISC 16-BITS — BATERIA DE EXPERIMENTOS"
 echo "========================================================================="
 
 detectar_ferramentas
@@ -256,7 +256,7 @@ rm -rf "${BASELINE_DIR}/logs_3jobs"
     > "${BASELINE_DIR}/baseline_kernel_3jobs.stdout.txt"
 cp "${BASELINE_DIR}/logs_3jobs/resumo.csv" "${BASELINE_DIR}/baseline_kernel_3jobs.csv"
 
-# 2c) Baseline equivalente via Kernel sobre o lote completo (12 jobs, 16 frames)
+# 2c) Baseline equivalente via Kernel sobre o lote completo (12 jobs, 32 frames)
 rm -rf "${BASELINE_DIR}/logs_12jobs"
 for mem in "${POLITICAS_MEM[@]}"; do
     "${SIM}" --cores 1 --sched fcfs --mode np --frames "${FRAMES_PADRAO}" --mem "${mem}" \

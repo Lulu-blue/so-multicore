@@ -82,6 +82,11 @@ automatizado de experimentos e gráficos para o artigo científico (formato IEEE
 ## Execução
 Este projeto utiliza o **Make** para gerenciar o fluxo de build e testes.
 
+### Pré-requisitos
+- Compilador **g++** com suporte a **C++17**
+- **GNU Make** (`make`)
+- *(Opcional, para gerar os gráficos)* **Python 3** com `pandas` e `matplotlib`
+
 ### Compilar
 
 ``` bash
@@ -243,7 +248,7 @@ para o formato completo dos programas e a codificação das instruções.
 
 ## Colaboradores
 
- ![Contributors](https://readme-contribs.as93.net/contributors/msjujubr/OperationalSystem)
+![Contributors](https://readme-contribs.as93.net/contributors/Lulu-blue/so-multicore)
 
 
 ------------------------------------------------------------------------
