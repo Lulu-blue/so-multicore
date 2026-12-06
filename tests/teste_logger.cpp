@@ -242,6 +242,8 @@ void testeFormatoArquivosEAcumuloResumo(const fs::path& dirBase) {
     k2.executar();
     const CaminhosLog cam2 = logger2.gravarLogs(k2, {dir.string(), true});
     assert(fs::path(cam2.csvProcessos).filename() == "rr_p_4c_fifo.csv");
+    assert(fs::path(cam2.logEventos).filename() == "rr_p_4c_fifo_eventos.log");
+    assert(fs::exists(cam1.logEventos)); // a segunda rodada não apaga o log da primeira
     assert(cam1.csvProcessos != cam2.csvProcessos);
 
     const vector<string> linhasResumo = lerLinhas(cam2.csvResumo);

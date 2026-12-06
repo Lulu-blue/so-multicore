@@ -48,7 +48,6 @@ public:
     // (sem custo: o processo já terminou; serve para inspecionar o resultado).
     void liberarProcesso(PCB& processo);
 
-    // Callback opcional disparado em cada falta de página (MMU não faz I/O).
     void setCallbackFaltaPagina(CallbackFaltaPagina callback);
 
     uint32_t framesLivres() const;

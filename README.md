@@ -102,19 +102,24 @@ make run
 ./simulador
 ```
 
+Para executar outros jobs no modo baseline (o `output.dat` acumula as execuções):
+``` bash
+./simulador --baseline tests/jobs/*.txt
+```
+
 Com argumentos, executa o **kernel multicore** determinístico em laço *lockstep*:
 ``` bash
 ./simulador --cores 2 --sched rr --mode p --quantum 3 --frames 16 --mem lru tests/job1_soma.txt tests/job2_vetor.txt tests/job3_loop.txt
 ```
 
 Opções disponíveis:
-- `--cores N`: número de núcleos (`>= 1`, padrão `1`)
+- `--cores N`: número de núcleos (`1..64`, padrão `1`)
 - `--sched fcfs|sjn|rr|prio`: política de escalonamento (padrão `fcfs`)
 - `--mode np|nonpreemptive|p|preemptive`: modo não preemptivo ou preemptivo (padrão `np`)
 - `--quantum Q`: quantum em instruções no modo preemptivo (padrão `5`)
 - `--frames N`: número de frames na MMU (`1..4064`, padrão `32`)
 - `--mem fifo|lru`: política de substituição de páginas (padrão `lru`)
-- `--log-dir DIR`: diretório de saída para os CSVs e `eventos.log` (padrão `logs`)
+- `--log-dir DIR`: diretório de saída para os CSVs e o log de eventos (padrão `logs`)
 - `--no-logs`: executa sem gravar arquivos em disco
 - `-h`, `--help`: exibe a ajuda da linha de comando
 
@@ -124,7 +129,7 @@ Ao final de cada execução via kernel (exceto com `--no-logs`), são gravados 3
 
 - `logs/<sched>_<mode>_<cores>c_<mem>.csv`: 1 linha por processo (`pid`, `nome`, `estado`, `chegada`, `inicio`, `fim`, `retorno`, `espera`, `ciclosExecutando`, `instrucoes`, `despachos`, `trocasContexto`, `faltasPagina`).
 - `logs/resumo.csv` (em modo *append*): configuração da rodada, `tempoTotal`, `esperaMedia`, `retornoMedio`, `utilizacaoMediaCPU`, `eficienciaMediaCPU`, `throughput`, `totalFaltasPagina`, `taxaFaltas`, `totalTrocasContexto`, `eficienciaNucleos` e `contadoresNucleos`.
-- `logs/eventos.log`: cabeçalho com a configuração e eventos cronológicos de despacho, preempção por quantum, faltas de página/substituições (`FIFO`/`LRU`), término e aborto.
+- `logs/<sched>_<mode>_<cores>c_<mem>_eventos.log`: cabeçalho com a configuração e eventos cronológicos de despacho, preempção por quantum, faltas de página/substituições (`FIFO`/`LRU`), término e aborto.
 
 **Nota sobre utilização e eficiência (RF-31 / RF-32):** como `Core` contabiliza `ciclosTroca` separadamente de `ciclosOcupado` (`ciclosOcupado + ciclosTroca + ciclosOcioso == tempoTotal`), o resumo reporta tanto a **utilização média da CPU** (fração não ociosa: `(ciclosOcupado + ciclosTroca) / tempoTotal`, igual a `100%` com 1 núcleo sem ociosidade) quanto a **eficiência útil** (`ciclosOcupado / tempoTotal`, por núcleo e média, descontando o *overhead* de troca de contexto).
 
@@ -166,6 +171,7 @@ duas fases, além de `.priority` e `.burst` variados).
 O script compila o simulador (`make`) e gera automaticamente em `results/`:
 - `results/baseline/output.dat` e `results/baseline/baseline_legado.csv`: referência *single-core*
   original (`./simulador` sem argumentos, modo `BatchManager` sobre os 3 jobs originais);
+- `results/baseline/baseline_legado_12jobs.csv`: o mesmo modo original sobre os 12 jobs da carga;
 - `results/baseline/baseline_kernel_3jobs.csv` e `results/baseline/baseline_kernel_12jobs.csv`:
   referências equivalentes no kernel (`--cores 1 --sched fcfs --mode np`);
 - `results/experimentos_principal.csv`: matriz completa com **64 combinações** — 4 políticas
@@ -175,6 +181,7 @@ O script compila o simulador (`make`) e gera automaticamente em `results/`:
   `FIFO` vs `LRU` (4 núcleos `RR` preemptivo `Q = 5` e 1 núcleo `FCFS` não preemptivo);
 - `results/experimentos_quantum.csv`: variação de `--quantum` no `RR` (`Q ∈ {2, 5, 10, 20}` +
   referência `NP`) em 1 e 4 núcleos;
+- `results/experimentos_memoria_ampla.csv`: núcleos e *quantum* com 128 frames, sem substituição de páginas;
 - `results/comparacao_baseline.csv`: tabela consolidada com *speedup* ($T_1 / T_n$) e ganhos
   percentuais frente ao *baseline* *single-core*.
 
@@ -187,14 +194,18 @@ python3 scripts/plot.py
 # (no Windows: python scripts/plot.py)
 ```
 
-Os 6 gráficos são salvos em `results/graficos/` em **PDF vetorial** e **PNG 300 dpi**, prontos
+Os 8 gráficos são salvos em `results/graficos/` em **PDF vetorial** e **PNG 300 dpi**, prontos
 para inclusão no template IEEE de 2 colunas:
 1. `espera_retorno_politicas.{pdf,png}` — tempo médio de espera e retorno por política (1 vs 4 núcleos, NP vs preemptivo);
 2. `speedup_nucleos.{pdf,png}` — *speedup* ($T_1 / T_n$) vs nº de núcleos com curva ideal e linha de referência *baseline*;
 3. `throughput_nucleos.{pdf,png}` — *throughput* global vs nº de núcleos;
 4. `eficiencia_nucleos.{pdf,png}` — eficiência útil individual por núcleo (`C0..C7`) para 2, 4 e 8 núcleos;
 5. `page_faults_frames.{pdf,png}` — faltas de página `FIFO` vs `LRU` variando o nº de frames;
-6. `impacto_quantum_rr.{pdf,png}` — trocas de contexto, retorno médio e espera média no `RR` variando o *quantum*.
+6. `impacto_quantum_rr.{pdf,png}` — trocas de contexto, retorno médio e espera média no `RR` variando o *quantum*;
+7. `baseline_original.{pdf,png}` — tempo total e retorno médio contra o simulador *single-core* original;
+8. `memoria_ampla.{pdf,png}` — *speedup* e efeito do *quantum* com 32 e 128 frames.
+
+O artigo está em `docs/artigo/`; `python3 scripts/fluxogramas.py` redesenha os fluxogramas.
 
 Além das figuras, o script imprime no terminal um resumo tabular completo dos principais números.
 
@@ -212,7 +223,7 @@ make help
 
 ## Jobs
 
-Os programas executados pelo simulador são representados por arquivos .txt compostos por instruções hexadecimais de 16 bits. Os endereços carregados em memória são relativos à base de usuário (0x0200).
+Os programas executados pelo simulador são representados por arquivos .txt compostos por instruções hexadecimais de 16 bits.
 
 Exemplo:
 
@@ -229,7 +240,7 @@ F000
 0C 0000
 ```
 
-Os endereços dos Jobs são relativos à base `0x0200`.
+Os endereços são relativos ao início do job: no baseline, a base física é `0x0200`; no kernel multicore, são endereços lógicos traduzidos pela MMU.
 
 ### Diretivas de escalonamento (opcionais)
 

@@ -194,7 +194,6 @@ void testeMaisNucleosQueProcessos() {
            static_cast<uint64_t>(kNp.tempoTotal()));
     verificarInvarianteNucleos(kNp);
 
-    // Também no modo preemptivo com 4 núcleos e 2 processos: soma de trabalho bate 100%
     cfg.politicaEscalonamento = "rr";
     cfg.preemptivo            = true;
     cfg.quantum               = 3;
@@ -271,6 +270,8 @@ void testeAbortoIsoladoELiberacaoFrames() {
     assert(procs[0].contexto.R[2] == 0x000C && procs[0].imagemDisco[0x0C] == 0x000C);
 
     assert(procs[1].estado == EstadoProcesso::ABORTADO && procs[1].fim != TEMPO_INDEFINIDO);
+    // Opcode inválido paga a busca: 1 falta de página (50) + 1 acesso à RAM
+    assert(procs[1].ciclosExecutando == 51 && procs[1].instrucoesExecutadas == 0);
     assert(procs[2].estado == EstadoProcesso::ABORTADO && procs[2].fim != TEMPO_INDEFINIDO);
     assert(procs[3].estado == EstadoProcesso::ABORTADO && procs[3].fim != TEMPO_INDEFINIDO);
     assert(procs[3].instrucoesExecutadas == cfg.limiteInstrucoesPorJob);
@@ -279,7 +280,7 @@ void testeAbortoIsoladoELiberacaoFrames() {
     assert(procs[4].contexto.R[2] == 0x000C && procs[4].imagemDisco[0x0F] == 0x000C);
 
     assert(kernel.errosExecucao().size() == 3);
-    assert(kernel.mmu().framesLivres() == cfg.numFrames); // zero vazamento de frames
+    assert(kernel.mmu().framesLivres() == cfg.numFrames);
     verificarInvarianteNucleos(kernel);
     cout << "OK: jobs com erro sao abortados isoladamente sem derrubar o lote e devolvem frames a MMU\n";
 }
@@ -293,6 +294,8 @@ void testeAdmissaoFechadaEValidacoes() {
 
     ConfigKernel ruim;
     ruim.numNucleos = 0;
+    esperarInvalido(ruim);
+    ruim.numNucleos = MAX_NUCLEOS + 1;
     esperarInvalido(ruim);
 
     ruim = ConfigKernel{};

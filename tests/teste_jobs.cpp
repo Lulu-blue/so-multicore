@@ -276,7 +276,7 @@ void testeSubstituicaoFifoVsLru() {
     assert(j02Fifo.substituicoes > 0 && j02Lru.substituicoes > 0);
     assert(j02Lru.faltasPagina < j02Fifo.faltasPagina);
 
-    // A fase 2 do job10 usa 7 paginas ativas; com 7 frames o LRU descarta a fase 1 e mantem a pag 3.
+    // A fase 2 do job10 usa 7 páginas; com 7 frames o LRU descarta as da fase 1 e mantém a página 3
     const EstatisticasMemoria j10Fifo = rodarIsolado("tests/jobs/job10_mem_duas_fases.txt", 7, "fifo");
     const EstatisticasMemoria j10Lru  = rodarIsolado("tests/jobs/job10_mem_duas_fases.txt", 7, "lru");
     assert(j10Fifo.substituicoes > 0 && j10Lru.substituicoes > 0);

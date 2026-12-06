@@ -30,13 +30,12 @@ struct RegistroEvento {
 struct MetricasNucleo {
     int                id              = 0;
     EstatisticasNucleo estatisticas{};
-    double             eficienciaUtil  = 0.0; // ciclosOcupado / tempoTotal (0..100%)
-    double             utilizacaoAtiva = 0.0; // (ciclosOcupado + ciclosTroca) / tempoTotal (0..100%)
+    double             eficienciaUtil  = 0.0; // em %
+    double             utilizacaoAtiva = 0.0; // em %
 };
 
-// Core contabiliza ciclosTroca separado de ciclosOcupado (ocupado + troca + ocioso == tempoTotal).
-// Por isso reportamos utilizacaoMediaCPU (tempo não ocioso, 100% com 1 núcleo sem ociosidade — RF-31)
-// e eficienciaMediaCPU (tempo útil executando instruções, descontando o custo de troca).
+// Utilização = tempo não ocioso (execução + troca de contexto).
+// Eficiência = só o tempo executando instruções.
 struct ResumoMetricas {
     ConfigKernel        config;
     std::size_t         totalProcessos       = 0;
@@ -63,7 +62,7 @@ struct OpcoesLog {
 struct CaminhosLog {
     std::string csvProcessos; // <dir>/<sched>_<mode>_<cores>c_<mem>.csv
     std::string csvResumo;    // <dir>/resumo.csv
-    std::string logEventos;   // <dir>/eventos.log
+    std::string logEventos;   // <dir>/<sched>_<mode>_<cores>c_<mem>_eventos.log
 };
 
 class Logger : public ObservadorKernel {

@@ -37,13 +37,22 @@ uint32_t Core::executarInstrucao() {
         throw std::logic_error("Core " + std::to_string(id_) + " sem processo");
     }
 
-    cpu_.step();
-    const uint32_t ciclos = cpu_.getControlUnit().ciclosUltimoPasso();
+    try {
+        cpu_.step();
+    } catch (...) {
+        contarCiclosUltimoPasso(); // a busca aconteceu, mesmo que a instrução tenha falhado
+        throw;
+    }
 
     ++instrucoesNoQuantum_;
     ++stats_.instrucoes;
-    stats_.ciclosOcupado += ciclos;
     ++atual_->instrucoesExecutadas;
+    return contarCiclosUltimoPasso();
+}
+
+uint32_t Core::contarCiclosUltimoPasso() {
+    const uint32_t ciclos = ciclosUltimoPasso();
+    stats_.ciclosOcupado += ciclos;
     atual_->ciclosExecutando += ciclos;
     return ciclos;
 }
@@ -53,35 +62,27 @@ bool Core::quantumEsgotado() const {
 }
 
 PCB* Core::retirarProcesso(int64_t agora) {
-    PCB* processo = atual_;
-    if (!processo) return nullptr;
+    if (!atual_) return nullptr;
+    if (cpu_.isHalted()) return desocupar(EstadoProcesso::FINALIZADO, agora);
 
-    processo->contexto = cpu_.getRegisterBank().getContext();
-    processo->halted = cpu_.isHalted();
-
-    if (processo->halted) {
-        processo->estado = EstadoProcesso::FINALIZADO;
-        processo->fim = agora;
-        mmu_.liberarProcesso(*processo);
-    } else {
-        processo->estado = EstadoProcesso::PRONTO;
-        ++processo->trocasContexto;
-    }
-
-    cpu_.getControlUnit().usarMemoriaVirtual(nullptr, nullptr);
-    atual_ = nullptr;
-    return processo;
+    ++atual_->trocasContexto;
+    return desocupar(EstadoProcesso::PRONTO, agora);
 }
 
 PCB* Core::abortarProcesso(int64_t agora) {
-    PCB* processo = atual_;
-    if (!processo) return nullptr;
+    return atual_ ? desocupar(EstadoProcesso::ABORTADO, agora) : nullptr;
+}
 
+PCB* Core::desocupar(EstadoProcesso novoEstado, int64_t agora) {
+    PCB* processo = atual_;
     processo->contexto = cpu_.getRegisterBank().getContext();
-    processo->halted = false;
-    processo->estado = EstadoProcesso::ABORTADO;
-    processo->fim = agora;
-    mmu_.liberarProcesso(*processo);
+    processo->halted = cpu_.isHalted();
+    processo->estado = novoEstado;
+
+    if (processo->terminou()) {
+        processo->fim = agora;
+        mmu_.liberarProcesso(*processo);
+    }
 
     cpu_.getControlUnit().usarMemoriaVirtual(nullptr, nullptr);
     atual_ = nullptr;

@@ -22,5 +22,5 @@ Memoria (MMU):
 Logs gravados:
   processos: results/baseline/logs_3jobs/fcfs_np_1c_lru.csv
   resumo   : results/baseline/logs_3jobs/resumo.csv
-  eventos  : results/baseline/logs_3jobs/eventos.log
+  eventos  : results/baseline/logs_3jobs/fcfs_np_1c_lru_eventos.log
 =================================================================

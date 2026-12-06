@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""
-plot.py — Geracao de graficos (formato IEEE 2 colunas) e tabelas-resumo
-a partir dos CSVs produzidos por scripts/run_experiments.sh.
-
-Saidas em results/graficos/ (PDF vetorial + PNG 300 dpi):
-  a) espera_retorno_politicas.{pdf,png}
-  b) speedup_nucleos.{pdf,png}
-  c) throughput_nucleos.{pdf,png}
-  d) eficiencia_nucleos.{pdf,png}
-  e) page_faults_frames.{pdf,png}
-  f) impacto_quantum_rr.{pdf,png}
-"""
+"""Gera os graficos do artigo em results/graficos/ a partir dos CSVs de run_experiments.sh."""
 
 from __future__ import annotations
 
@@ -58,7 +47,6 @@ ORDEM_POLITICAS = ["fcfs", "sjn", "rr", "prio"]
 
 
 def configurar_estilo_ieee() -> None:
-    """Aplica estilo tipografico limpo, adequado para artigos IEEE em 2 colunas."""
     plt.rcParams.update({
         "font.family": "serif",
         "font.serif": ["DejaVu Serif", "Times New Roman", "Times"],
@@ -123,8 +111,12 @@ def parse_eficiencia_nucleos(texto: str) -> list[tuple[str, float]]:
     return resultado
 
 
+def ordenar_por_quantum(df: pd.DataFrame) -> pd.DataFrame:
+    # quantum 0 = nao preemptivo: fica por ultimo
+    return df.sort_values("quantum", key=lambda q: q.replace(0, np.inf))
+
+
 def plot_espera_retorno(df_principal: pd.DataFrame, out_dir: Path) -> None:
-    """Grafico (a): Tempo medio de espera e retorno por politica (1c vs 4c, NP vs P)."""
     df = df_principal[df_principal["mem"] == "lru"].copy()
 
     cenarios = [
@@ -196,7 +188,6 @@ def plot_espera_retorno(df_principal: pd.DataFrame, out_dir: Path) -> None:
 
 
 def plot_speedup(df_comp: pd.DataFrame, out_dir: Path) -> None:
-    """Grafico (b): Speedup (T_1 / T_n) vs numero de nucleos com curva ideal e baseline."""
     df = df_comp[df_comp["mem"] == "lru"].copy()
     nucleos = sorted(df["cores"].unique())
 
@@ -208,7 +199,6 @@ def plot_speedup(df_comp: pd.DataFrame, out_dir: Path) -> None:
 
     for ax, (mode, titulo) in zip(axes, modos_info):
         limpar_eixos(ax, "both")
-        # Linha ideal S = n
         ax.plot(
             nucleos,
             nucleos,
@@ -217,7 +207,6 @@ def plot_speedup(df_comp: pd.DataFrame, out_dir: Path) -> None:
             linewidth=1.1,
             label="Ideal (S = n)",
         )
-        # Linha de referencia do baseline single-core (1.0x)
         ax.axhline(
             1.0,
             color="#888888",
@@ -283,7 +272,6 @@ def plot_speedup(df_comp: pd.DataFrame, out_dir: Path) -> None:
 
 
 def plot_throughput(df_comp: pd.DataFrame, out_dir: Path) -> None:
-    """Grafico (c): Throughput vs numero de nucleos com referencia do baseline."""
     df = df_comp[df_comp["mem"] == "lru"].copy()
     df["tp_mil"] = df["throughput"] * 1000.0
     tp_base = float(df["throughputBaseline"].iloc[0]) * 1000.0
@@ -341,7 +329,6 @@ def plot_throughput(df_comp: pd.DataFrame, out_dir: Path) -> None:
 
 
 def plot_eficiencia_nucleos(df_principal: pd.DataFrame, out_dir: Path) -> None:
-    """Grafico (d): Eficiencia util por nucleo para 2, 4 e 8 nucleos."""
     df = df_principal[df_principal["mem"] == "lru"].copy()
 
     fig, axes = plt.subplots(
@@ -416,7 +403,6 @@ def plot_eficiencia_nucleos(df_principal: pd.DataFrame, out_dir: Path) -> None:
 
 
 def plot_page_faults_frames(df_frames: pd.DataFrame, out_dir: Path) -> None:
-    """Grafico (e): Faltas de pagina FIFO vs LRU variando o numero de frames."""
     fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.15), sharey=False)
 
     paineis = [
@@ -465,7 +451,6 @@ def plot_page_faults_frames(df_frames: pd.DataFrame, out_dir: Path) -> None:
                 alpha=0.10,
                 interpolate=True,
             )
-            # Anota maior reducao percentual do LRU
             diffs = (y_fifo - y_lru) / np.where(y_fifo > 0, y_fifo, 1.0) * 100.0
             idx_max = int(np.argmax(diffs))
             if diffs[idx_max] > 0.5:
@@ -508,7 +493,6 @@ def plot_page_faults_frames(df_frames: pd.DataFrame, out_dir: Path) -> None:
 
 
 def plot_impacto_quantum(df_quantum: pd.DataFrame, out_dir: Path) -> None:
-    """Grafico (f): Trocas de contexto e tempo medio de retorno no RR variando quantum."""
     fig, axes = plt.subplots(1, 2, figsize=(7.16, 3.25))
 
     frames_q = int(df_quantum["frames"].iloc[0])
@@ -519,9 +503,7 @@ def plot_impacto_quantum(df_quantum: pd.DataFrame, out_dir: Path) -> None:
 
     for ax, (cores, titulo) in zip(axes, paineis):
         sub = df_quantum[df_quantum["cores"] == cores].copy()
-        # Ordena: Q=2, 5, 10, 20 e por fim NP (quantum=0 -> infinito)
-        sub["ordem_q"] = sub["quantum"].apply(lambda q: 999999 if int(q) == 0 else int(q))
-        sub = sub.sort_values("ordem_q")
+        sub = ordenar_por_quantum(sub)
 
         rotulos = [
             "NP\n(∞)" if int(q) == 0 else f"Q={int(q)}"
@@ -622,6 +604,81 @@ def plot_impacto_quantum(df_quantum: pd.DataFrame, out_dir: Path) -> None:
     salvar_figura(fig, out_dir, "impacto_quantum_rr")
 
 
+def plot_baseline_original(df_principal: pd.DataFrame, df_legado: pd.DataFrame, out_dir: Path) -> None:
+    total = df_legado[df_legado["job"] == "TOTAL_LOTE"].iloc[0]
+    lru = df_principal[df_principal["mem"] == "lru"]
+    series = [("fcfs", "np", "FCFS NP"), ("sjn", "np", "SJN NP"),
+              ("prio", "np", "Prioridade NP"), ("rr", "p", "RR Q=5")]
+    paineis = [("tempoTotal", float(total["clockJob"]), "(a) Tempo total do lote"),
+               ("retornoMedio", float(total["retorno"]), "(b) Tempo médio de retorno")]
+
+    fig, eixos = plt.subplots(1, 2, figsize=(7.1, 2.6))
+    for ax, (coluna, referencia, titulo) in zip(eixos, paineis):
+        for sched, mode, rotulo in series:
+            d = lru[(lru["sched"] == sched) & (lru["mode"] == mode)].sort_values("cores")
+            ax.plot(d["cores"], d[coluna], color=CORES_POLITICAS[sched],
+                    marker=MARCADORES_POLITICAS[sched], linestyle=ESTILOS_POLITICAS[sched],
+                    label=rotulo)
+        ax.axhline(referencia, color="black", linewidth=1.3,
+                   label="Baseline original (single-core)")
+        ax.set_title(titulo)
+        ax.set_xscale("log", base=2)
+        ax.set_yscale("log")
+        marcas = [1000, 2000, 5000, 10000, 20000]
+        ax.set_yticks(marcas, [str(m) for m in marcas])
+        ax.minorticks_off()
+        ax.set_xticks([1, 2, 4, 8], ["1", "2", "4", "8"])
+        ax.set_xlabel("Número de núcleos")
+        ax.set_ylabel("Ciclos (escala log)")
+        limpar_eixos(ax)
+    alcas, rotulos = eixos[0].get_legend_handles_labels()
+    fig.legend(alcas, rotulos, loc="upper center", ncol=5, bbox_to_anchor=(0.5, 1.02))
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    salvar_figura(fig, out_dir, "baseline_original")
+
+
+def plot_memoria_ampla(df_principal: pd.DataFrame, df_quantum: pd.DataFrame,
+                       df_ampla: pd.DataFrame, out_dir: Path) -> None:
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.1, 2.6))
+    lru = df_principal[df_principal["mem"] == "lru"]
+    base = float(lru[(lru["sched"] == "fcfs") & (lru["mode"] == "np") & (lru["cores"] == 1)]["tempoTotal"].iloc[0])
+
+    for df, frames, estilo in [(lru, 32, "--"), (df_ampla, 128, "-")]:
+        for sched, mode, rotulo in [("fcfs", "np", "FCFS NP"), ("rr", "p", "RR Q=5")]:
+            d = df[(df["sched"] == sched) & (df["mode"] == mode) & (df["quantum"].isin([0, 5]))]
+            d = d.sort_values("cores")
+            ax1.plot(d["cores"], base / d["tempoTotal"], linestyle=estilo,
+                     color=CORES_POLITICAS[sched], marker=MARCADORES_POLITICAS[sched],
+                     label=f"{rotulo}, {frames} frames")
+    ax1.plot([1, 8], [1, 8], color="#555555", linestyle=":", linewidth=1.0, label="Ideal")
+    ax1.set_title("(a) Speedup sobre o kernel com 1 núcleo")
+    ax1.set_xticks([1, 2, 4, 8])
+    ax1.set_xlabel("Número de núcleos")
+    ax1.set_ylabel("Speedup")
+    ax1.set_ylim(0, 12.5)
+    ax1.set_yticks([0, 2, 4, 6, 8])
+    ax1.legend(loc="upper left", ncol=2, fontsize=6.3, handlelength=3.2)
+
+    quantums = [2, 5, 10, 20]
+    for df, frames, estilo, cor in [(df_quantum, 32, "--", "#D55E00"), (df_ampla, 128, "-", "#0072B2")]:
+        d = df[(df["sched"] == "rr") & (df["mode"] == "p") & (df["cores"] == 4)].sort_values("quantum")
+        ax2.plot(range(len(quantums)), d["tempoTotal"], linestyle=estilo, marker="o", color=cor,
+                 label=f"{frames} frames")
+        for i, valor in enumerate(d["tempoTotal"]):
+            ax2.annotate(str(valor), (i, valor), textcoords="offset points", xytext=(0, 6),
+                         ha="center", fontsize=7)
+    ax2.set_title("(b) RR com 4 núcleos: efeito do quantum")
+    ax2.set_xticks(range(len(quantums)), [str(q) for q in quantums])
+    ax2.set_ylim(0, 7200)
+    ax2.set_xlabel("Quantum (instruções)")
+    ax2.set_ylabel("Tempo total (ciclos)")
+    ax2.legend(loc="lower left")
+    for ax in (ax1, ax2):
+        limpar_eixos(ax)
+    fig.tight_layout()
+    salvar_figura(fig, out_dir, "memoria_ampla")
+
+
 def imprimir_resumo_terminal(
     results_dir: Path,
     df_principal: pd.DataFrame,
@@ -629,12 +686,11 @@ def imprimir_resumo_terminal(
     df_frames: pd.DataFrame,
     df_quantum: pd.DataFrame,
 ) -> None:
-    """Imprime resumo tabular formatado com os principais numeros para o artigo IEEE."""
     linha = "=" * 96
     sublinha = "-" * 96
 
     print(linha)
-    print("  RESUMO CONSOLIDADO DOS EXPERIMENTOS — SIMULADOR MULTICORE RISC 16-BITS (ARTIGO IEEE)")
+    print("  RESUMO CONSOLIDADO DOS EXPERIMENTOS — SIMULADOR MULTICORE RISC 16-BITS")
     print(linha)
 
     # 1. Baseline legado vs Kernel equivalente (3 jobs originais)
@@ -769,8 +825,7 @@ def imprimir_resumo_terminal(
     )
     for cores in [1, 4]:
         sub = df_quantum[df_quantum["cores"] == cores].copy()
-        sub["ord"] = sub["quantum"].apply(lambda q: 999999 if int(q) == 0 else int(q))
-        sub = sub.sort_values("ord")
+        sub = ordenar_por_quantum(sub)
         for _, r in sub.iterrows():
             q_lbl = "NP(inf)" if int(r["quantum"]) == 0 else f"Q={int(r['quantum'])}"
             print(
@@ -808,6 +863,8 @@ def main() -> int:
         "comp":      results_dir / "comparacao_baseline.csv",
         "frames":    results_dir / "experimentos_frames.csv",
         "quantum":   results_dir / "experimentos_quantum.csv",
+        "ampla":     results_dir / "experimentos_memoria_ampla.csv",
+        "legado":    results_dir / "baseline" / "baseline_legado_12jobs.csv",
     }
     faltantes = [str(p) for p in arquivos_obrigatorios.values() if not p.exists()]
     if faltantes:
@@ -820,6 +877,8 @@ def main() -> int:
     df_comp = pd.read_csv(arquivos_obrigatorios["comp"])
     df_frames = pd.read_csv(arquivos_obrigatorios["frames"])
     df_quantum = pd.read_csv(arquivos_obrigatorios["quantum"])
+    df_ampla = pd.read_csv(arquivos_obrigatorios["ampla"])
+    df_legado = pd.read_csv(arquivos_obrigatorios["legado"])
 
     configurar_estilo_ieee()
 
@@ -829,19 +888,12 @@ def main() -> int:
     plot_eficiencia_nucleos(df_principal, out_dir)
     plot_page_faults_frames(df_frames, out_dir)
     plot_impacto_quantum(df_quantum, out_dir)
+    plot_baseline_original(df_principal, df_legado, out_dir)
+    plot_memoria_ampla(df_principal, df_quantum, df_ampla, out_dir)
 
     imprimir_resumo_terminal(results_dir, df_principal, df_comp, df_frames, df_quantum)
 
     print(f"\nGraficos gerados em: {out_dir}/")
-    for nome in [
-        "espera_retorno_politicas",
-        "speedup_nucleos",
-        "throughput_nucleos",
-        "eficiencia_nucleos",
-        "page_faults_frames",
-        "impacto_quantum_rr",
-    ]:
-        print(f"  - {nome}.pdf  |  {nome}.png")
     return 0
 
 

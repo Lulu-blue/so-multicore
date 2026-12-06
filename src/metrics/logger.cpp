@@ -256,17 +256,16 @@ std::string Logger::formatarEvento(const RegistroEvento& ev) {
 
         case TipoEvento::FALTA_PAGINA: {
             const EventoFaltaPagina& pf = ev.faltaPagina;
-            const char* politica = pf.politica ? pf.politica : "";
             oss << "PF: P" << pf.pid << " pag " << pf.pagina
                 << " -> frame " << pf.frame << " (";
             if (pf.teveVitima) {
                 oss << "vitima P" << pf.pidVitima << " pag " << pf.paginaVitima
-                    << ", " << politica;
+                    << ", " << pf.politica;
                 if (pf.gravouDisco) {
                     oss << ", write-back";
                 }
             } else {
-                oss << "frame livre, " << politica;
+                oss << "frame livre, " << pf.politica;
             }
             oss << ")";
             break;
@@ -358,9 +357,10 @@ CaminhosLog Logger::gravarLogs(const Kernel& kernel, const OpcoesLog& opcoes) co
     }
 
     const ResumoMetricas resumo = calcularMetricas(kernel);
-    const fs::path caminhoProcessos = dir / (prefixoExecucao(resumo.config) + ".csv");
+    const std::string prefixo       = prefixoExecucao(resumo.config);
+    const fs::path caminhoProcessos = dir / (prefixo + ".csv");
     const fs::path caminhoResumo    = dir / "resumo.csv";
-    const fs::path caminhoEventos   = dir / "eventos.log";
+    const fs::path caminhoEventos   = dir / (prefixo + "_eventos.log");
 
     gravarCsvProcessos(caminhoProcessos, kernel);
     gravarCsvResumo(caminhoResumo, resumo, opcoes.anexarResumo);

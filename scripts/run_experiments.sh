@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# ==============================================================================
 # run_experiments.sh — Bateria automatizada de experimentos do Simulador Multicore
 #
 # Executa:
@@ -10,20 +9,19 @@
 #      com 32 frames (padrao DP-04; forca substituicoes reais de pagina) sobre tests/jobs/*.txt
 #   4. Variacao de frames: {4,8,12,16,24,32} comparando FIFO vs LRU
 #   5. Variacao de quantum no RR: Q in {2,5,10,20} (+ referencia np / Q=inf)
-#   6. Consolidacao e tabela comparativa frente ao baseline em results/
-# ==============================================================================
+#   6. Memoria ampla (128 frames, sem substituicoes): nucleos e quantum
+#   7. Consolidacao e tabela comparativa frente ao baseline em results/
 
 set -euo pipefail
+export LC_ALL=C # ponto decimal nos CSVs gerados pelo awk, mesmo em pt_BR
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${ROOT_DIR}"
 
-# ------------------------------------------------------------------------------
 # Parametros configuraveis dos experimentos
 # (DP-04: 32 frames = 512 palavras de usuario; forca substituicoes reais em multicore/RR
 #  sem mascarar o speedup por thrashing severo)
-# ------------------------------------------------------------------------------
 FRAMES_PADRAO="${FRAMES_PADRAO:-32}"
 QUANTUM_PADRAO="${QUANTUM_PADRAO:-5}"
 
@@ -33,12 +31,14 @@ NUCLEOS=(1 2 4 8)
 POLITICAS_MEM=(fifo lru)
 LISTA_FRAMES=(4 8 12 16 24 32)
 LISTA_QUANTUMS=(2 5 10 20)
+FRAMES_AMPLO=128
 
 RESULTS_DIR="results"
 BASELINE_DIR="${RESULTS_DIR}/baseline"
 LOGS_PRINCIPAL_DIR="${RESULTS_DIR}/logs_principal"
 LOGS_FRAMES_DIR="${RESULTS_DIR}/logs_frames"
 LOGS_QUANTUM_DIR="${RESULTS_DIR}/logs_quantum"
+LOGS_AMPLA_DIR="${RESULTS_DIR}/logs_memoria_ampla"
 
 JOBS_LEGADO=(
     "tests/job1_soma.txt"
@@ -57,9 +57,7 @@ if [[ ${#JOBS_LOTE[@]} -eq 0 ]]; then
     exit 1
 fi
 
-# ------------------------------------------------------------------------------
 # Deteccao portavel de Make, C++ e Python (Linux, macOS, WSL e Git Bash/MinGW)
-# ------------------------------------------------------------------------------
 detectar_ferramentas() {
     if command -v make >/dev/null 2>&1; then
         MAKE_CMD="make"
@@ -203,10 +201,8 @@ echo "========================================================================="
 
 detectar_ferramentas
 
-# ------------------------------------------------------------------------------
 # 1. Compilacao
-# ------------------------------------------------------------------------------
-echo "[1/6] Compilando o simulador (${MAKE_CMD}, CXX=${CXX_CMD})..."
+echo "[1/7] Compilando o simulador (${MAKE_CMD}, CXX=${CXX_CMD})..."
 if [[ "${CXX_CMD}" == "g++" ]]; then
     "${MAKE_CMD}"
 else
@@ -223,17 +219,13 @@ else
 fi
 echo "      Executavel pronto: ${SIM}"
 
-# ------------------------------------------------------------------------------
 # Preparacao dos diretorios de resultados
-# ------------------------------------------------------------------------------
 mkdir -p "${RESULTS_DIR}" "${BASELINE_DIR}" "${RESULTS_DIR}/graficos"
 rm -rf "${LOGS_PRINCIPAL_DIR}" "${LOGS_FRAMES_DIR}" "${LOGS_QUANTUM_DIR}"
 mkdir -p "${LOGS_PRINCIPAL_DIR}" "${LOGS_FRAMES_DIR}" "${LOGS_QUANTUM_DIR}"
 
-# ------------------------------------------------------------------------------
 # 2. Baseline single-core original (legado) e baseline equivalente via Kernel
-# ------------------------------------------------------------------------------
-echo "[2/6] Gerando baseline single-core em ${BASELINE_DIR}/..."
+echo "[2/7] Gerando baseline single-core em ${BASELINE_DIR}/..."
 rm -f output.dat "${BASELINE_DIR}/output.dat" \
       "${BASELINE_DIR}/baseline_legado.csv" \
       "${BASELINE_DIR}/resumo.csv" \
@@ -248,6 +240,13 @@ if [[ ! -f output.dat ]]; then
 fi
 cp output.dat "${BASELINE_DIR}/output.dat"
 extrair_metricas_baseline_legado "${BASELINE_DIR}/output.dat" "${BASELINE_DIR}/baseline_legado.csv"
+
+# O mesmo modo legado sobre o lote completo, para comparar com o multicore
+# (o relatorio abre output.dat em modo append, por isso o rm)
+rm -f output.dat
+"${SIM}" --baseline "${JOBS_LOTE[@]}" >/dev/null
+extrair_metricas_baseline_legado output.dat "${BASELINE_DIR}/baseline_legado_12jobs.csv"
+cp "${BASELINE_DIR}/output.dat" output.dat
 
 # 2b) Baseline equivalente via Kernel sobre os mesmos 3 jobs originais
 rm -rf "${BASELINE_DIR}/logs_3jobs"
@@ -265,11 +264,9 @@ done
 cp "${BASELINE_DIR}/logs_12jobs/resumo.csv" "${BASELINE_DIR}/baseline_kernel_12jobs.csv"
 echo "      Baseline salvo em ${BASELINE_DIR}/ (output.dat, legado e equivalentes 3/12 jobs)."
 
-# ------------------------------------------------------------------------------
 # 3. Matriz principal: 4 politicas x 2 modos x {1,2,4,8} nucleos x {fifo,lru}
-# ------------------------------------------------------------------------------
 TOTAL_PRINCIPAL=$(( ${#POLITICAS[@]} * ${#MODOS[@]} * ${#NUCLEOS[@]} * ${#POLITICAS_MEM[@]} ))
-echo "[3/6] Executando matriz principal (${TOTAL_PRINCIPAL} combinacoes, frames=${FRAMES_PADRAO}, Q=${QUANTUM_PADRAO})..."
+echo "[3/7] Executando matriz principal (${TOTAL_PRINCIPAL} combinacoes, frames=${FRAMES_PADRAO}, Q=${QUANTUM_PADRAO})..."
 
 CONTADOR=0
 for sched in "${POLITICAS[@]}"; do
@@ -293,7 +290,7 @@ for sched in "${POLITICAS[@]}"; do
 
                 # Salva um log de eventos representativo (multicore preemptivo LRU)
                 if [[ "${sched}" == "rr" && "${mode}" == "p" && "${cores}" == "4" && "${mem}" == "lru" ]]; then
-                    cp "${LOGS_PRINCIPAL_DIR}/eventos.log" "${RESULTS_DIR}/eventos_rr_p_4c_lru.log"
+                    cp "${LOGS_PRINCIPAL_DIR}/rr_p_4c_lru_eventos.log" "${RESULTS_DIR}/eventos_rr_p_4c_lru.log"
                 fi
             done
         done
@@ -302,11 +299,9 @@ done
 cp "${LOGS_PRINCIPAL_DIR}/resumo.csv" "${RESULTS_DIR}/experimentos_principal.csv"
 echo "      Concluido: ${CONTADOR}/${TOTAL_PRINCIPAL} execucoes -> ${RESULTS_DIR}/experimentos_principal.csv"
 
-# ------------------------------------------------------------------------------
 # 4. Bateria de variacao de frames: FIFO vs LRU
-# ------------------------------------------------------------------------------
 TOTAL_FRAMES=$(( ${#LISTA_FRAMES[@]} * ${#POLITICAS_MEM[@]} * 2 ))
-echo "[4/6] Executando variacao de frames (${TOTAL_FRAMES} execucoes: frames={${LISTA_FRAMES[*]}})..."
+echo "[4/7] Executando variacao de frames (${TOTAL_FRAMES} execucoes: frames={${LISTA_FRAMES[*]}})..."
 
 # 4a) Cenario multicore principal: 4 nucleos, RR preemptivo Q=5
 for frames in "${LISTA_FRAMES[@]}"; do
@@ -329,10 +324,8 @@ done
 cp "${LOGS_FRAMES_DIR}/resumo.csv" "${RESULTS_DIR}/experimentos_frames.csv"
 echo "      Concluido -> ${RESULTS_DIR}/experimentos_frames.csv"
 
-# ------------------------------------------------------------------------------
 # 5. Bateria de variacao de quantum no RR
-# ------------------------------------------------------------------------------
-echo "[5/6] Executando variacao de quantum no RR (Q={${LISTA_QUANTUMS[*]}} + ref. NP, cores={1,4})..."
+echo "[5/7] Executando variacao de quantum no RR (Q={${LISTA_QUANTUMS[*]}} + ref. NP, cores={1,4})..."
 
 for cores in 1 4; do
     for q in "${LISTA_QUANTUMS[@]}"; do
@@ -349,26 +342,33 @@ done
 cp "${LOGS_QUANTUM_DIR}/resumo.csv" "${RESULTS_DIR}/experimentos_quantum.csv"
 echo "      Concluido -> ${RESULTS_DIR}/experimentos_quantum.csv"
 
-# ------------------------------------------------------------------------------
-# 6. Consolidacao da tabela comparativa com o baseline single-core
-# ------------------------------------------------------------------------------
-echo "[6/6] Gerando comparacao consolidada com o baseline..."
+# 6. Memoria ampla: todas as paginas do lote cabem na RAM
+echo "[6/7] Executando cenario de memoria ampla (${FRAMES_AMPLO} frames)..."
+rm -rf "${LOGS_AMPLA_DIR}"
+
+for cores in "${NUCLEOS[@]}"; do
+    for sched in fcfs sjn prio; do
+        "${SIM}" --cores "${cores}" --sched "${sched}" --mode np \
+            --frames "${FRAMES_AMPLO}" --mem lru \
+            --log-dir "${LOGS_AMPLA_DIR}" "${JOBS_LOTE[@]}" >/dev/null
+    done
+    for q in "${LISTA_QUANTUMS[@]}"; do
+        "${SIM}" --cores "${cores}" --sched rr --mode p --quantum "${q}" \
+            --frames "${FRAMES_AMPLO}" --mem lru \
+            --log-dir "${LOGS_AMPLA_DIR}" "${JOBS_LOTE[@]}" >/dev/null
+    done
+done
+
+cp "${LOGS_AMPLA_DIR}/resumo.csv" "${RESULTS_DIR}/experimentos_memoria_ampla.csv"
+echo "      Concluido -> ${RESULTS_DIR}/experimentos_memoria_ampla.csv"
+
+# 7. Consolidacao da tabela comparativa com o baseline single-core
+echo "[7/7] Gerando comparacao consolidada com o baseline..."
 gerar_comparacao_baseline \
     "${RESULTS_DIR}/experimentos_principal.csv" \
     "${RESULTS_DIR}/comparacao_baseline.csv"
 
 echo "      Concluido -> ${RESULTS_DIR}/comparacao_baseline.csv"
-echo ""
-echo "Resumo dos arquivos gerados em ${RESULTS_DIR}/:"
-echo "  - ${BASELINE_DIR}/output.dat"
-echo "  - ${BASELINE_DIR}/baseline_legado.csv"
-echo "  - ${BASELINE_DIR}/baseline_kernel_3jobs.csv"
-echo "  - ${BASELINE_DIR}/baseline_kernel_12jobs.csv"
-echo "  - ${RESULTS_DIR}/experimentos_principal.csv"
-echo "  - ${RESULTS_DIR}/experimentos_frames.csv"
-echo "  - ${RESULTS_DIR}/experimentos_quantum.csv"
-echo "  - ${RESULTS_DIR}/comparacao_baseline.csv"
-echo "  - ${RESULTS_DIR}/eventos_rr_p_4c_lru.log"
 echo ""
 if [[ -n "${PYTHON_CMD}" ]]; then
     echo "Proximo passo: ${PYTHON_CMD} scripts/plot.py"

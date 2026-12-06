@@ -17,8 +17,9 @@ struct EscopoNucleoAtivo {
 } // namespace
 
 Kernel::Kernel(const ConfigKernel& config, ObservadorKernel* observador) : config_(config) {
-    if (config_.numNucleos == 0) {
-        throw std::invalid_argument("numero de nucleos deve ser maior que zero");
+    if (config_.numNucleos == 0 || config_.numNucleos > MAX_NUCLEOS) {
+        throw std::invalid_argument("numero de nucleos deve estar entre 1 e " +
+                                    std::to_string(MAX_NUCLEOS));
     }
     if (config_.limiteInstrucoesPorJob == 0) {
         throw std::invalid_argument("limite de instrucoes deve ser maior que zero");
@@ -45,6 +46,7 @@ Kernel::Kernel(const ConfigKernel& config, ObservadorKernel* observador) : confi
         nucleos_.emplace_back(static_cast<int>(i), *mmu_);
     }
     ocupadoAte_.assign(config_.numNucleos, 0);
+    erroPendente_.resize(config_.numNucleos);
     setObservador(observador);
 }
 
@@ -52,9 +54,7 @@ void Kernel::setObservador(ObservadorKernel* observador) {
     observador_ = observador;
     if (observador_) {
         mmu_->setCallbackFaltaPagina([this](const EventoFaltaPagina& evento) {
-            if (observador_) {
-                observador_->aoFaltaPagina(relogio_, nucleoEmExecucao_, evento);
-            }
+            observador_->aoFaltaPagina(relogio_, nucleoEmExecucao_, evento);
         });
     } else {
         mmu_->setCallbackFaltaPagina(nullptr);
@@ -140,7 +140,10 @@ void Kernel::executar() {
             Core& core = nucleos_[i];
             if (core.ocioso() || ocupadoAte_[i] > relogio_) continue;
 
-            if (core.processoTerminou()) {
+            if (!erroPendente_[i].empty()) {
+                registrarAborto(core, erroPendente_[i]);
+                erroPendente_[i].clear();
+            } else if (core.processoTerminou()) {
                 const uint32_t trecho = core.instrucoesNoTrecho();
                 PCB* finalizado = core.retirarProcesso(relogio_);
                 if (observador_) {
@@ -167,24 +170,21 @@ void Kernel::executar() {
             if (!core.ocioso() && ocupadoAte_[i] > relogio_) continue;
 
             if (!core.ocioso()) {
+                // O aborto só é registrado quando os ciclos já gastos terminarem
                 try {
                     EscopoNucleoAtivo escopo(nucleoEmExecucao_, core.id());
-                    const uint32_t ciclos = core.executarInstrucao();
-                    ocupadoAte_[i] = relogio_ + static_cast<int64_t>(ciclos);
+                    core.executarInstrucao();
                 } catch (const std::runtime_error& e) {
-                    registrarAborto(core, e.what());
+                    erroPendente_[i] = e.what();
                 } catch (const std::out_of_range& e) {
-                    registrarAborto(core, e.what());
+                    erroPendente_[i] = e.what();
                 }
-            }
-
-            if (core.ocioso()) {
-                if (PCB* proximo = escalonador_->proximo()) {
-                    const uint32_t custo = core.despachar(*proximo, quantumEfetivo, relogio_);
-                    ocupadoAte_[i] = relogio_ + static_cast<int64_t>(custo);
-                    if (observador_) {
-                        observador_->aoDespachar(relogio_, core.id(), proximo->pid, quantumEfetivo);
-                    }
+                ocupadoAte_[i] = relogio_ + static_cast<int64_t>(core.ciclosUltimoPasso());
+            } else if (PCB* proximo = escalonador_->proximo()) {
+                const uint32_t custo = core.despachar(*proximo, quantumEfetivo, relogio_);
+                ocupadoAte_[i] = relogio_ + static_cast<int64_t>(custo);
+                if (observador_) {
+                    observador_->aoDespachar(relogio_, core.id(), proximo->pid, quantumEfetivo);
                 }
             }
         }

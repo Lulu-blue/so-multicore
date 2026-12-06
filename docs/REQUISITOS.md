@@ -73,7 +73,7 @@ Valores fixados pela equipe onde o PDF deixa a escolha em aberto.
 | RF-25 | No modo não preemptivo, um processo deve executar até o HALT sem ser interrompido. | §2 Modos (1) | Com `--mode np`, cada processo apresenta exatamente 1 despacho no log de eventos. | ✅ |
 | RF-26 | No modo preemptivo, ao esgotar o quantum, o processo deve ser interrompido e devolvido à fila de prontos. | §2 Modos (2) | Com `--mode p`, um processo com burst > Q tem ≥ 2 despachos no log. | ✅ |
 | RF-27 | A troca de contexto deve salvar R0–R7, PC, IR e o estado de HALT no PCB e restaurá-los no próximo despacho. | §2 Modos (2) / §4 | Os registradores finais de cada job em modo preemptivo são idênticos aos do modo não preemptivo. | ✅ |
-| RF-28 | Cada troca de contexto deve ser contabilizada e cobrar o custo definido em DP-05. | §4 (“trocas de contexto adequadas”) | O nº de trocas aparece no log; o tempo total aumenta conforme o quantum diminui. | ✅ |
+| RF-28 | Cada troca de contexto deve ser contabilizada e cobrar o custo definido em DP-05. | §4 (“trocas de contexto adequadas”) | O nº de trocas aparece no log; sem substituição de páginas (128 frames), o tempo total do RR aumenta conforme o quantum diminui. Com 32 frames as faltas de página dominam e a relação não é monotônica. | ✅ |
 
 ## 6. Requisitos funcionais — Métricas e logs
 
@@ -92,7 +92,7 @@ Fórmulas (chegada = 0, DP-08; com `ciclosOcupado_k + ciclosTroca_k + ciclosOcio
 | RF-32 | O sistema deve registrar a eficiência de cada núcleo. | §2 Métricas | O log contém um valor por núcleo, todos entre 0 e 100%. | ✅ |
 | RF-33 | O sistema deve registrar a taxa de throughput global. | §2 Métricas | O valor no log é igual a nº de processos ÷ tempo total. | ✅ |
 | RF-34 | O sistema deve registrar o nº de faltas de página e de trocas de contexto. | Suporte ao artigo (§4) | Os campos estão presentes no resumo. | ✅ |
-| RF-35 | Cada execução deve gerar arquivos de log em `logs/`: um CSV por processo, um CSV de resumo e um log textual de eventos (despacho, preempção, falta de página, substituição, término). | §2 Métricas | Após a execução, os 3 arquivos existem com nomes que identificam a política, o modo, o nº de núcleos e a política de memória. | ✅ |
+| RF-35 | Cada execução deve gerar arquivos de log em `logs/`: um CSV por processo, um CSV de resumo e um log textual de eventos (despacho, preempção, falta de página, substituição, término). | §2 Métricas | Após a execução, os 3 arquivos existem e identificam a política, o modo, o nº de núcleos e a política de memória: no nome (CSV por processo e log de eventos) ou em colunas (`resumo.csv`, que acumula as execuções). | ✅ |
 
 ## 7. Requisitos não funcionais
 
@@ -103,20 +103,6 @@ Fórmulas (chegada = 0, DP-08; com `ciclosOcupado_k + ciclosTroca_k + ciclosOcio
 | RNF-03 | O código deve compilar com `make` em C++17 sem erros. | §3 item 1 | `make clean && make` termina com código 0. | ✅ |
 | RNF-04 | A configuração `--cores 1 --sched fcfs --mode np` deve produzir os mesmos registradores finais do baseline para os jobs originais. | §3 item 2 (comparação) | Os valores de R0–R7 dos jobs 1 a 3 coincidem com os do `output.dat` do baseline. | ✅ |
 | RNF-05 | O simulador deve abortar apenas o processo que gerar erro (opcode inválido, acesso fora do espaço lógico, laço sem HALT acima do limite), mantendo o lote em execução. | Herdado do baseline | Um job inválido no lote não impede a finalização dos demais. | ✅ |
-
-## 8. Entregáveis
-
-| ID | Entregável | Origem (PDF) | Critério de aceitação | Status |
-|----|------------|--------------|-----------------------|--------|
-| ENT-01 | Repositório **público** no GitHub com o código-fonte completo. | §3 item 1 | O link abre sem login. | ⬜ |
-| ENT-02 | README com instruções exatas de compilação e execução. | §3 item 1 | Uma pessoa externa compila e roda seguindo só o README. | ✅ |
-| ENT-03 | Script que executa todos os experimentos (4 políticas × 2 modos × {1,2,4,8} núcleos × {FIFO, LRU}). | §3 item 2 | `scripts/run_experiments.sh` gera todos os resumos em `results/` e salva o baseline em `results/baseline/`. | ✅ |
-| ENT-04 | Script que gera os gráficos a partir dos CSVs. | §3 item 2 | `scripts/plot.py` gera os 6 gráficos (PDF vetorial + PNG 300 dpi) em `results/graficos/` e imprime resumo tabular. | ✅ |
-| ENT-05 | Artigo no template IEEE (Overleaf) com o link do repositório e as instruções de compilação na Introdução. | §3 item 2 | Inspeção do PDF. | ⬜ |
-| ENT-06 | Fluxogramas dos módulos (Kernel, Núcleo/CPU, MMU, Escalonador). | §3 item 2 | ≥ 1 figura por módulo no artigo. | ⬜ |
-| ENT-07 | Pseudocódigo dos 4 escalonadores. | §3 item 2 | 4 blocos `algorithm` no artigo. | ⬜ |
-| ENT-08 | Seção de Resultados e Discussão com gráficos comparando multicore × baseline single-core. | §3 item 2 | ≥ 1 gráfico contém explicitamente a série “baseline”. | ⬜ |
-| ENT-09 | Submissão do PDF do artigo no AVA até 06/12/2026. | §3 | Comprovante de envio. | ⬜ |
 
 ---
 

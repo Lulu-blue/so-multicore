@@ -36,8 +36,9 @@ public:
 
     // Executa uma instrução do processo atual e devolve os ciclos gastos.
     // Exceções da CPU (opcode inválido, endereço fora do espaço) sobem para
-    // o kernel, que decide abortar o processo.
+    // o kernel, que aborta o processo depois de ciclosUltimoPasso() ciclos.
     uint32_t executarInstrucao();
+    uint32_t ciclosUltimoPasso() const { return cpu_.getControlUnit().ciclosUltimoPasso(); }
 
     bool     processoTerminou() const { return cpu_.isHalted(); }
     bool     quantumEsgotado() const;
@@ -47,12 +48,14 @@ public:
     // ele é finalizado (e seus frames devolvidos); senão volta a PRONTO.
     PCB* retirarProcesso(int64_t agora);
 
-    // Aborta o processo atual (ABORTADO), devolve seus frames à MMU e libera o núcleo.
     PCB* abortarProcesso(int64_t agora);
 
     void registrarOcioso(uint32_t ciclos);
 
 private:
+    uint32_t contarCiclosUltimoPasso();
+    PCB*     desocupar(EstadoProcesso novoEstado, int64_t agora);
+
     int  id_;
     MMU& mmu_;
     CPU  cpu_;

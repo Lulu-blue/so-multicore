@@ -41,9 +41,10 @@ void exibirAjuda(const char* programa) {
     std::cout
         << "Uso:\n"
         << "  " << programa << "                     Executa o lote padrao no modo baseline (BatchManager)\n"
+        << "  " << programa << " --baseline jobs...  Executa os jobs informados no modo baseline\n"
         << "  " << programa << " [opcoes] [jobs...]  Executa o simulador multicore (Kernel)\n\n"
         << "Opcoes:\n"
-        << "  --cores N          Numero de nucleos (>= 1; padrao: 1)\n"
+        << "  --cores N          Numero de nucleos (1.." << MAX_NUCLEOS << "; padrao: 1)\n"
         << "  --sched POLITICA   Escalonador: fcfs | sjn | rr | prio (padrao: fcfs)\n"
         << "  --mode MODO        np | nonpreemptive | p | preemptive (padrao: np)\n"
         << "  --quantum Q        Quantum em instrucoes no modo preemptivo (padrao: "
@@ -51,7 +52,7 @@ void exibirAjuda(const char* programa) {
         << "  --frames N         Frames fisicos na MMU (1.." << MAX_FRAMES << "; padrao: "
         << FRAMES_PADRAO << ")\n"
         << "  --mem POLITICA     Substituicao de paginas: fifo | lru (padrao: lru)\n"
-        << "  --log-dir DIR      Diretorio de saida para CSVs e eventos.log (padrao: logs)\n"
+        << "  --log-dir DIR      Diretorio de saida para CSVs e log de eventos (padrao: logs)\n"
         << "  --no-logs          Nao grava arquivos de log/CSV em disco\n"
         << "  -h, --help         Exibe esta ajuda\n";
 }
@@ -146,6 +147,11 @@ int main(int argc, char* argv[]) {
         BatchManager::executarLote(JOBS_PADRAO);
         return 0;
     }
+    if (std::string(argv[1]) == "--baseline") {
+        const std::vector<std::string> jobs(argv + 2, argv + argc);
+        BatchManager::executarLote(jobs.empty() ? JOBS_PADRAO : jobs);
+        return 0;
+    }
 
     ConfigKernel config;
     OpcoesLog opcoesLog;
@@ -186,7 +192,7 @@ int main(int argc, char* argv[]) {
         if (chave == "--cores") {
             std::string val;
             if (!obterValor(i, arg, val) || !lerInteiroPositivo(val, config.numNucleos)) {
-                std::cerr << "Erro: valor invalido para --cores (esperado inteiro >= 1).\n";
+                std::cerr << "Erro: valor invalido para --cores (esperado 1.." << MAX_NUCLEOS << ").\n";
                 return 1;
             }
         } else if (chave == "--sched") {

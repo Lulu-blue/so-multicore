@@ -13,6 +13,7 @@
 #include <string>
 #include <vector>
 
+constexpr uint32_t MAX_NUCLEOS               = 64;
 constexpr uint32_t FRAMES_PADRAO             = 32;
 constexpr uint32_t QUANTUM_PADRAO_PREEMPTIVO = 5;
 constexpr uint64_t LIMITE_INSTRUCOES_PADRAO  = 1000000;
@@ -33,7 +34,7 @@ struct ErroProcesso {
     std::string motivo;
 };
 
-// Interface opcional para registrar eventos cronológicos sem acoplar o kernel a I/O.
+// Recebe os eventos da simulação; o kernel não grava arquivos.
 class ObservadorKernel {
 public:
     virtual ~ObservadorKernel() = default;
@@ -45,23 +46,21 @@ public:
     virtual void aoFaltaPagina(int64_t tempo, int nucleoId, const EventoFaltaPagina& evento) = 0;
 };
 
-// Coordena os n núcleos, a fila única do escalonador e a MMU compartilhada sob
-// um relógio global único em laço lockstep determinístico (sem threads).
+// Simula os n núcleos em sequência, sob um relógio global. Não usa threads,
+// para que a mesma entrada dê sempre o mesmo resultado.
 class Kernel {
 public:
     explicit Kernel(const ConfigKernel& config, ObservadorKernel* observador = nullptr);
 
     void setObservador(ObservadorKernel* observador);
 
-    // Carrega os jobs em t = 0 antes do início (RF-02). Arquivos inválidos são
-    // ignorados e reportados em `erros`, mantendo o restante do lote.
+    // Só antes de executar() (lote fechado). Arquivos inválidos vão para `erros`
+    // e o resto do lote continua.
     std::size_t carregarLote(const std::vector<std::string>& caminhos,
                              std::vector<std::string>* erros = nullptr);
 
-    // Admite um job já carregado em memória. Recusa após executar().
     bool adicionarJob(const JobData& job, std::string& erro);
 
-    // Executa o lote até todos os processos atingirem FINALIZADO ou ABORTADO.
     void executar();
 
     int64_t tempoTotal() const { return relogio_; }
@@ -84,6 +83,7 @@ private:
     std::deque<PCB>           processos_;
     std::deque<Core>          nucleos_;
     std::vector<int64_t>      ocupadoAte_;
+    std::vector<std::string>  erroPendente_; // por núcleo; vazio = sem erro
     std::vector<ErroProcesso> errosExecucao_;
 
     int               proximoPid_       = 1;
